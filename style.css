@@ -166,6 +166,18 @@ body {
   border-color: var(--accent);
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.casio-launch-btn.is-open {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Main Shell */
 .app-shell {
   max-width: 1120px;
@@ -258,6 +270,56 @@ body {
   color: var(--text);
   cursor: pointer;
   user-select: none;
+}
+
+/* Phase Switcher (50 câu/phase) */
+.phase-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.phase-bar-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.phase-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.phase-chip {
+  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.phase-progress {
+  font-size: 0.74rem;
+  opacity: 0.85;
+}
+
+.phase-chip.is-done {
+  border-color: var(--ok-border);
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.phase-chip.is-done.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* Buttons */
@@ -391,6 +453,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
+}
+
+.formula-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .formula-strip code {

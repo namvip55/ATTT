@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ôn Thi An Toàn & Bảo Mật Thông Tin - EPU</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="casio580.css">
 </head>
 <body>
 
@@ -15,34 +16,39 @@
         <span class="brand-mark">ATTT</span>
         <div class="brand-info">
           <h1>Ôn Thi An Toàn Thông Tin</h1>
-          <span id="header-subtitle" class="brand-sub">EPU • 242 câu chuẩn</span>
+          <span id="header-subtitle" class="brand-sub">EPU • 349 câu chuẩn</span>
         </div>
       </div>
 
       <nav class="nav-pills" aria-label="Chế độ học">
-        <button class="pill-tab active" data-tab="quiz">Trắc nghiệm</button>
-        <button class="pill-tab" data-tab="essay">Tự luận <span class="pill-count" id="badge-essay">12</span></button>
+        <button class="pill-tab active" data-tab="theory">Lý thuyết thuần <span class="pill-count" id="badge-theory">213</span></button>
+        <button class="pill-tab" data-tab="calc">Tính toán &amp; Mẹo <span class="pill-count" id="badge-calc">136</span></button>
         <button class="pill-tab" data-tab="exam">Thi thử</button>
-        <button class="pill-tab" data-tab="ref">Tra cứu &amp; Công thức</button>
+        <button class="pill-tab" data-tab="ref">Tra cứu &amp; Mẹo</button>
       </nav>
 
-      <button id="theme-toggle-btn" class="icon-btn" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+      <div class="topbar-actions">
+        <button id="casio-toggle-btn" class="icon-btn casio-launch-btn" title="Mở máy tính Casio fx-580VN X (chuyên dụng môn ATTT)">🧮 Casio 580</button>
+        <button id="theme-toggle-btn" class="icon-btn" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+      </div>
     </div>
   </header>
 
   <main class="app-shell">
 
-    <!-- TAB 1: TRẮC NGHIỆM -->
+    <!-- TAB 1 & 2: LÝ THUYẾT THUẦN / TÍNH TOÁN & MẸO -->
     <section id="view-quiz" class="view-section">
       <div class="toolbar-row">
         <div class="filter-pills" id="quiz-mode-pills">
           <button class="chip active" data-qfilter="all">Tất cả <span id="cnt-q-all"></span></button>
-          <button class="chip" data-qfilter="calc">Tính toán <span id="cnt-q-calc"></span></button>
-          <button class="chip" data-qfilter="wrong">Câu sai <span id="cnt-q-wrong"></span></button>
           <button class="chip" data-qfilter="unanswered">Chưa làm <span id="cnt-q-unanswered"></span></button>
+          <button class="chip" data-qfilter="wrong">Câu sai <span id="cnt-q-wrong"></span></button>
         </div>
 
         <div class="toolbar-controls">
+          <select id="calc-type-filter" class="select-compact" aria-label="Lọc theo dạng bài tính toán" style="display: none;">
+            <option value="all">Tất cả 8 dạng</option>
+          </select>
           <select id="source-filter" class="select-compact" aria-label="Lọc theo nguồn">
             <option value="all">Tất cả nguồn</option>
             <option value="Ôn tập Mật mã & ATTT">Ôn tập Mật mã &amp; ATTT</option>
@@ -55,6 +61,12 @@
             <span>Học nhanh</span>
           </label>
         </div>
+      </div>
+
+      <!-- Phase Switcher (50 câu / phase) -->
+      <div class="phase-bar" id="phase-bar">
+        <span class="phase-bar-label">Lộ trình ôn (50 câu/phase):</span>
+        <div class="phase-pills" id="phase-pills"></div>
       </div>
 
       <div class="two-col-quiz">
@@ -70,12 +82,15 @@
               <span class="meta-tag" id="q-source-badge">Nguồn</span>
               <span class="meta-tag calc" id="q-calc-badge" style="display: none;">Tính toán</span>
             </div>
-            <button id="hint-toggle-btn" class="link-btn" style="display: none;">💡 Gợi ý [H]</button>
+            <button id="hint-toggle-btn" class="link-btn" style="display: none;">⚡ Mẹo tính nhanh [H]</button>
           </div>
 
           <!-- Compact Calc Formula Line -->
           <div class="formula-strip" id="calc-type-box" style="display: none;">
-            <strong id="calc-type-title">Dạng</strong>
+            <div class="formula-strip-head">
+              <strong id="calc-type-title">Dạng</strong>
+              <button type="button" id="open-casio-inline-btn" class="link-btn">🧮 Bấm Casio</button>
+            </div>
             <code id="calc-type-formula"></code>
           </div>
 
@@ -127,75 +142,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: TỰ LUẬN CÓ HƯỚNG DẪN -->
-    <section id="view-essay" class="view-section" style="display: none;">
-      <div class="toolbar-row">
-        <div class="filter-pills" id="essay-filter-pills">
-          <button class="chip active" data-efilter="all">Tất cả (12)</button>
-          <button class="chip" data-efilter="calc">Tính toán Mật mã (6)</button>
-          <button class="chip" data-efilter="theory">Lý thuyết Trọng tâm (6)</button>
-        </div>
-        <div class="essay-mastery-badge" id="essay-mastery-text">Đã nắm vững 0 / 12 bài</div>
-      </div>
-
-      <div class="two-col-essay">
-        <!-- Topic List -->
-        <aside class="card essay-sidebar">
-          <div class="aside-title" style="margin-bottom: 10px;">Danh sách chuyên đề</div>
-          <div id="essay-list" class="essay-list"></div>
-        </aside>
-
-        <!-- Active Essay Workspace -->
-        <div class="card essay-stage">
-          <div class="stage-meta">
-            <div class="meta-left">
-              <span class="meta-tag" id="essay-tag">Chuyên đề</span>
-              <span class="meta-tag" id="essay-difficulty">Trọng tâm</span>
-            </div>
-            <button id="essay-master-btn" class="chip">○ Đánh dấu đã nắm vững</button>
-          </div>
-
-          <h2 class="essay-title" id="essay-title">Đang tải...</h2>
-
-          <div class="essay-prompt-box" id="essay-prompt"></div>
-
-          <!-- Student Scratchpad -->
-          <div class="scratchpad-wrap">
-            <label for="essay-scratchpad" class="scratchpad-label">✏️ Tự nháp / Dàn ý của bạn (tự động lưu):</label>
-            <textarea id="essay-scratchpad" class="scratchpad-input" rows="3" placeholder="Thử tự tính hoặc gạch đầu dòng ý chính trước khi mở từng bước hướng dẫn..."></textarea>
-          </div>
-
-          <!-- Guided Step Controls -->
-          <div class="essay-actions">
-            <button id="essay-toggle-outline-btn" class="btn btn-ghost btn-sm">🧭 Hiện dàn ý</button>
-            <button id="essay-next-step-btn" class="btn btn-primary btn-sm">▶ Mở bước tiếp theo (0/3)</button>
-            <button id="essay-show-all-btn" class="btn btn-ghost btn-sm">Hiện toàn bộ lời giải</button>
-          </div>
-
-          <!-- Outline Box -->
-          <div id="essay-outline-box" class="callout callout-hint" style="display: none;">
-            <strong>🧭 Phương pháp &amp; Dàn ý gợi ý:</strong>
-            <ul id="essay-outline-list" class="outline-list"></ul>
-          </div>
-
-          <!-- Step-by-step Solution -->
-          <div id="essay-steps-container" class="essay-steps"></div>
-
-          <!-- Final Answer + Exam Tip (shown when all steps revealed) -->
-          <div id="essay-conclusion" style="display: none;">
-            <div class="callout callout-answer">
-              <strong>✅ Đáp án chốt / Tóm tắt cần nhớ:</strong>
-              <pre id="essay-final-answer" class="answer-pre"></pre>
-            </div>
-            <div class="callout callout-tip" style="margin-top: 10px;">
-              <strong>💡 Mẹo trình bày ăn điểm:</strong>
-              <span id="essay-exam-tip"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- TAB 3: THI THỬ -->
     <section id="view-exam" class="view-section" style="display: none;">
       <div class="card exam-setup" id="exam-setup">
@@ -215,9 +161,10 @@
           <label class="field-block">
             <span>Phạm vi</span>
             <select id="exam-scope-select" class="select-compact">
-              <option value="all">Tất cả ngân hàng</option>
+              <option value="all">Tất cả (Lý thuyết + Tính toán)</option>
+              <option value="theory">Chỉ Lý thuyết thuần</option>
+              <option value="calc">Chỉ Tính toán</option>
               <option value="clean">Chỉ nguồn chuẩn (Mật mã &amp; Nhập môn)</option>
-              <option value="calc">Chỉ câu Tính toán</option>
             </select>
           </label>
         </div>
@@ -254,7 +201,7 @@
       <div class="toolbar-row">
         <div class="filter-pills">
           <button class="chip active" id="ref-tab-search">🔍 Tra cứu câu hỏi</button>
-          <button class="chip" id="ref-tab-formulas">📐 Sổ tay 8 công thức</button>
+          <button class="chip" id="ref-tab-formulas">⚡ 8 dạng tính toán &amp; Mẹo nhanh</button>
         </div>
       </div>
 
@@ -286,8 +233,8 @@
 
   </main>
 
-  <script src="essays_data.js"></script>
   <script src="questions_data.js"></script>
+  <script src="casio580.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

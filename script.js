@@ -1,24 +1,21 @@
 // NGÂN HÀNG ÔN THI AN TOÀN & BẢO MẬT THÔNG TIN - EPU
-// Giao diện tối giản: Trắc nghiệm học nhanh + Tự luận có hướng dẫn + Thi thử + Tra cứu
+// Giao diện tối giản 100% Trắc nghiệm: Tách biệt Lý thuyết thuần & Tính toán (kèm mẹo nhanh)
 
 const STORAGE_PROGRESS_KEY = 'epu_attt_progress_v2';
-const STORAGE_ESSAY_KEY = 'epu_attt_essay_v1';
+const PHASE_SIZE = 50;
 
 // State
-let currentTab = 'quiz'; // 'quiz' | 'essay' | 'exam' | 'ref'
-let quizFilter = 'all'; // 'all' | 'calc' | 'wrong' | 'unanswered'
+let currentTab = 'theory'; // 'theory' | 'calc' | 'exam' | 'ref'
+let currentPhase = 0; // 0-based phase index or 'all'
+let quizFilter = 'all'; // 'all' | 'wrong' | 'unanswered'
 let quizSourceFilter = 'all';
+let quizCalcTypeFilter = 'all';
 let quizShuffleOrder = null;
 let instantMode = true;
 let currentQuestionList = [];
 let currentIndex = 0;
 let userAnswers = {}; // { [qId]: { selectedOption, isSubmitted, isCorrect } }
 let isHintVisible = false;
-
-// Essay State
-let essayFilter = 'all'; // 'all' | 'calc' | 'theory'
-let activeEssayId = null;
-let essayState = {}; // { [essayId]: { mastered: bool, draft: string, revealed: int, showOutline: bool } }
 
 // Exam State
 let examItems = [];
@@ -33,7 +30,6 @@ let searchDisplayLimit = 60;
 // DOM Elements
 const tabBtns = document.querySelectorAll('.pill-tab');
 const viewQuiz = document.getElementById('view-quiz');
-const viewEssay = document.getElementById('view-essay');
 const viewExam = document.getElementById('view-exam');
 const viewRef = document.getElementById('view-ref');
 const headerSubtitle = document.getElementById('header-subtitle');
@@ -41,6 +37,9 @@ const themeToggleBtn = document.getElementById('theme-toggle-btn');
 
 // Quiz DOM
 const quizModePills = document.querySelectorAll('#quiz-mode-pills .chip');
+const phaseBarEl = document.getElementById('phase-bar');
+const phasePillsEl = document.getElementById('phase-pills');
+const calcTypeFilterEl = document.getElementById('calc-type-filter');
 const sourceFilterEl = document.getElementById('source-filter');
 const shuffleQuizBtn = document.getElementById('shuffle-quiz-btn');
 const instantModeToggle = document.getElementById('instant-mode-toggle');
@@ -51,6 +50,7 @@ const qCalcBadge = document.getElementById('q-calc-badge');
 const calcTypeBox = document.getElementById('calc-type-box');
 const calcTypeTitle = document.getElementById('calc-type-title');
 const calcTypeFormula = document.getElementById('calc-type-formula');
+const openCasioInlineBtn = document.getElementById('open-casio-inline-btn');
 const qTitle = document.getElementById('q-title');
 const optionsList = document.getElementById('options-list');
 const hintToggleBtn = document.getElementById('hint-toggle-btn');
@@ -67,26 +67,6 @@ const statWrong = document.getElementById('stat-wrong');
 const statRate = document.getElementById('stat-rate');
 const progressText = document.getElementById('progress-text');
 const questionGrid = document.getElementById('question-grid');
-
-// Essay DOM
-const essayFilterPills = document.querySelectorAll('#essay-filter-pills .chip');
-const essayMasteryText = document.getElementById('essay-mastery-text');
-const essayListEl = document.getElementById('essay-list');
-const essayTagEl = document.getElementById('essay-tag');
-const essayDifficultyEl = document.getElementById('essay-difficulty');
-const essayMasterBtn = document.getElementById('essay-master-btn');
-const essayTitleEl = document.getElementById('essay-title');
-const essayPromptEl = document.getElementById('essay-prompt');
-const essayScratchpad = document.getElementById('essay-scratchpad');
-const essayToggleOutlineBtn = document.getElementById('essay-toggle-outline-btn');
-const essayNextStepBtn = document.getElementById('essay-next-step-btn');
-const essayShowAllBtn = document.getElementById('essay-show-all-btn');
-const essayOutlineBox = document.getElementById('essay-outline-box');
-const essayOutlineList = document.getElementById('essay-outline-list');
-const essayStepsContainer = document.getElementById('essay-steps-container');
-const essayConclusionEl = document.getElementById('essay-conclusion');
-const essayFinalAnswerEl = document.getElementById('essay-final-answer');
-const essayExamTipEl = document.getElementById('essay-exam-tip');
 
 // Exam DOM
 const examSetup = document.getElementById('exam-setup');
@@ -177,84 +157,186 @@ function saveStorage(key, val) {
 }
 
 // Init
+function populateCalcTypeFilter() {
+  if (!calcTypeFilterEl || typeof CALC_CATEGORIES === 'undefined') return;
+  Object.keys(CALC_CATEGORIES).forEach(key => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = CALC_CATEGORIES[key].title;
+    calcTypeFilterEl.appendChild(opt);
+  });
+}
+
 function init() {
   normalizeQuizOptionsDeterministically();
   userAnswers = loadStorage(STORAGE_PROGRESS_KEY, {});
-  essayState = loadStorage(STORAGE_ESSAY_KEY, {});
-  if (typeof ESSAY_GUIDES !== 'undefined' && ESSAY_GUIDES.length > 0) {
-    activeEssayId = ESSAY_GUIDES[0].id;
-  }
+  populateCalcTypeFilter();
 
   setupTheme();
   setupEventListeners();
   updateBadges();
-  switchTab('quiz');
+  switchTab('theory');
   renderFormulas();
 }
 
 function updateBadges() {
   const totalCount = QUESTIONS_DATABASE.length;
-  const calcCount = QUESTIONS_DATABASE.filter(q => q.is_calc).length;
-  const wrongCount = Object.values(userAnswers).filter(a => a && a.isSubmitted && !a.isCorrect).length;
-  const answeredCount = Object.values(userAnswers).filter(a => a && a.isSubmitted).length;
+  const theoryList = QUESTIONS_DATABASE.filter(q => !q.is_calc);
+  const calcList = QUESTIONS_DATABASE.filter(q => q.is_calc);
 
   const setTxt = (id, val) => {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
   };
 
-  setTxt('cnt-q-all', `(${totalCount})`);
-  setTxt('cnt-q-calc', `(${calcCount})`);
-  setTxt('cnt-q-wrong', `(${wrongCount})`);
-  setTxt('cnt-q-unanswered', `(${Math.max(0, totalCount - answeredCount)})`);
+  setTxt('badge-theory', String(theoryList.length));
+  setTxt('badge-calc', String(calcList.length));
 
-  if (typeof ESSAY_GUIDES !== 'undefined') {
-    setTxt('badge-essay', String(ESSAY_GUIDES.length));
-  }
+  const scopePool = getPhaseSlice(getTabBasePool());
+  const wrongCount = scopePool.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted && !userAnswers[q.id].isCorrect).length;
+  const answeredCount = scopePool.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted).length;
+
+  setTxt('cnt-q-all', `(${scopePool.length})`);
+  setTxt('cnt-q-wrong', `(${wrongCount})`);
+  setTxt('cnt-q-unanswered', `(${Math.max(0, scopePool.length - answeredCount)})`);
 
   if (headerSubtitle) {
-    headerSubtitle.textContent = `EPU • ${totalCount} trắc nghiệm (${calcCount} tính toán) • ${typeof ESSAY_GUIDES !== 'undefined' ? ESSAY_GUIDES.length : 0} chuyên đề tự luận`;
+    headerSubtitle.textContent = `EPU • ${totalCount} trắc nghiệm (${theoryList.length} lý thuyết • ${calcList.length} tính toán)`;
   }
+
+  renderPhaseBar();
+}
+
+function getTabBasePool() {
+  let pool = currentTab === 'calc'
+    ? QUESTIONS_DATABASE.filter(q => q.is_calc)
+    : QUESTIONS_DATABASE.filter(q => !q.is_calc);
+
+  if (currentTab === 'calc' && quizCalcTypeFilter !== 'all') {
+    pool = pool.filter(q => q.calc_type === quizCalcTypeFilter);
+  }
+  if (quizSourceFilter !== 'all') {
+    pool = pool.filter(q => q.source === quizSourceFilter);
+  }
+  return pool;
+}
+
+function getPhaseSlice(pool) {
+  if (!pool.length || pool.length <= PHASE_SIZE || currentPhase === 'all') {
+    return pool;
+  }
+  const numPhases = Math.ceil(pool.length / PHASE_SIZE);
+  if (typeof currentPhase !== 'number' || currentPhase < 0 || currentPhase >= numPhases) {
+    currentPhase = 0;
+  }
+  return pool.slice(currentPhase * PHASE_SIZE, (currentPhase + 1) * PHASE_SIZE);
+}
+
+function renderPhaseBar() {
+  if (!phaseBarEl || !phasePillsEl) return;
+  const pool = getTabBasePool();
+  if (pool.length <= PHASE_SIZE) {
+    phaseBarEl.style.display = 'none';
+    return;
+  }
+
+  phaseBarEl.style.display = 'flex';
+  phasePillsEl.innerHTML = '';
+  const numPhases = Math.ceil(pool.length / PHASE_SIZE);
+  if (currentPhase !== 'all' && (typeof currentPhase !== 'number' || currentPhase < 0 || currentPhase >= numPhases)) {
+    currentPhase = 0;
+  }
+
+  for (let i = 0; i < numPhases; i++) {
+    const start = i * PHASE_SIZE + 1;
+    const end = Math.min((i + 1) * PHASE_SIZE, pool.length);
+    const slice = pool.slice(i * PHASE_SIZE, end);
+    const doneCount = slice.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted).length;
+    const isDone = slice.length > 0 && doneCount === slice.length;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip phase-chip';
+    if (currentPhase === i) btn.classList.add('active');
+    if (isDone) btn.classList.add('is-done');
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = `Phase ${i + 1} (${start}–${end})`;
+    const progSpan = document.createElement('span');
+    progSpan.className = 'phase-progress';
+    progSpan.textContent = `${isDone ? '✓ ' : ''}${doneCount}/${slice.length}`;
+
+    btn.appendChild(labelSpan);
+    btn.appendChild(progSpan);
+    btn.addEventListener('click', () => {
+      currentPhase = i;
+      quizShuffleOrder = null;
+      currentIndex = 0;
+      isHintVisible = false;
+      updateBadges();
+      buildQuizList();
+      renderQuestion();
+      renderGrid();
+      updateStats();
+    });
+    phasePillsEl.appendChild(btn);
+  }
+
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'chip phase-chip' + (currentPhase === 'all' ? ' active' : '');
+  allBtn.textContent = `Tất cả (${pool.length})`;
+  allBtn.addEventListener('click', () => {
+    currentPhase = 'all';
+    quizShuffleOrder = null;
+    currentIndex = 0;
+    isHintVisible = false;
+    updateBadges();
+    buildQuizList();
+    renderQuestion();
+    renderGrid();
+    updateStats();
+  });
+  phasePillsEl.appendChild(allBtn);
 }
 
 function switchTab(tabId) {
   currentTab = tabId;
   tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
 
-  viewQuiz.style.display = tabId === 'quiz' ? 'flex' : 'none';
-  viewEssay.style.display = tabId === 'essay' ? 'flex' : 'none';
+  const isQuizTab = tabId === 'theory' || tabId === 'calc';
+  viewQuiz.style.display = isQuizTab ? 'flex' : 'none';
   viewExam.style.display = tabId === 'exam' ? 'flex' : 'none';
   viewRef.style.display = tabId === 'ref' ? 'flex' : 'none';
 
-  if (tabId === 'quiz') {
+  if (isQuizTab) {
+    if (calcTypeFilterEl) {
+      calcTypeFilterEl.style.display = tabId === 'calc' ? 'inline-block' : 'none';
+    }
+    currentPhase = 0;
+    currentIndex = 0;
+    isHintVisible = false;
+    quizShuffleOrder = null;
+    updateBadges();
     buildQuizList();
     renderQuestion();
     renderGrid();
     updateStats();
-  } else if (tabId === 'essay') {
-    renderEssaySidebar();
-    renderActiveEssay();
   } else if (tabId === 'ref') {
     runSearch();
   }
 }
 
 // =========================================================
-// TAB 1: TRẮC NGHIỆM
+// TAB 1 & 2: LÝ THUYẾT THUẦN / TÍNH TOÁN & MẸO
 // =========================================================
 function buildQuizList() {
-  let list = QUESTIONS_DATABASE.slice();
+  let list = getPhaseSlice(getTabBasePool()).slice();
 
-  if (quizFilter === 'calc') {
-    list = list.filter(q => q.is_calc);
-  } else if (quizFilter === 'wrong') {
+  if (quizFilter === 'wrong') {
     list = list.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted && !userAnswers[q.id].isCorrect);
   } else if (quizFilter === 'unanswered') {
     list = list.filter(q => !userAnswers[q.id] || !userAnswers[q.id].isSubmitted);
-  }
-
-  if (quizSourceFilter !== 'all') {
-    list = list.filter(q => q.source === quizSourceFilter);
   }
 
   if (quizShuffleOrder) {
@@ -342,23 +424,37 @@ function renderQuestion() {
     optionsList.appendChild(item);
   });
 
-  // Hint
-  if (q.is_calc && q.calc_hint) {
+  // Hint & Fast Tricks
+  const cat = q.calc_type && CALC_CATEGORIES[q.calc_type] ? CALC_CATEGORIES[q.calc_type] : null;
+  if (q.is_calc && (q.calc_hint || cat)) {
     hintToggleBtn.style.display = 'inline-block';
     hintContent.innerHTML = '';
-    const strong = document.createElement('strong');
-    strong.textContent = '💡 Gợi ý giải nhanh: ';
-    hintContent.appendChild(strong);
-    hintContent.appendChild(document.createTextNode(q.calc_hint));
-    if (q.calc_type && CALC_CATEGORIES[q.calc_type]) {
+    if (q.calc_hint) {
+      const strong = document.createElement('strong');
+      strong.textContent = '💡 Gợi ý nhanh: ';
+      hintContent.appendChild(strong);
+      hintContent.appendChild(document.createTextNode(q.calc_hint));
+    }
+    if (cat && cat.trick) {
       const tipLine = document.createElement('div');
-      tipLine.style.marginTop = '4px';
-      tipLine.style.fontSize = '0.84rem';
-      tipLine.textContent = CALC_CATEGORIES[q.calc_type].trick;
+      if (q.calc_hint) tipLine.style.marginTop = '5px';
+      tipLine.style.fontSize = '0.85rem';
+      tipLine.style.whiteSpace = 'pre-line';
+      tipLine.textContent = cat.trick;
       hintContent.appendChild(tipLine);
     }
+    if (cat && cat.shortcut_casio) {
+      const casioLine = document.createElement('div');
+      casioLine.style.marginTop = '5px';
+      casioLine.style.fontSize = '0.84rem';
+      const cStrong = document.createElement('strong');
+      cStrong.textContent = '🧮 Mẹo Casio: ';
+      casioLine.appendChild(cStrong);
+      casioLine.appendChild(document.createTextNode(cat.shortcut_casio));
+      hintContent.appendChild(casioLine);
+    }
     hintBox.style.display = isHintVisible ? 'block' : 'none';
-    hintToggleBtn.textContent = isHintVisible ? 'Ẩn gợi ý [H]' : '💡 Gợi ý [H]';
+    hintToggleBtn.textContent = isHintVisible ? 'Ẩn mẹo [H]' : '⚡ Mẹo tính nhanh [H]';
   } else {
     hintToggleBtn.style.display = 'none';
     hintBox.style.display = 'none';
@@ -501,129 +597,6 @@ function updateStats() {
 }
 
 // =========================================================
-// TAB 2: TỰ LUẬN CÓ HƯỚNG DẪN
-// =========================================================
-function getFilteredEssays() {
-  if (typeof ESSAY_GUIDES === 'undefined') return [];
-  if (essayFilter === 'all') return ESSAY_GUIDES;
-  return ESSAY_GUIDES.filter(e => e.category === essayFilter);
-}
-
-function getEssayEntryState(id) {
-  if (!essayState[id]) {
-    essayState[id] = { mastered: false, draft: '', revealed: 0, showOutline: false };
-  }
-  return essayState[id];
-}
-
-function updateEssayMasteryCounter() {
-  if (typeof ESSAY_GUIDES === 'undefined') return;
-  const masteredCount = ESSAY_GUIDES.filter(e => getEssayEntryState(e.id).mastered).length;
-  essayMasteryText.textContent = `Đã nắm vững ${masteredCount} / ${ESSAY_GUIDES.length} bài`;
-}
-
-function renderEssaySidebar() {
-  const items = getFilteredEssays();
-  essayListEl.innerHTML = '';
-  updateEssayMasteryCounter();
-
-  if (!items.some(e => e.id === activeEssayId) && items.length > 0) {
-    activeEssayId = items[0].id;
-  }
-
-  items.forEach((e, idx) => {
-    const st = getEssayEntryState(e.id);
-    const btn = document.createElement('button');
-    btn.className = 'essay-item-btn';
-    if (e.id === activeEssayId) btn.classList.add('active');
-
-    const top = document.createElement('div');
-    top.className = 'essay-item-top';
-    const tagSpan = document.createElement('span');
-    tagSpan.textContent = `${idx + 1}. ${e.tag}`;
-    const doneSpan = document.createElement('span');
-    doneSpan.textContent = st.mastered ? '✓ Đã thuộc' : e.difficulty;
-    if (st.mastered) doneSpan.style.color = 'var(--ok)';
-    top.appendChild(tagSpan);
-    top.appendChild(doneSpan);
-
-    const title = document.createElement('div');
-    title.className = 'essay-item-title';
-    title.textContent = e.title;
-
-    btn.appendChild(top);
-    btn.appendChild(title);
-    btn.addEventListener('click', () => {
-      activeEssayId = e.id;
-      renderEssaySidebar();
-      renderActiveEssay();
-    });
-    essayListEl.appendChild(btn);
-  });
-}
-
-function renderActiveEssay() {
-  if (typeof ESSAY_GUIDES === 'undefined') return;
-  const essay = ESSAY_GUIDES.find(e => e.id === activeEssayId);
-  if (!essay) return;
-
-  const st = getEssayEntryState(essay.id);
-  const totalSteps = essay.steps.length;
-
-  essayTagEl.textContent = essay.tag;
-  essayDifficultyEl.textContent = essay.difficulty;
-  essayTitleEl.textContent = essay.title;
-  essayPromptEl.textContent = essay.prompt;
-  essayScratchpad.value = st.draft || '';
-
-  // Mastery button
-  essayMasterBtn.classList.toggle('active', Boolean(st.mastered));
-  essayMasterBtn.textContent = st.mastered ? '✓ Đã nắm vững' : '○ Đánh dấu đã nắm vững';
-
-  // Outline
-  essayOutlineList.innerHTML = '';
-  essay.outline.forEach(line => {
-    const li = document.createElement('li');
-    li.textContent = line;
-    essayOutlineList.appendChild(li);
-  });
-  essayOutlineBox.style.display = st.showOutline ? 'block' : 'none';
-  essayToggleOutlineBtn.textContent = st.showOutline ? '🧭 Ẩn dàn ý' : '🧭 Hiện dàn ý';
-
-  // Steps revealed progressively
-  essayStepsContainer.innerHTML = '';
-  const shown = Math.min(st.revealed || 0, totalSteps);
-  for (let i = 0; i < shown; i++) {
-    const step = essay.steps[i];
-    const card = document.createElement('div');
-    card.className = 'step-card';
-    const tDiv = document.createElement('div');
-    tDiv.className = 'step-card-title';
-    tDiv.textContent = step.title;
-    const bDiv = document.createElement('div');
-    bDiv.className = 'step-card-body';
-    bDiv.textContent = step.body;
-    card.appendChild(tDiv);
-    card.appendChild(bDiv);
-    essayStepsContainer.appendChild(card);
-  }
-
-  if (shown < totalSteps) {
-    essayNextStepBtn.disabled = false;
-    essayNextStepBtn.textContent = `▶ Mở bước tiếp theo (${shown}/${totalSteps})`;
-    essayShowAllBtn.textContent = 'Hiện toàn bộ lời giải';
-    essayConclusionEl.style.display = 'none';
-  } else {
-    essayNextStepBtn.disabled = true;
-    essayNextStepBtn.textContent = `✔ Đã mở đủ ${totalSteps}/${totalSteps} bước`;
-    essayShowAllBtn.textContent = 'Thu gọn lời giải';
-    essayFinalAnswerEl.textContent = essay.final_answer;
-    essayExamTipEl.textContent = essay.exam_tip;
-    essayConclusionEl.style.display = 'block';
-  }
-}
-
-// =========================================================
 // TAB 3: THI THỬ
 // =========================================================
 function startExam() {
@@ -631,10 +604,12 @@ function startExam() {
   const scope = examScopeSelect.value;
 
   let pool = QUESTIONS_DATABASE.slice();
-  if (scope === 'clean') {
-    pool = pool.filter(q => q.source === 'Ôn tập Mật mã & ATTT' || q.source === 'Nhập môn ATTT (Chuẩn)');
+  if (scope === 'theory') {
+    pool = pool.filter(q => !q.is_calc);
   } else if (scope === 'calc') {
     pool = pool.filter(q => q.is_calc);
+  } else if (scope === 'clean') {
+    pool = pool.filter(q => q.source === 'Ôn tập Mật mã & ATTT' || q.source === 'Nhập môn ATTT (Chuẩn)');
   }
 
   const count = Math.min(requestedCount, pool.length);
@@ -955,11 +930,35 @@ function setupEventListeners() {
     });
   });
 
+  if (calcTypeFilterEl) {
+    calcTypeFilterEl.addEventListener('change', () => {
+      quizCalcTypeFilter = calcTypeFilterEl.value;
+      currentPhase = 0;
+      quizShuffleOrder = null;
+      currentIndex = 0;
+      isHintVisible = false;
+      updateBadges();
+      buildQuizList();
+      renderQuestion();
+      renderGrid();
+      updateStats();
+    });
+  }
+
+  if (openCasioInlineBtn) {
+    openCasioInlineBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (window.toggleCasio580) window.toggleCasio580(true);
+    });
+  }
+
   sourceFilterEl.addEventListener('change', () => {
     quizSourceFilter = sourceFilterEl.value;
+    currentPhase = 0;
     quizShuffleOrder = null;
     currentIndex = 0;
     isHintVisible = false;
+    updateBadges();
     buildQuizList();
     renderQuestion();
     renderGrid();
@@ -1003,63 +1002,6 @@ function setupEventListeners() {
     renderQuestion();
     renderGrid();
     updateStats();
-  });
-
-  // Essay events
-  essayFilterPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      essayFilterPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      essayFilter = pill.dataset.efilter;
-      renderEssaySidebar();
-      renderActiveEssay();
-    });
-  });
-
-  essayScratchpad.addEventListener('input', () => {
-    if (!activeEssayId) return;
-    const st = getEssayEntryState(activeEssayId);
-    st.draft = essayScratchpad.value;
-    saveStorage(STORAGE_ESSAY_KEY, essayState);
-  });
-
-  essayToggleOutlineBtn.addEventListener('click', () => {
-    if (!activeEssayId) return;
-    const st = getEssayEntryState(activeEssayId);
-    st.showOutline = !st.showOutline;
-    saveStorage(STORAGE_ESSAY_KEY, essayState);
-    renderActiveEssay();
-  });
-
-  essayNextStepBtn.addEventListener('click', () => {
-    if (!activeEssayId) return;
-    const essay = ESSAY_GUIDES.find(e => e.id === activeEssayId);
-    if (!essay) return;
-    const st = getEssayEntryState(activeEssayId);
-    if ((st.revealed || 0) < essay.steps.length) {
-      st.revealed = (st.revealed || 0) + 1;
-      saveStorage(STORAGE_ESSAY_KEY, essayState);
-      renderActiveEssay();
-    }
-  });
-
-  essayShowAllBtn.addEventListener('click', () => {
-    if (!activeEssayId) return;
-    const essay = ESSAY_GUIDES.find(e => e.id === activeEssayId);
-    if (!essay) return;
-    const st = getEssayEntryState(activeEssayId);
-    st.revealed = (st.revealed || 0) >= essay.steps.length ? 0 : essay.steps.length;
-    saveStorage(STORAGE_ESSAY_KEY, essayState);
-    renderActiveEssay();
-  });
-
-  essayMasterBtn.addEventListener('click', () => {
-    if (!activeEssayId) return;
-    const st = getEssayEntryState(activeEssayId);
-    st.mastered = !st.mastered;
-    saveStorage(STORAGE_ESSAY_KEY, essayState);
-    renderEssaySidebar();
-    renderActiveEssay();
   });
 
   // Exam events
@@ -1107,9 +1049,10 @@ function setupEventListeners() {
     renderSearchResults();
   });
 
-  // Keyboard shortcuts (only in Quiz tab)
+  // Keyboard shortcuts (only in Theory / Calc Quiz tabs)
   window.addEventListener('keydown', (e) => {
-    if (currentTab !== 'quiz') return;
+    if (window.isCasioFocused && window.isCasioFocused()) return;
+    if (currentTab !== 'theory' && currentTab !== 'calc') return;
     const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
     if (['input', 'textarea', 'select'].includes(tag)) return;
     if (!currentQuestionList.length) return;

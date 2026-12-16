@@ -1,6 +1,7 @@
 # Tài liệu cá nhân / file bài tập gốc (không cần deploy lên Vercel)
 *.pdf
 *.docx
+nhap-mon-an-toan-bao-mat-thong-tin.json
 Bài tập trên lớp/
 .DS_Store
 Thumbs.db

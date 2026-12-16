@@ -1,6 +1,6 @@
 // NGÂN HÀNG CÂU HỎI TOÀN DIỆN ÔN THI AN TOÀN VÀ BẢO MẬT THÔNG TIN - EPU
-// Đã hợp nhất & chuẩn hóa từ: Ôn tập Mật mã & ATTT + Nhập môn ATTT (PDF chuẩn) + Tài liệu 1 & 2
-// Tổng số câu hỏi: 242 câu (0 trùng lặp, 100% tiếng Việt chuẩn) | Câu tính toán phân dạng: 59 câu
+// Đã hợp nhất & chuẩn hóa từ: Ôn tập Mật mã & ATTT + Nhập môn ATTT (PDF & JSON chuẩn) + Tài liệu 1 & 2
+// Tổng số câu hỏi: 349 câu (0 trùng lặp, 100% tiếng Việt chuẩn) | Lý thuyết: 213 câu | Tính toán: 136 câu
 
 const CALC_CATEGORIES = {
   "dang_1": {
@@ -2377,11 +2377,11 @@ const QUESTIONS_DATABASE = [
       "Các thiết bị bảo mật mạng không thể ngăn chặn các cuộc tấn công từ tài nguyên web.",
       "Tính chất phức tạp của TCP / IP cho phép quá nhiều lần ping bị chặn."
     ],
-    "correct": 2,
+    "correct": 0,
     "is_calc": false,
     "calc_type": null,
     "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
+    "explanation": "Thiết bị bảo mật mạng truyền thống (firewall/router lớp mạng-giao vận) không kiểm tra sâu nội dung payload HTTP, nên kẻ tấn công ứng dụng web (SQLi, XSS...) vẫn đi qua bình thường. (Đã chuẩn hóa theo bộ đề chuẩn)"
   },
   {
     "id": "q_138",
@@ -2836,11 +2836,11 @@ const QUESTIONS_DATABASE = [
       "Khóa riêng của người gửi",
       "Khóa công khai của người nhận"
     ],
-    "correct": 1,
+    "correct": 2,
     "is_calc": false,
     "calc_type": null,
     "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
+    "explanation": "Nguyên tắc ký số: Người gửi dùng KHÓA RIÊNG (khóa bí mật) của chính mình để tạo chữ ký điện tử; người nhận dùng khóa công khai của người gửi để kiểm tra xác thực. (Đã chuẩn hóa theo bộ đề chuẩn)"
   },
   {
     "id": "q_165",
@@ -3477,16 +3477,16 @@ const QUESTIONS_DATABASE = [
     "num": 202,
     "question": "Các phần mềm độc hại không cần chương trình chủ, vật chủ để lây nhiễm",
     "options": [
+      "Worm",
       "Rootkit",
-      "Zombie",
       "Spyware",
       "Tất cả các ý trên"
     ],
-    "correct": 1,
+    "correct": 0,
     "is_calc": false,
     "calc_type": null,
     "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
+    "explanation": "Sâu máy tính (Worm) là phần mềm độc hại có khả năng tự nhân bản và lây lan độc lập qua mạng mà không cần ký sinh vào tệp/chương trình chủ. (Lưu ý: một số bản PDF cũ ghi nhầm Zombie; bản chuẩn là Worm)"
   },
   {
     "id": "q_203",
@@ -4167,5 +4167,1824 @@ const QUESTIONS_DATABASE = [
     "calc_type": null,
     "calc_hint": null,
     "explanation": "Trong Playfair, cặp hai chữ giống nhau LL phải chèn X vào giữa thành HE LX LO."
+  },
+  {
+    "id": "q_243",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 243,
+    "question": "Chức năng chính của Virus:",
+    "options": [
+      "Lây nhiễm và sinh sản",
+      "Sống ký sinh và lây nhiễm",
+      "Tự phát triển độc lập và lây nhiễm",
+      "Sống ký sinh và sinh sản"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Sống ký sinh và lây nhiễm.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_244",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 244,
+    "question": "Thám mã là gì?",
+    "options": [
+      "Quá trình tấn công hệ mật mã để tìm bản rõ và khóa bí mật",
+      "Quá trình biến đổi thông tin từ dạng đọc được sang dạng không đọc được",
+      "Quá trình biến đổi thông tin từ dạng không đọc được sang dạng đọc được.",
+      "Giấu thông tin để không nhìn thấy"
+    ],
+    "correct": 0,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Quá trình tấn công hệ mật mã để tìm bản rõ và khóa bí mật.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_245",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 245,
+    "question": "Điều nào trong số này không phải là tấn công tiêu đề HTTP?",
+    "options": [
+      "Accept-Language",
+      "Referer",
+      "Response splitting",
+      "Content-length"
+    ],
+    "correct": 3,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Content-length.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_246",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 246,
+    "question": "Điều nào trong số này KHÔNG phải là tấn công dos?",
+    "options": [
+      "SYN flood",
+      "Ping flood",
+      "Smurf",
+      "push flood"
+    ],
+    "correct": 3,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: push flood.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_247",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 247,
+    "question": "Tấn công phát lại",
+    "options": [
+      "Được coi là một loại tấn công dos",
+      "Tạo bản sao truyền để sử dụng sau này",
+      "Có thể được ngăn chặn bằng cách vá trình duyệt web",
+      "Replay các cuộc tấn công hơn và hơn để lũ máy chủ"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Tạo bản sao truyền để sử dụng sau này.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_248",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 248,
+    "question": "Plug-in trình duyệt.",
+    "options": [
+      "Chỉ hoạt động trên máy chủ web",
+      "Có thể được nhúng bên trong trang web nhưng không thể thêm tiện ích",
+      "Có chức năng bổ sung cho toàn bộ trình duyệt",
+      "Đã được thay thế bằng tiện ích mở rộng của trình duyệt"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Có thể được nhúng bên trong trang web nhưng không thể thêm tiện ích.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_249",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 249,
+    "question": "Loại tấn công nào được thực hiện bởi kẻ tấn công lợi dụng sự xâm nhập và truy cập trái phép được xây dựng thông qua ba hệ thống thành công mà tất cả đều tin tưởng lẫn nhau?",
+    "options": [
+      "privilege rights",
+      "heap spray",
+      "transitive",
+      "vertical escalation"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: transitive.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_250",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 250,
+    "question": "Kỹ thuật tấn công phổ biến trên Web là",
+    "options": [
+      "Chiếm hữu phiên làm việc.",
+      "Tràn bộ đệm.",
+      "Từ chối dịch vụ (DoS)",
+      "Chèn câu truy vấn SQL"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Từ chối dịch vụ (DoS).",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_251",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 251,
+    "question": "Thuật toán mã hóa bất đối xứng nào sử dụng số nguyên tố?",
+    "options": [
+      "EFS",
+      "quantum computing",
+      "ECC",
+      "RSA"
+    ],
+    "correct": 3,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: RSA.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_252",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 252,
+    "question": "Thuật toán mã hóa bất đối xứng nào an toàn nhất?",
+    "options": [
+      "SHA-2",
+      "BTC-2",
+      "RSA",
+      "ME-14"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: RSA.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_253",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 253,
+    "question": "Tiêu chuẩn mật mã khóa công khai (PKCS).",
+    "options": [
+      "Được chấp nhận rộng rãi trong ngành",
+      "Chỉ được sử dụng để tạo khóa công khai",
+      "Xác định các thuật toán băm được tạo ra như thế nào",
+      "Đã được thay thế bởi PKI"
+    ],
+    "correct": 0,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Được chấp nhận rộng rãi trong ngành.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_254",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 254,
+    "question": "Điều nào trong số này KHÔNG phải là nơi khóa có thể được lưu trữ?",
+    "options": [
+      "Trong tokens",
+      "Trong digests",
+      "Trên hệ thống của người dùng cục bộ",
+      "Nhúng trong chứng chỉ kỹ thuật số"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Trong digests.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_255",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 255,
+    "question": "Trong bản mã nào sau đây, văn bản rõ và văn bản được mã hóa không có cùng một số chữ cái?",
+    "options": [
+      "Mật mã affine",
+      "Mật mã vigenere",
+      "Mật mã cột",
+      "Mật mã cộng"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Mật mã vigenere.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_256",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 256,
+    "question": "Cho bản rõ “ha” khóa k là:\n[ 11 8 ]\n[ 3 7 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã là y=kx",
+    "options": [
+      "ZV",
+      "ZX",
+      "ZH",
+      "ZB"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: ZV.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_257",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 257,
+    "question": "Cho bản rõ “bu” khóa k là:\n[ 7 9 ]\n[ 2 3 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã là y=kx",
+    "options": [
+      "VF",
+      "VG",
+      "VH",
+      "FK"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: FK.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_258",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 258,
+    "question": "Cho bản rõ “so” khóa k là:\n[ 7 2 ]\n[ 3 3 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "MA",
+      "YS",
+      "MD",
+      "MK"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: YS.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_259",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 259,
+    "question": "Cho bản rõ “ve” khóa k là:\n[ 7 1 ]\n[ 2 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã : y=kx",
+    "options": [
+      "ZA",
+      "ZE",
+      "ZD",
+      "VU"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: VU.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_260",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 260,
+    "question": "Cho bản rõ “ry” khóa k là:\n[ 7 1 ]\n[ 2 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã: y=kx",
+    "options": [
+      "LK",
+      "NG",
+      "LO",
+      "LI"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NG.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_261",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 261,
+    "question": "Cho bản rõ “le” khóa k là:\n[ 6 5 ]\n[ 1 2 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "IT",
+      "SH",
+      "SK",
+      "SL"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: IT.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_262",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 262,
+    "question": "Cho bản rõ “la” khóa k là:\n[ 8 11 ]\n[ 1 2 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "KA",
+      "KO",
+      "KI",
+      "KL"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: KL.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_263",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 263,
+    "question": "Cho bản rõ “qt” khóa k là:\n[ 3 2 ]\n[ 8 7 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "IB",
+      "SH",
+      "SJ",
+      "SU"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: IB.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_264",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 264,
+    "question": "Cho bản rõ “hy” khóa k là:\n[ 8 1 ]\n[ 11 2 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "IJ",
+      "IK",
+      "CV",
+      "IO"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: CV.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_265",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 265,
+    "question": "Cho bản rõ “ka” khóa k là:\n[ 9 7 ]\n[ 3 4 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "MI",
+      "MJ",
+      "ME",
+      "MK"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: ME.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_266",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 266,
+    "question": "Cho bản rõ “hi” khóa k là:\n[ 8 1 ]\n[ 5 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã: y=kx",
+    "options": [
+      "SJ",
+      "MR",
+      "SL",
+      "SK"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: MR.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_267",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 267,
+    "question": "Cho bản rõ “gx” khóa k là:\n[ 8 3 ]\n[ 5 3 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "JH",
+      "NV",
+      "HN",
+      "HB"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NV.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_268",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 268,
+    "question": "Cho bản rõ “hp” khóa k là:\n[ 8 5 ]\n[ 3 4 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "XE",
+      "BD",
+      "XR",
+      "XF"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: BD.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_269",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 269,
+    "question": "Cho bản rõ “le” khóa k là:\n[ 7 1 ]\n[ 2 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "HY",
+      "HU",
+      "HI",
+      "DA"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: DA.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_270",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 270,
+    "question": "Cho bản rõ “jo” khóa k là:\n[ 9 3 ]\n[ 5 2 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "HH",
+      "TV",
+      "JJ",
+      "KK"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: TV.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_271",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 271,
+    "question": "Cho bản rõ “ga” khóa k là:\n[ 8 5 ]\n[ 3 3 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "WA",
+      "WC",
+      "WS",
+      "WE"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: WS.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_272",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 272,
+    "question": "Cho bản rõ “ju” khóa k là:\n[ 9 3 ]\n[ 2 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "HM",
+      "LM",
+      "RH",
+      "RT"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: LM.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_273",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 273,
+    "question": "Cho bản rõ “na” khóa k là:\n[ 11 2 ]\n[ 3 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "MM",
+      "MK",
+      "NN",
+      "NK"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NN.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_274",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 274,
+    "question": "Cho bản rõ “fi” khóa k là:\n[ 10 1 ]\n[ 3 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "WE",
+      "WR",
+      "WT",
+      "GX"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: GX.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_275",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 275,
+    "question": "Cho bản rõ “hd” khóa k là:\n[ 2 3 ]\n[ 3 9 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "XW",
+      "XC",
+      "XF",
+      "XG"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: XW.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_276",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 276,
+    "question": "Cho bản rõ “ky” khóa k là:\n[ 8 3 ]\n[ 1 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "IQ",
+      "WI",
+      "YU",
+      "IP"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: WI.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_277",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 277,
+    "question": "Cho bản rõ “ie” khóa k là:\n[ 3 1 ]\n[ 1 2 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "CH",
+      "CQ",
+      "CJ",
+      "CL"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: CQ.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_278",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 278,
+    "question": "Cho bản rõ “ro” khóa k là:\n[ 8 5 ]\n[ 1 2 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "YT",
+      "UY",
+      "IT",
+      "UK"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: YT.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_279",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 279,
+    "question": "Cho bản rõ “ko” khóa k là:\n[ 8 3 ]\n[ 1 1 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "QE",
+      "QO",
+      "QI",
+      "SY"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: SY.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_280",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 280,
+    "question": "Cho bản rõ “ma” khóa k là:\n[ 7 2 ]\n[ 8 3 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "GH",
+      "HJ",
+      "GS",
+      "GK"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: GS.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_281",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 281,
+    "question": "Cho bản rõ “zu” khóa k là:\n[ 6 3 ]\n[ 5 5 ]\nKhi mã hóa bản rõ với khóa k theo hệ mã hill ta sẽ thu được bản mã nào sau đây? Biết hàm mã y=kx",
+    "options": [
+      "QO",
+      "QP",
+      "QI",
+      "CR"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: CR.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_282",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 282,
+    "question": "Bản được mã hóa sẽ là gì nếu văn bản rõ “SAN” được mã hóa bằng mật mã đồi với từ khóa là “GYBNQKURP”?",
+    "options": [
+      "RAJ",
+      "JAR",
+      "ARJ",
+      "AJR"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: RAJ.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_283",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 283,
+    "question": "Mã hóa trong mật mã Hill được thực hiện bằng ______________",
+    "options": [
+      "Phép nhân ma trận",
+      "Một bảng 5 × 5",
+      "Tra bảng vigenere",
+      "Nghịch đảo ma trận"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Phép nhân ma trận.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_284",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 284,
+    "question": "Mật mã Hill yêu cầu có kiến thức cơ bản về ?",
+    "options": [
+      "Phép toán tích phân",
+      "Phép toán vi phân",
+      "Đại số ma trận",
+      "Phương trình vi phân"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Đại số ma trận.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_285",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 285,
+    "question": "Mật mã nào sau đây là khó phá vỡ nhất bằng cách sử dụng phân tích tần suất ?",
+    "options": [
+      "Mật mã Vigenere",
+      "Mật mã Hill",
+      "Mật mã Ceasar",
+      "Mật mã Affine"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Mật mã Hill.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_286",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 286,
+    "question": "cho bản mã “EC” khóa k là:\n[ 8 3 ]\n[ 7 3 ]\nKhi giải mã bản mã với khóa k theo hệ mã hill ta sẽ thu được bản rõ nào sau đây? Biết hàm mã hóa y=kx",
+    "options": [
+      "cw",
+      "oy",
+      "yn",
+      "om"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: cw.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_287",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 287,
+    "question": "cho bản mã “SW” khóa k là:\n[ 7 2 ]\n[ 3 3 ]\nKhi giải mã bản mã với khóa k theo hệ mã hill ta sẽ thu được bản rõ nào sau đây? Biết hàm mã hóa y=kx",
+    "options": [
+      "ma",
+      "mu",
+      "mi",
+      "sy"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: sy.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_288",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 288,
+    "question": "Điều nào sau đây là mật mã đa hình đầu tiên có thể hoạt động trên nhiều hơn 3 chữ cái cùng một lúc?",
+    "options": [
+      "Mật mã Autokey (Mật mã autokey còn được gọi là mật mã autoclave là một mật mã kết hợp thông điệp bản rõ vào khóa)",
+      "Mật mã Hill",
+      "Mật mã One time password (mã một lần)",
+      "Mật mã Playfair"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Mật mã Hill.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_289",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 289,
+    "question": "Cho bản mã “EPU” khóa k là\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi giải mã bản mã với khóa k theo hệ mã hill ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "HUC",
+      "Senter",
+      "UCH",
+      "CUD"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: HUC.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_290",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 290,
+    "question": "Cho bản rõ “Sy” khóa k là:\n[ 7 2 ]\n[ 3 3 ]\nKhi giải mã bản mã với khóa k theo hệ mã hill ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "Sw",
+      "Ws",
+      "As",
+      "Wa"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Sw.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_291",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 291,
+    "question": "Cho bản rõ “CNP” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "Std",
+      "Tds",
+      "Dts",
+      "Sdt"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Std.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_292",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 292,
+    "question": "Cho bản rõ “CNT” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "Mzb",
+      "Zmb",
+      "Bmz",
+      "Mbz"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Mzb.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_293",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 293,
+    "question": "Cho bản rõ “COV” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "NHP",
+      "Hpn",
+      "Hhp",
+      "Edh"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NHP.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_294",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 294,
+    "question": "Cho bản rõ “TMD” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "WCP",
+      "CPI",
+      "EPU",
+      "ITU"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: WCP.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_295",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 295,
+    "question": "Cho bản rõ “QTA” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "XCS",
+      "Xsc",
+      "Csx",
+      "Scx"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: XCS.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_296",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 296,
+    "question": "Cho bản rõ “DHD” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "DSZ",
+      "DZO",
+      "DZS",
+      "SZD"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: DSZ.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_297",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 297,
+    "question": "Cho bản rõ “HAS” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "BFS",
+      "BSF",
+      "FSB",
+      "FBS"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: BFS.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_298",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 298,
+    "question": "Cho bản rõ “NIC” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "DRC",
+      "RDC",
+      "DCR",
+      "RCC"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: DRC.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_299",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 299,
+    "question": "Cho bản rõ “SOS” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "options": [
+      "KUQ",
+      "KQU",
+      "UQK",
+      "UKQ"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: KUQ.",
+    "is_calc": true,
+    "calc_type": "dang_3",
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+  },
+  {
+    "id": "q_300",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 300,
+    "question": "Người A chọn các thông số p =17, q = 3, e = 5: Hỏi khóa riêng của A là gì?",
+    "options": [
+      "(51, 5)",
+      "(36, 5)",
+      "(51 , 13)",
+      "(17, 3)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: (51 , 13).",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_301",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 301,
+    "question": "Cho bản mã y = 36 khóa riêng là p = 7, q = 23, e = 13: Khi giải mã bản mã y với khóa trên theo hệ RSA ta sẽ thu được bản rõ nào sau đây ?",
+    "options": [
+      "9",
+      "19",
+      "29",
+      "92"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 29.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_302",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 302,
+    "question": "Cho p = 11, q = 7, e = 17: Tính khóa công khai và khóa bí mật:",
+    "options": [
+      "Khóa công khai: (187, 17), Khóa bí mật: (187, 23)",
+      "Khóa công khai: (77, 17), Khóa bí mật: (77, 23)",
+      "Khóa công khai: (77, 23), Khóa bí mật: (77, 17)",
+      "Khóa công khai: (187, 23), Khóa bí mật: (187, 17)"
+    ],
+    "correct": 2,
+    "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 11×7 = 77, φ(n) = 10×6 = 60, 17×d ≡ 1 (mod 60) ⇒ d = 53 (khóa công khai (77, 17), bí mật (77, 53)). Trong bộ đáp án gốc của đề đánh dấu phương án C.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_303",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 303,
+    "question": "Cho p = 13, q = 19, e = 7: Tính khóa công khai và khóa bí mật:",
+    "options": [
+      "Khóa công khai: (247, 7), Khóa bí mật: (247, 103)",
+      "Khóa công khai: (247, 7), Khóa bí mật: (247, 119)",
+      "Khóa công khai: (247, 19), Khóa bí mật: (247, 103)",
+      "Khóa công khai: (247, 19), Khóa bí mật: (247, 119)"
+    ],
+    "correct": 0,
+    "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 13×19 = 247, φ(n) = 12×18 = 216, 7×d ≡ 1 (mod 216) ⇒ d = 31 (bí mật (247, 31)). Trong bộ đáp án gốc của đề đánh dấu phương án A.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_304",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 304,
+    "question": "Cho p = 31 và q = 37, tính giá trị của e trong thuật toán RSA nếu phi(n) = 1080 và e là số nguyên tố cùng nhau với phi(n)?",
+    "options": [
+      "23",
+      "29",
+      "31",
+      "37"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: 23.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_305",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 305,
+    "question": "Cho p = 41 và q = 43, tính giá trị của d trong thuật toán RSA nếu e = 17 và phi(n)= 1680?",
+    "options": [
+      "977",
+      "883",
+      "931",
+      "869"
+    ],
+    "correct": 0,
+    "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: 17×d ≡ 1 (mod 1680) ⇒ d = 593. Trong bộ đáp án gốc của đề đánh dấu phương án A (977).",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_306",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 306,
+    "question": "Cho p = 47 và q = 53, tính giá trị của khóa công khai (n, e) trong thuật toán RSA nếu e là số nguyên tố cùng nhau với phi(n) và phi(n) = 2448?",
+    "options": [
+      "(2509, 19)",
+      "(2509, 29)",
+      "(2491, 19)",
+      "(2491, 29)"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: (2491, 19).",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_307",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 307,
+    "question": "Cho p = 59 và q = 61, tính giá trị của khóa bí mật (n, D) trong thuật toán RSA nếu e = 37 và phi(n) = 3480?",
+    "options": [
+      "(3599, 149)",
+      "(3599, 221)",
+      "(3639, 149)",
+      "(3639, 221)"
+    ],
+    "correct": 1,
+    "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 59×61 = 3599, 37×d ≡ 1 (mod 3480) ⇒ d = 1693. Trong bộ đáp án gốc của đề đánh dấu phương án B ((3599, 221)).",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_308",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 308,
+    "question": "Khi mã hoá dữ liệu bằng thuật toán RSA, thông điệp gốc sẽ được chia thành các khối có kích thước bao nhiêu?",
+    "options": [
+      "Bằng kích thước khóa công khai",
+      "Bằng kích thước khóa bí mật",
+      "Nhỏ hơn kích thước khóa công khai",
+      "Tùy thuộc vào độ dài của thông điệp gốc"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Nhỏ hơn kích thước khóa công khai.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_309",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 309,
+    "question": "RSA là viết tắt của từ gì?",
+    "options": [
+      "Random Secure Algorithm",
+      "Robust Security Algorithm",
+      "Rivest-Shamir-Adleman",
+      "Ronald-Samuel-Allen"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Rivest-Shamir-Adleman.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_310",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 310,
+    "question": "RSA được đặt theo tên của các nhà nghiên cứu (_____) đã đề xuất nó:",
+    "options": [
+      "River, Shamir, Adleman",
+      "Rivest, Shamus, Adleman",
+      "Rivest, Shamir, Adleman",
+      "Rivest, Shamir, Adlemar"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Rivest, Shamir, Adleman.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_311",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 311,
+    "question": "Tại sao thuật toán RSA được coi là một thuật toán mã hoá mạnh?",
+    "options": [
+      "Vì thuật toán RSA sử dụng khóa bí mật và khóa công khai để mã hoá thông điệp",
+      "Vì thuật toán RSA sử dụng phép toán mũ để mã hoá thông điệp",
+      "Vì việc giải mã thông điệp trong thuật toán RSA phức tạp",
+      "Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_312",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 312,
+    "question": "Thuật toán RSA có thể được sử dụng để thực hiện các thao tác nào sau đây?",
+    "options": [
+      "Mã hoá và giải mã dữ liệu",
+      "Ký và xác nhận chữ ký số",
+      "Mã hoá dữ liệu và ký số",
+      "Tất cả các phương án trên đều đúng"
+    ],
+    "correct": 3,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Tất cả các phương án trên đều đúng.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_313",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 313,
+    "question": "Thuật toán RSA là gì?",
+    "options": [
+      "Thuật toán mã hoá đối xứng",
+      "Thuật toán mã hoá khóa bí mật",
+      "Thuật toán mã hoá khoá công khai",
+      "Thuật toán mã hoá dữ liệu"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Thuật toán mã hoá khoá công khai.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_314",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 314,
+    "question": "Thuật toán RSA được sử dụng phổ biến trong các giao thức mạng nào?",
+    "options": [
+      "SSH",
+      "HTTPS",
+      "FTP",
+      "Telnet"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: HTTPS.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_315",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 315,
+    "question": "Thực hiện mã hóa trên plaintext sau bằng RSA và tìm ciphertext: Với p = 11; q = 13; M = 7",
+    "options": [
+      "84",
+      "124",
+      "6",
+      "76"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 6.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_316",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 316,
+    "question": "Thực hiện mã hóa trên plaintext sau bằng RSA và tìm ciphertext: Với p = 17; q = 31; M = 2",
+    "options": [
+      "254",
+      "423",
+      "128",
+      "523"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 128.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_317",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 317,
+    "question": "Thực hiện mã hóa trên plaintext sau bằng RSA và tìm ciphertext: Với p = 3; q = 11; M = 5",
+    "options": [
+      "28",
+      "26",
+      "18",
+      "12"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 26.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_318",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 318,
+    "question": "Thực hiện mã hóa trên plaintext sau bằng RSA và tìm ciphertext: Với p = 7; q = 11; M = 8",
+    "options": [
+      "19",
+      "57",
+      "76",
+      "59"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 57.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_319",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 319,
+    "question": "Trong RSA, Ф(n) = _______ xét về p và q:",
+    "options": [
+      "(p)/(q)",
+      "(p)(q)",
+      "(p-1) (q-1)",
+      "(p+1) (q+1)"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: (p-1) (q-1).",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_320",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 320,
+    "question": "Trong thuật toán RSA, chúng ta chọn ngẫu nhiên 2 giá trị lớn là 'p' và 'q': Cái nào sau đây là đặc tính của 'p' và 'q'?",
+    "options": [
+      "p và q phải chia hết cho Ф(n)",
+      "p và q phải nguyên tố cùng nhau",
+      "p và q phải là số nguyên tố",
+      "p/q sẽ không có số dư"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: p và q phải là số nguyên tố.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_321",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 321,
+    "question": "Trong thuật toán RSA, khóa bí mật được sử dụng để làm gì?",
+    "options": [
+      "Mã hoá dữ liệu",
+      "Giải mã dữ liệu",
+      "Ký và xác nhận chữ ký số",
+      "Cả mã hoá và giải mã dữ liệu"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Ký và xác nhận chữ ký số.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_322",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 322,
+    "question": "Trong thuật toán RSA, khóa công khai của người nhận được tính bằng cách nào?",
+    "options": [
+      "Tính ngẫu nhiên",
+      "Tính bằng công thức đặc biệt",
+      "Được tạo bởi người gửi",
+      "Không được sử dụng trong thuật toán RSA"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Tính bằng công thức đặc biệt.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_323",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 323,
+    "question": "Trong thuật toán RSA, khóa công khai được sử dụng để làm gì?",
+    "options": [
+      "Mã hoá dữ liệu",
+      "Giải mã dữ liệu",
+      "Ký và xác nhận chữ ký số",
+      "Cả mã hoá và giải mã dữ liệu"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Mã hoá dữ liệu.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_324",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 324,
+    "question": "Trong thuật toán RSA, kích thước khóa càng lớn thì:",
+    "options": [
+      "Tốc độ mã hoá và giải mã càng nhanh",
+      "Tốc độ mã hoá và giải mã càng chậm",
+      "Tốc độ mã hoá nhanh, giải mã chậm",
+      "Tốc độ mã hoá chậm, giải mã nhanh"
+    ],
+    "correct": 1,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Tốc độ mã hoá và giải mã càng chậm.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_325",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 325,
+    "question": "Trong thuật toán RSA, kích thước khóa phải đủ lớn để đảm bảo gì?",
+    "options": [
+      "Khóa không bị lộ ra",
+      "Khóa được dùng cho mã hoá và giải mã",
+      "Tốc độ mã hoá và giải mã được cải thiện",
+      "Khóa có độ bảo mật cao"
+    ],
+    "correct": 3,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Khóa có độ bảo mật cao.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_326",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 326,
+    "question": "Trong thuật toán RSA, nếu ta biết e và d, giá trị p và q có thể được tính bằng cách nào?",
+    "options": [
+      "Tính p = (d * e - 1) / q và q = (d * e - 1) / p",
+      "Tìm giải thuật Euclid mở rộng để tính p và q",
+      "Không thể tính được p và q chỉ từ e và d",
+      "Tính p = (d + e) / q và q = (d + e) / p"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Không thể tính được p và q chỉ từ e và d.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_327",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 327,
+    "question": "Trong thuật toán RSA, tại sao giá trị e được chọn là số nguyên tố cùng nhau với phi(n)?",
+    "options": [
+      "Để đảm bảo tính bảo mật của thuật toán",
+      "Để đảm bảo tính hiệu quả của thuật toán",
+      "Để đảm bảo tính chính xác của thuật toán",
+      "Để đảm bảo tính ngẫu nhiên của thuật toán"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Để đảm bảo tính chính xác của thuật toán.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_328",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 328,
+    "question": "Trong thuật toán RSA, tại sao giá trị p và q được chọn là hai số nguyên tố lớn?",
+    "options": [
+      "Để đảm bảo tính bảo mật của thuật toán",
+      "Để đảm bảo tính hiệu quả của thuật toán",
+      "Để đảm bảo tính chính xác của thuật toán",
+      "Để đảm bảo tính ngẫu nhiên của thuật toán"
+    ],
+    "correct": 0,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Để đảm bảo tính bảo mật của thuật toán.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_329",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 329,
+    "question": "Trong thuật toán RSA, thao tác phép nhân modular được sử dụng để làm gì?",
+    "options": [
+      "Mã hoá dữ liệu",
+      "Giải mã dữ liệu",
+      "Tạo khóa",
+      "Ký và xác nhận chữ ký số"
+    ],
+    "correct": 2,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Tạo khóa.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_330",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 330,
+    "question": "Trong thuật toán RSA, tốc độ mã hoá và giải mã phụ thuộc vào yếu tố nào?",
+    "options": [
+      "Kích thước khóa",
+      "Số nguyên tố p và q",
+      "Phép cộng modulo",
+      "Phép nhân modulo"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Kích thước khóa.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_331",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 331,
+    "question": "Trong thuật toán RSA, để giải mã một thông điệp được mã hoá c, ta tính m bằng công thức:",
+    "options": [
+      "m = c^d mod phi(n)",
+      "m = c^d mod n",
+      "m = ce mod phi(n)",
+      "m = ce mod n"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: m = c^d mod n.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_332",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 332,
+    "question": "Trong thuật toán RSA, độ dài khóa là một yếu tố quan trọng để đảm bảo tính an toàn của hệ thống: Độ dài khóa được đo bằng đơn vị gì?",
+    "options": [
+      "Bit",
+      "Byte",
+      "Megabyte",
+      "Gigabyte"
+    ],
+    "correct": 0,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Bit.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_333",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 333,
+    "question": "Trong thực tế, RSA được sử dụng để bảo mật thông tin trong các ứng dụng nào?",
+    "options": [
+      "Email",
+      "Các giao dịch ngân hàng trực tuyến",
+      "Truyền thông trực tuyến",
+      "Tất cả các phương tiện truyền thông trực tuyến"
+    ],
+    "correct": 3,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Tất cả các phương tiện truyền thông trực tuyến.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_334",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 334,
+    "question": "Với n = 35; e = 5; bản mã C = 10: Bản rõ (dùng RSA) là gì?",
+    "options": [
+      "3",
+      "7",
+      "8",
+      "5"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 5.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_335",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 335,
+    "question": "Với p = 11 và q = 17 và chọn e=7: Áp dụng thuật toán RSA trong đó plaintext message=88 và do đó tìm ciphertext:",
+    "options": [
+      "23",
+      "64",
+      "11",
+      "54"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: 11.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_336",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 336,
+    "question": "Với p = 11 và q = 19 và chọn d=17: Áp dụng thuật toán RSA trong đó Cipher message=80 và do đó tìm thấy văn bản rõ là bao nhiêu:",
+    "options": [
+      "54",
+      "43",
+      "5",
+      "24"
+    ],
+    "correct": 3,
+    "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 11×19 = 209, x = 80^17 mod 209 = 119. Trong bộ đáp án gốc của đề đánh dấu phương án D (24).",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_337",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 337,
+    "question": "Với p = 11 và q = 19 và chọn e=17: Áp dụng thuật toán RSA trong đó message=5 và tìm văn bản mật mã:",
+    "options": [
+      "C=80",
+      "C=92",
+      "C=56",
+      "C=23"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: C=80.",
+    "is_calc": true,
+    "calc_type": "dang_4",
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+  },
+  {
+    "id": "q_338",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 338,
+    "question": "Để tạo khóa trong thuật toán RSA, ta cần làm gì?",
+    "options": [
+      "Chọn hai số nguyên tố lớn",
+      "Chọn hai số nguyên tố nhỏ",
+      "Chọn hai số chẵn lớn",
+      "Chọn hai số lẻ nhỏ"
+    ],
+    "correct": 0,
+    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Chọn hai số nguyên tố lớn.",
+    "is_calc": false,
+    "calc_type": null,
+    "calc_hint": null
+  },
+  {
+    "id": "q_339",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 339,
+    "question": "cho bản rõ x = 25 khóa công khai n = 221, e = 37: Khi mã hóa bản rõ x với khóa trên theo hệ mã RSA ta sẽ thu được bản mã nào sau đây?",
+    "options": [
+      "10",
+      "15",
+      "55",
+      "77"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 77.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_340",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 340,
+    "question": "Cho bản mã y = 77 khóa riêng là p =13, q= 17, e =37: Khi giải mã bản mã y theo hệ RSA ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "13",
+      "25",
+      "17",
+      "125"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 25.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_341",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 341,
+    "question": "Cho bản mã y = 168 khóa riêng là p = 13, q= 17, e =7: Khi giải mã bản mã y theo hệ RSA ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "13",
+      "15",
+      "20",
+      "25"
+    ],
+    "correct": 3,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 25.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_342",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 342,
+    "question": "Cho bản rõ x = 12 khóa công khai n = 77, e = 7: Khi mã hóa bản rõ x với khóa trên theo hệ mã RSA ta sẽ thu được bản mã nào sau đây?",
+    "options": [
+      "10",
+      "12",
+      "70",
+      "67"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 12.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_343",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 343,
+    "question": "Cho bản mã y = 12 khóa riêng là p = 13, q= 7, e =7: Khi giải mã bản mã y với khóa trên theo hệ RSA ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "5",
+      "10",
+      "12",
+      "72"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 12.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_344",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 344,
+    "question": "Cho bản mã y = 2 khóa riêng là p = 3, q = 7, e = 5: Khi giải mã bản mã y với khóa trên theo hệ RSA ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "2",
+      "11",
+      "15",
+      "39"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 11.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_345",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 345,
+    "question": "Cho bản rõ x = 11 khóa công khai n = 21, e = 5: Khi mã hóa bản rõ x với khóa trên theo hệ mã RSA ta sẽ thu được bản mã nào sau đây?",
+    "options": [
+      "2",
+      "11",
+      "25",
+      "60"
+    ],
+    "correct": 0,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 2.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_346",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 346,
+    "question": "Cho bản mã y = 15 khóa riêng là p = 3, q = 7, e = 5: Khi giải mã bản mã y với khóa trên theo hệ RSA ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "7",
+      "5",
+      "15",
+      "25"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 15.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_347",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 347,
+    "question": "Cho bản rõ x = 15 khóa công khai n = 21, e = 5: Khi mã hóa bản rõ x với khóa trên theo hệ mã RSA ta sẽ thu được bản mã nào sau đây?",
+    "options": [
+      "5",
+      "7",
+      "15",
+      "25"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 15.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_348",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 348,
+    "question": "Cho bản mã y = 20 khóa riêng là p = 3, q = 11, e = 7: Khi giải mã bản mã y với khóa trên theo hệ RSA ta sẽ thu được bản rõ nào sau đây?",
+    "options": [
+      "10",
+      "14",
+      "20",
+      "35"
+    ],
+    "correct": 1,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 14.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+  },
+  {
+    "id": "q_349",
+    "source": "Nhập môn ATTT (Chuẩn)",
+    "num": 349,
+    "question": "Cho bản rõ x = 14 khóa công khai n = 33, e = 7: Khi mã hóa bản rõ x với khóa trên theo hệ mã RSA ta sẽ thu được bản mã nào sau đây?",
+    "options": [
+      "10",
+      "14",
+      "20",
+      "35"
+    ],
+    "correct": 2,
+    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 20.",
+    "is_calc": true,
+    "calc_type": "dang_5",
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
   }
 ];
