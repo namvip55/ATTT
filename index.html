@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Thi An Toàn & Bảo Mật Thông Tin - EPU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Minimal Topbar (1 row) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-compact">
+        <span class="brand-mark">ATTT</span>
+        <div class="brand-info">
+          <h1>Ôn Thi An Toàn Thông Tin</h1>
+          <span id="header-subtitle" class="brand-sub">EPU • 242 câu chuẩn</span>
+        </div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Chế độ học">
+        <button class="pill-tab active" data-tab="quiz">Trắc nghiệm</button>
+        <button class="pill-tab" data-tab="essay">Tự luận <span class="pill-count" id="badge-essay">12</span></button>
+        <button class="pill-tab" data-tab="exam">Thi thử</button>
+        <button class="pill-tab" data-tab="ref">Tra cứu &amp; Công thức</button>
+      </nav>
+
+      <button id="theme-toggle-btn" class="icon-btn" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- TAB 1: TRẮC NGHIỆM -->
+    <section id="view-quiz" class="view-section">
+      <div class="toolbar-row">
+        <div class="filter-pills" id="quiz-mode-pills">
+          <button class="chip active" data-qfilter="all">Tất cả <span id="cnt-q-all"></span></button>
+          <button class="chip" data-qfilter="calc">Tính toán <span id="cnt-q-calc"></span></button>
+          <button class="chip" data-qfilter="wrong">Câu sai <span id="cnt-q-wrong"></span></button>
+          <button class="chip" data-qfilter="unanswered">Chưa làm <span id="cnt-q-unanswered"></span></button>
+        </div>
+
+        <div class="toolbar-controls">
+          <select id="source-filter" class="select-compact" aria-label="Lọc theo nguồn">
+            <option value="all">Tất cả nguồn</option>
+            <option value="Ôn tập Mật mã & ATTT">Ôn tập Mật mã &amp; ATTT</option>
+            <option value="Nhập môn ATTT (Chuẩn)">Nhập môn ATTT (Chuẩn)</option>
+            <option value="Tài liệu 1 & 2 (Đã chuẩn hóa)">Tài liệu 1 &amp; 2 (Đã chuẩn hóa)</option>
+          </select>
+          <button id="shuffle-quiz-btn" class="btn btn-ghost btn-sm" title="Xáo trộn thứ tự câu hỏi">🔀 Trộn</button>
+          <label class="switch-label" title="Bật: bấm đáp án là chấm điểm & xem giải thích ngay">
+            <input type="checkbox" id="instant-mode-toggle" checked>
+            <span>Học nhanh</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="two-col-quiz">
+        <!-- Main Stage -->
+        <div class="card quiz-stage">
+          <div class="thin-progress">
+            <div class="thin-progress-fill" id="quiz-thin-progress-fill"></div>
+          </div>
+
+          <div class="stage-meta">
+            <div class="meta-left">
+              <span class="meta-index" id="q-current-badge">Câu 1 / 0</span>
+              <span class="meta-tag" id="q-source-badge">Nguồn</span>
+              <span class="meta-tag calc" id="q-calc-badge" style="display: none;">Tính toán</span>
+            </div>
+            <button id="hint-toggle-btn" class="link-btn" style="display: none;">💡 Gợi ý [H]</button>
+          </div>
+
+          <!-- Compact Calc Formula Line -->
+          <div class="formula-strip" id="calc-type-box" style="display: none;">
+            <strong id="calc-type-title">Dạng</strong>
+            <code id="calc-type-formula"></code>
+          </div>
+
+          <!-- Question -->
+          <div class="question-text" id="q-title">Đang tải câu hỏi...</div>
+
+          <!-- Options -->
+          <div class="options-stack" id="options-list"></div>
+
+          <!-- Hint Box (collapsible) -->
+          <div class="callout callout-hint" id="hint-box" style="display: none;">
+            <div id="hint-content"></div>
+          </div>
+
+          <!-- Explanation Box -->
+          <div class="callout callout-explain" id="explanation-card" style="display: none;">
+            <div id="explanation-content"></div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="stage-footer">
+            <button class="btn btn-ghost" id="prev-btn">← Trước</button>
+            <div class="footer-right">
+              <button class="btn btn-primary" id="submit-btn" style="display: none;">Kiểm tra</button>
+              <button class="btn btn-primary" id="next-btn">Tiếp →</button>
+            </div>
+          </div>
+
+          <p class="kbd-hint">Phím tắt: 1–4 (hoặc NumLock) chọn đáp án • Enter kiểm tra / qua câu • H xem gợi ý • ← → chuyển câu</p>
+        </div>
+
+        <!-- Minimal Sidebar -->
+        <aside class="card quiz-aside">
+          <div class="aside-top">
+            <span class="aside-title">Tiến độ</span>
+            <button id="reset-btn" class="link-btn danger">Làm lại</button>
+          </div>
+
+          <div class="stats-inline">
+            <div class="stat-pill ok"><strong id="stat-correct">0</strong><span>Đúng</span></div>
+            <div class="stat-pill bad"><strong id="stat-wrong">0</strong><span>Sai</span></div>
+            <div class="stat-pill neu"><strong id="stat-rate">0%</strong><span>Chính xác</span></div>
+          </div>
+
+          <div class="progress-caption" id="progress-text">Đã làm 0 / 0 câu</div>
+
+          <div class="q-grid" id="question-grid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: TỰ LUẬN CÓ HƯỚNG DẪN -->
+    <section id="view-essay" class="view-section" style="display: none;">
+      <div class="toolbar-row">
+        <div class="filter-pills" id="essay-filter-pills">
+          <button class="chip active" data-efilter="all">Tất cả (12)</button>
+          <button class="chip" data-efilter="calc">Tính toán Mật mã (6)</button>
+          <button class="chip" data-efilter="theory">Lý thuyết Trọng tâm (6)</button>
+        </div>
+        <div class="essay-mastery-badge" id="essay-mastery-text">Đã nắm vững 0 / 12 bài</div>
+      </div>
+
+      <div class="two-col-essay">
+        <!-- Topic List -->
+        <aside class="card essay-sidebar">
+          <div class="aside-title" style="margin-bottom: 10px;">Danh sách chuyên đề</div>
+          <div id="essay-list" class="essay-list"></div>
+        </aside>
+
+        <!-- Active Essay Workspace -->
+        <div class="card essay-stage">
+          <div class="stage-meta">
+            <div class="meta-left">
+              <span class="meta-tag" id="essay-tag">Chuyên đề</span>
+              <span class="meta-tag" id="essay-difficulty">Trọng tâm</span>
+            </div>
+            <button id="essay-master-btn" class="chip">○ Đánh dấu đã nắm vững</button>
+          </div>
+
+          <h2 class="essay-title" id="essay-title">Đang tải...</h2>
+
+          <div class="essay-prompt-box" id="essay-prompt"></div>
+
+          <!-- Student Scratchpad -->
+          <div class="scratchpad-wrap">
+            <label for="essay-scratchpad" class="scratchpad-label">✏️ Tự nháp / Dàn ý của bạn (tự động lưu):</label>
+            <textarea id="essay-scratchpad" class="scratchpad-input" rows="3" placeholder="Thử tự tính hoặc gạch đầu dòng ý chính trước khi mở từng bước hướng dẫn..."></textarea>
+          </div>
+
+          <!-- Guided Step Controls -->
+          <div class="essay-actions">
+            <button id="essay-toggle-outline-btn" class="btn btn-ghost btn-sm">🧭 Hiện dàn ý</button>
+            <button id="essay-next-step-btn" class="btn btn-primary btn-sm">▶ Mở bước tiếp theo (0/3)</button>
+            <button id="essay-show-all-btn" class="btn btn-ghost btn-sm">Hiện toàn bộ lời giải</button>
+          </div>
+
+          <!-- Outline Box -->
+          <div id="essay-outline-box" class="callout callout-hint" style="display: none;">
+            <strong>🧭 Phương pháp &amp; Dàn ý gợi ý:</strong>
+            <ul id="essay-outline-list" class="outline-list"></ul>
+          </div>
+
+          <!-- Step-by-step Solution -->
+          <div id="essay-steps-container" class="essay-steps"></div>
+
+          <!-- Final Answer + Exam Tip (shown when all steps revealed) -->
+          <div id="essay-conclusion" style="display: none;">
+            <div class="callout callout-answer">
+              <strong>✅ Đáp án chốt / Tóm tắt cần nhớ:</strong>
+              <pre id="essay-final-answer" class="answer-pre"></pre>
+            </div>
+            <div class="callout callout-tip" style="margin-top: 10px;">
+              <strong>💡 Mẹo trình bày ăn điểm:</strong>
+              <span id="essay-exam-tip"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: THI THỬ -->
+    <section id="view-exam" class="view-section" style="display: none;">
+      <div class="card exam-setup" id="exam-setup">
+        <h2>Thi thử trắc nghiệm</h2>
+        <p class="muted-text">Tự động bốc câu hỏi ngẫu nhiên và xáo trộn vị trí 4 đáp án A, B, C, D.</p>
+        <div class="exam-form-grid">
+          <label class="field-block">
+            <span>Số lượng câu</span>
+            <select id="exam-count-select" class="select-compact">
+              <option value="20">20 câu</option>
+              <option value="30">30 câu</option>
+              <option value="40" selected>40 câu (Chuẩn thi)</option>
+              <option value="50">50 câu</option>
+              <option value="60">60 câu</option>
+            </select>
+          </label>
+          <label class="field-block">
+            <span>Phạm vi</span>
+            <select id="exam-scope-select" class="select-compact">
+              <option value="all">Tất cả ngân hàng</option>
+              <option value="clean">Chỉ nguồn chuẩn (Mật mã &amp; Nhập môn)</option>
+              <option value="calc">Chỉ câu Tính toán</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <button id="start-exam-btn" class="btn btn-primary">Bắt đầu làm đề</button>
+        </div>
+      </div>
+
+      <div id="exam-paper" class="exam-paper" style="display: none;">
+        <div id="exam-result" class="card exam-result" style="display: none;"></div>
+
+        <div class="card exam-sticky-bar">
+          <span id="exam-progress-label" class="aside-title">Đã chọn: 0 / 40</span>
+          <div class="toolbar-controls">
+            <div id="exam-review-filters" class="filter-pills" style="display: none;">
+              <button class="chip active" id="exam-filter-all">Tất cả</button>
+              <button class="chip" id="exam-filter-wrong">Chỉ xem câu sai</button>
+            </div>
+            <button id="exam-back-btn" class="btn btn-ghost btn-sm">← Cấu hình</button>
+            <button id="submit-exam-btn" class="btn btn-primary btn-sm">Nộp bài</button>
+          </div>
+        </div>
+
+        <div id="exam-questions" class="exam-questions-stack"></div>
+
+        <div id="exam-bottom-actions" style="display: flex; justify-content: center; padding: 8px 0;">
+          <button id="submit-exam-bottom-btn" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRA CỨU & CÔNG THỨC -->
+    <section id="view-ref" class="view-section" style="display: none;">
+      <div class="toolbar-row">
+        <div class="filter-pills">
+          <button class="chip active" id="ref-tab-search">🔍 Tra cứu câu hỏi</button>
+          <button class="chip" id="ref-tab-formulas">📐 Sổ tay 8 công thức</button>
+        </div>
+      </div>
+
+      <!-- Sub-view: Search -->
+      <div id="ref-search-pane" class="card ref-card">
+        <div class="search-row">
+          <input type="text" id="search-input" class="input-search" placeholder="Gõ từ khóa không dấu hoặc có dấu (vd: vigenere, rsa, sql, dlp, ssl)...">
+          <select id="search-source-filter" class="select-compact">
+            <option value="all">Tất cả nguồn</option>
+            <option value="Ôn tập Mật mã & ATTT">Ôn tập Mật mã &amp; ATTT</option>
+            <option value="Nhập môn ATTT (Chuẩn)">Nhập môn ATTT (Chuẩn)</option>
+            <option value="Tài liệu 1 & 2 (Đã chuẩn hóa)">Tài liệu 1 &amp; 2 (Đã chuẩn hóa)</option>
+          </select>
+          <label class="switch-label">
+            <input type="checkbox" id="search-calc-only">
+            <span>Chỉ tính toán</span>
+          </label>
+        </div>
+        <div id="search-count" class="muted-text" style="font-size: 0.88rem;"></div>
+        <div id="search-results" class="search-stack"></div>
+        <div style="text-align: center;">
+          <button id="search-more-btn" class="btn btn-ghost" style="display: none;">Xem thêm</button>
+        </div>
+      </div>
+
+      <!-- Sub-view: Cheatsheet -->
+      <div id="ref-formulas-pane" class="formulas-grid" style="display: none;"></div>
+    </section>
+
+  </main>
+
+  <script src="essays_data.js"></script>
+  <script src="questions_data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
