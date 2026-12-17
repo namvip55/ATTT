@@ -310,6 +310,42 @@ body {
   opacity: 0.85;
 }
 
+.calc-mem-bar {
+  background: var(--surface-alt, var(--surface));
+}
+
+.chip.mem-clean.active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+
+.chip.mem-tricky.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+.meta-tag.mem-clean {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.meta-tag.mem-tricky {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .meta-tag.mem-clean {
+  color: #34d399;
+}
+
+[data-theme="dark"] .meta-tag.mem-tricky {
+  color: #fbbf24;
+}
+
 .phase-chip.is-done {
   border-color: var(--ok-border);
   color: var(--ok);

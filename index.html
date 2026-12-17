@@ -63,6 +63,16 @@
         </div>
       </div>
 
+      <!-- Calc Memorize Split Bar (chỉ hiện ở tab Tính toán) -->
+      <div class="phase-bar calc-mem-bar" id="calc-memorize-bar" style="display: none;">
+        <span class="phase-bar-label">Chế độ học Tính toán:</span>
+        <div class="phase-pills" id="calc-mem-pills">
+          <button class="chip active" data-cmem="all">Tất cả <span id="cnt-cmem-all"></span></button>
+          <button class="chip mem-clean" data-cmem="memorable" title="Đáp án khác biệt rõ và duy nhất trong 136 câu — học thuộc luôn khỏi bấm">🧠 Học thuộc nhanh (Không nhiễu &amp; Không trùng) <span id="cnt-cmem-mem"></span></button>
+          <button class="chip mem-tricky" data-cmem="tricky" title="Có đáp án na ná nhau hoặc trùng đáp án với câu khác — nên bấm máy">⚠️ Có nhiễu / Trùng ĐA (Cần tính) <span id="cnt-cmem-tricky"></span></button>
+        </div>
+      </div>
+
       <!-- Phase Switcher (50 câu / phase) -->
       <div class="phase-bar" id="phase-bar">
         <span class="phase-bar-label">Lộ trình ôn (50 câu/phase):</span>
@@ -81,6 +91,7 @@
               <span class="meta-index" id="q-current-badge">Câu 1 / 0</span>
               <span class="meta-tag" id="q-source-badge">Nguồn</span>
               <span class="meta-tag calc" id="q-calc-badge" style="display: none;">Tính toán</span>
+              <span class="meta-tag" id="q-mem-badge" style="display: none;"></span>
             </div>
             <button id="hint-toggle-btn" class="link-btn" style="display: none;">⚡ Cách bấm máy bài này [H]</button>
           </div>

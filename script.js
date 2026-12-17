@@ -10,6 +10,7 @@ let currentPhase = 0; // 0-based phase index or 'all'
 let quizFilter = 'all'; // 'all' | 'wrong' | 'unanswered'
 let quizSourceFilter = 'all';
 let quizCalcTypeFilter = 'all';
+let quizCalcMemFilter = 'all'; // 'all' | 'memorable' | 'tricky'
 let quizShuffleOrder = null;
 let instantMode = true;
 let currentQuestionList = [];
@@ -40,6 +41,9 @@ const quizModePills = document.querySelectorAll('#quiz-mode-pills .chip');
 const phaseBarEl = document.getElementById('phase-bar');
 const phasePillsEl = document.getElementById('phase-pills');
 const calcTypeFilterEl = document.getElementById('calc-type-filter');
+const calcMemorizeBarEl = document.getElementById('calc-memorize-bar');
+const calcMemPills = document.querySelectorAll('#calc-mem-pills .chip');
+const qMemBadge = document.getElementById('q-mem-badge');
 const sourceFilterEl = document.getElementById('source-filter');
 const shuffleQuizBtn = document.getElementById('shuffle-quiz-btn');
 const instantModeToggle = document.getElementById('instant-mode-toggle');
@@ -206,6 +210,11 @@ function updateBadges() {
   setTxt('badge-theory', String(theoryList.length));
   setTxt('badge-calc', String(calcList.length));
 
+  const memCount = calcList.filter(q => q.calc_memorable).length;
+  setTxt('cnt-cmem-all', `(${calcList.length})`);
+  setTxt('cnt-cmem-mem', `(${memCount})`);
+  setTxt('cnt-cmem-tricky', `(${calcList.length - memCount})`);
+
   const scopePool = getPhaseSlice(getTabBasePool());
   const wrongCount = scopePool.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted && !userAnswers[q.id].isCorrect).length;
   const answeredCount = scopePool.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted).length;
@@ -228,6 +237,11 @@ function getTabBasePool() {
 
   if (currentTab === 'calc' && quizCalcTypeFilter !== 'all') {
     pool = pool.filter(q => q.calc_type === quizCalcTypeFilter);
+  }
+  if (currentTab === 'calc' && quizCalcMemFilter === 'memorable') {
+    pool = pool.filter(q => q.calc_memorable === true);
+  } else if (currentTab === 'calc' && quizCalcMemFilter === 'tricky') {
+    pool = pool.filter(q => !q.calc_memorable);
   }
   if (quizSourceFilter !== 'all') {
     pool = pool.filter(q => q.source === quizSourceFilter);
@@ -327,6 +341,9 @@ function switchTab(tabId) {
     if (calcTypeFilterEl) {
       calcTypeFilterEl.style.display = tabId === 'calc' ? 'inline-block' : 'none';
     }
+    if (calcMemorizeBarEl) {
+      calcMemorizeBarEl.style.display = tabId === 'calc' ? 'flex' : 'none';
+    }
     currentPhase = 0;
     currentIndex = 0;
     isHintVisible = false;
@@ -369,6 +386,7 @@ function renderQuestion() {
     qCurrentBadge.textContent = '0 / 0';
     qSourceBadge.textContent = 'Trống';
     qCalcBadge.style.display = 'none';
+    if (qMemBadge) qMemBadge.style.display = 'none';
     calcTypeBox.style.display = 'none';
     hintToggleBtn.style.display = 'none';
     hintBox.style.display = 'none';
@@ -396,8 +414,16 @@ function renderQuestion() {
     calcTypeBox.style.display = 'flex';
     calcTypeTitle.textContent = cat.title;
     calcTypeFormula.textContent = cat.formula;
+    if (qMemBadge) {
+      qMemBadge.style.display = 'inline-block';
+      qMemBadge.className = 'meta-tag ' + (q.calc_memorable ? 'mem-clean' : 'mem-tricky');
+      qMemBadge.textContent = q.calc_memorable
+        ? '🧠 Học thuộc nhanh'
+        : `⚠️ ${q.calc_memorable_note || 'Có nhiễu / Trùng ĐA'}`;
+    }
   } else {
     qCalcBadge.style.display = 'none';
+    if (qMemBadge) qMemBadge.style.display = 'none';
     calcTypeBox.style.display = 'none';
   }
 
@@ -949,6 +975,22 @@ function setupEventListeners() {
       quizShuffleOrder = null;
       currentIndex = 0;
       isHintVisible = false;
+      buildQuizList();
+      renderQuestion();
+      renderGrid();
+      updateStats();
+    });
+  });
+
+  calcMemPills.forEach(btn => {
+    btn.addEventListener('click', () => {
+      quizCalcMemFilter = btn.dataset.cmem || 'all';
+      calcMemPills.forEach(b => b.classList.toggle('active', b === btn));
+      currentPhase = 0;
+      quizShuffleOrder = null;
+      currentIndex = 0;
+      isHintVisible = false;
+      updateBadges();
       buildQuizList();
       renderQuestion();
       renderGrid();
