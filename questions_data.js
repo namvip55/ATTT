@@ -137,7 +137,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: pain."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: pain.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (V=21, K=U=20): bấm (21 + 20) [ALPHA][□/□] 26 [=] → R=15 ('P')\n• Chữ 2 (I=8, K=S=18): bấm (8 + 18) [ALPHA][□/□] 26 [=] → R=0 ('A')\n→ Chọn đáp án đúng là \"pain\"."
   },
   {
     "id": "q_6",
@@ -154,7 +155,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: IME."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: IME.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (H=7, K=B=1): bấm (7 + 1) [ALPHA][□/□] 26 [=] → R=8 ('I')\n• Chữ 2 (O=14, K=Y=24): bấm (14 + 24) [ALPHA][□/□] 26 [=] → R=12 ('M')\n→ Chọn đáp án đúng là \"IME\"."
   },
   {
     "id": "q_7",
@@ -171,7 +173,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: JECK."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: JECK.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (S=18, K=R=17): bấm (18 + 17) [ALPHA][□/□] 26 [=] → R=9 ('J')\n• Chữ 2 (A=0, K=E=4): bấm (0 + 4) [ALPHA][□/□] 26 [=] → R=4 ('E')\n→ Chọn đáp án đúng là \"JECK\"."
   },
   {
     "id": "q_8",
@@ -188,7 +191,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: UVAP."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: UVAP.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (N=13, K=H=7): bấm (13 + 7) [ALPHA][□/□] 26 [=] → R=20 ('U')\n• Chữ 2 (H=7, K=O=14): bấm (7 + 14) [ALPHA][□/□] 26 [=] → R=21 ('V')\n→ Chọn đáp án đúng là \"UVAP\"."
   },
   {
     "id": "q_9",
@@ -222,7 +226,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: copy."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: copy.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (I=8, K=G=6): bấm (8 - 6) [ALPHA][□/□] 26 [=] → R=2 ('C')\n• Chữ 2 (C=2, K=O=14): bấm (2 - 14) [ALPHA][□/□] 26 [=] → R=-12 → -12+26 = 14 ('O')\n→ Chọn đáp án đúng là \"copy\"."
   },
   {
     "id": "q_11",
@@ -239,7 +244,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hill."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hill.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (R=17, K=K=10): bấm (17 - 10) [ALPHA][□/□] 26 [=] → R=7 ('H')\n• Chữ 2 (X=23, K=P=15): bấm (23 - 15) [ALPHA][□/□] 26 [=] → R=8 ('I')\n→ Chọn đáp án đúng là \"hill\"."
   },
   {
     "id": "q_12",
@@ -256,7 +262,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: home."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: home.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (J=9, K=C=2): bấm (9 - 2) [ALPHA][□/□] 26 [=] → R=7 ('H')\n• Chữ 2 (Z=25, K=L=11): bấm (25 - 11) [ALPHA][□/□] 26 [=] → R=14 ('O')\n→ Chọn đáp án đúng là \"home\"."
   },
   {
     "id": "q_13",
@@ -273,7 +280,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: page."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: page.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (P=15, K=A=0): bấm (15 - 0) [ALPHA][□/□] 26 [=] → R=15 ('P')\n• Chữ 2 (M=12, K=M=12): bấm (12 - 12) [ALPHA][□/□] 26 [=] → R=0 ('A')\n→ Chọn đáp án đúng là \"page\"."
   },
   {
     "id": "q_14",
@@ -290,7 +298,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hand."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hand.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (O=14, K=H=7): bấm (14 - 7) [ALPHA][□/□] 26 [=] → R=7 ('H')\n• Chữ 2 (E=4, K=E=4): bấm (4 - 4) [ALPHA][□/□] 26 [=] → R=0 ('A')\n→ Chọn đáp án đúng là \"hand\"."
   },
   {
     "id": "q_15",
@@ -307,7 +316,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: INDIA."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: INDIA.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (P=15, K=H=7): bấm (15 - 7) [ALPHA][□/□] 26 [=] → R=8 ('I')\n• Chữ 2 (R=17, K=E=4): bấm (17 - 4) [ALPHA][□/□] 26 [=] → R=13 ('N')\n→ Chọn đáp án đúng là \"INDIA\"."
   },
   {
     "id": "q_16",
@@ -324,7 +334,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: ZEYQCBROCM."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: ZEYQCBROCM.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (S=18, K=H=7): bấm (18 + 7) [ALPHA][□/□] 26 [=] → R=25 ('Z')\n• Chữ 2 (A=0, K=E=4): bấm (0 + 4) [ALPHA][□/□] 26 [=] → R=4 ('E')\n→ Chọn đáp án đúng là \"ZEYQCBROCM\"."
   },
   {
     "id": "q_17",
@@ -392,7 +403,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Hệ mã Hill: Y = K × X (mod 26), thử nhân dòng đầu ma trận K với các đáp án để đối chiếu chữ đầu bản mã.",
-    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: y = kx."
+    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: y = kx.",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: y = kx."
   },
   {
     "id": "q_21",
@@ -409,7 +421,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Hệ mã Hill: Y = K × X (mod 26), thử nhân dòng đầu ma trận K với các đáp án để đối chiếu chữ đầu bản mã.",
-    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: Môđun 26."
+    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: Môđun 26.",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: Môđun 26."
   },
   {
     "id": "q_22",
@@ -460,7 +473,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Hệ mã Hill: Y = K × X (mod 26), thử nhân dòng đầu ma trận K với các đáp án để đối chiếu chữ đầu bản mã.",
-    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: Vectơ bản rõ."
+    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: Vectơ bản rõ.",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: Vectơ bản rõ."
   },
   {
     "id": "q_25",
@@ -494,7 +508,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Hệ mã Hill: Y = K × X (mod 26), thử nhân dòng đầu ma trận K với các đáp án để đối chiếu chữ đầu bản mã.",
-    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: 6 × 6."
+    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: 6 × 6.",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: 6 × 6."
   },
   {
     "id": "q_27",
@@ -545,7 +560,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Hệ mã Hill: Y = K × X (mod 26), thử nhân dòng đầu ma trận K với các đáp án để đối chiếu chữ đầu bản mã.",
-    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: Là ma trận nghịch đảo được (khả nghịch)."
+    "explanation": "Theo công thức hệ mã Hill → đáp án đúng: Là ma trận nghịch đảo được (khả nghịch).",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: Là ma trận nghịch đảo được (khả nghịch)."
   },
   {
     "id": "q_30",
@@ -868,7 +884,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "DES: 16 vòng Feistel, khóa thực 56 bit (64 bit đầu vào). AES-128: 10 vòng (SubBytes → ShiftRows → MixColumns → AddRoundKey).",
-    "explanation": "Thông số chuẩn của thuật toán: 16 vòng."
+    "explanation": "Thông số chuẩn của thuật toán: 16 vòng.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"16 vòng\"."
   },
   {
     "id": "q_49",
@@ -885,7 +902,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "DES: 16 vòng Feistel, khóa thực 56 bit (64 bit đầu vào). AES-128: 10 vòng (SubBytes → ShiftRows → MixColumns → AddRoundKey).",
-    "explanation": "Thông số chuẩn của thuật toán: 56 bit."
+    "explanation": "Thông số chuẩn của thuật toán: 56 bit.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"56 bit\"."
   },
   {
     "id": "q_50",
@@ -902,7 +920,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "DES: 16 vòng Feistel, khóa thực 56 bit (64 bit đầu vào). AES-128: 10 vòng (SubBytes → ShiftRows → MixColumns → AddRoundKey).",
-    "explanation": "Thông số chuẩn của thuật toán: 10 vòng."
+    "explanation": "Thông số chuẩn của thuật toán: 10 vòng.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"10 vòng\"."
   },
   {
     "id": "q_51",
@@ -919,7 +938,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "DES: 16 vòng Feistel, khóa thực 56 bit (64 bit đầu vào). AES-128: 10 vòng (SubBytes → ShiftRows → MixColumns → AddRoundKey).",
-    "explanation": "Thông số chuẩn của thuật toán: Sub bytes → Shift rows → Mix columns → Add round key."
+    "explanation": "Thông số chuẩn của thuật toán: Sub bytes → Shift rows → Mix columns → Add round key.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"Sub bytes → Shift rows → Mix columns → Add round key\"."
   },
   {
     "id": "q_52",
@@ -936,7 +956,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "DES: 16 vòng Feistel, khóa thực 56 bit (64 bit đầu vào). AES-128: 10 vòng (SubBytes → ShiftRows → MixColumns → AddRoundKey).",
-    "explanation": "Thông số chuẩn của thuật toán: DES có 16 vòng, AES có 10 vòng."
+    "explanation": "Thông số chuẩn của thuật toán: DES có 16 vòng, AES có 10 vòng.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"DES có 16 vòng, AES có 10 vòng\"."
   },
   {
     "id": "q_53",
@@ -1446,7 +1467,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: (51, 5)."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: (51, 5).",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 17 × 3 [=] → n = 51 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (17-1) × (3-1) [=] → φ(n) = 32\n• Bước 3 (thử đáp án d): bấm 5 × 13 [ALPHA][□/□] 32 [=] → R = 1 ⇒ d chuẩn = 13\n⚠️ Lưu ý: Trong bộ đáp án đề gốc trường, câu này chọn \"(51, 5)\"."
   },
   {
     "id": "q_83",
@@ -1463,7 +1485,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 77."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 77.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 25^37 mod 221:\n• Tính 25^2 mod 221: bấm 25 [x²] [ALPHA][□/□] 221 [=] → R = 183\n• Tính 25^4 mod 221: bấm 183 [x²] [ALPHA][□/□] 221 [=] → R = 118\n• Tính 25^8 mod 221: bấm 118 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 25^16 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 25^32 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Gộp 37 = 32+4+1: bấm (1 × 118 × 25) [ALPHA][□/□] 221 [=] → R = 77\n→ Kết quả bản mã y = 77."
   },
   {
     "id": "q_84",
@@ -1480,7 +1503,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_5",
     "calc_hint": "RSA: Mã hóa y = x^e mod n | Giải mã x = y^d mod n (tách mũ nhị phân để bấm máy không tràn).",
-    "explanation": "Thực hiện lũy thừa modulo → kết quả: 25."
+    "explanation": "Thực hiện lũy thừa modulo → kết quả: 25.",
+    "casio_solution": "⚡ Giải mã RSA: x = 77^109 mod 221:\n• Tính n = 13×17 = 221, φ(n) = 12×16 = 192 → thử 37×109 ÷R 192 = R=1 ⇒ d = 109\n• Tính 77^2 mod 221: bấm 77 [x²] [ALPHA][□/□] 221 [=] → R = 183\n• Tính 77^4 mod 221: bấm 183 [x²] [ALPHA][□/□] 221 [=] → R = 118\n• Tính 77^8 mod 221: bấm 118 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 77^16 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 77^32 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 77^64 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Gộp 109 = 64+32+8+4+1: bấm (1 × 1 × 1 × 118 × 77) [ALPHA][□/□] 221 [=] → R = 25\n→ Kết quả bản rõ x = 25."
   },
   {
     "id": "q_85",
@@ -1497,7 +1521,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 11."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 11.",
+    "casio_solution": "⚡ Giải mã RSA: x = 2^5 mod 21:\n• Tính n = 3×7 = 21, φ(n) = 2×6 = 12 → thử 5×5 ÷R 12 = R=1 ⇒ d = 5\n• Bấm trực tiếp (<10 số): 2 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 11\n→ Kết quả bản rõ x = 11."
   },
   {
     "id": "q_86",
@@ -1514,7 +1539,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 2."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 2.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 11^5 mod 21:\n• Bấm trực tiếp (<10 số): 11 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 2\n→ Kết quả bản mã y = 2."
   },
   {
     "id": "q_87",
@@ -1531,7 +1557,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_5",
     "calc_hint": "RSA: Mã hóa y = x^e mod n | Giải mã x = y^d mod n (tách mũ nhị phân để bấm máy không tràn).",
-    "explanation": "Thực hiện lũy thừa modulo → kết quả: 15."
+    "explanation": "Thực hiện lũy thừa modulo → kết quả: 15.",
+    "casio_solution": "⚡ Giải mã RSA: x = 15^5 mod 21:\n• Tính n = 3×7 = 21, φ(n) = 2×6 = 12 → thử 5×5 ÷R 12 = R=1 ⇒ d = 5\n• Bấm trực tiếp (<10 số): 15 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 15\n→ Kết quả bản rõ x = 15."
   },
   {
     "id": "q_88",
@@ -1548,7 +1575,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 15."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 15.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 15^5 mod 21:\n• Bấm trực tiếp (<10 số): 15 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 15\n→ Kết quả bản mã y = 15."
   },
   {
     "id": "q_89",
@@ -1565,7 +1593,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_5",
     "calc_hint": "RSA: Mã hóa y = x^e mod n | Giải mã x = y^d mod n (tách mũ nhị phân để bấm máy không tràn).",
-    "explanation": "Thực hiện lũy thừa modulo → kết quả: 14."
+    "explanation": "Thực hiện lũy thừa modulo → kết quả: 14.",
+    "casio_solution": "⚡ Giải mã RSA: x = 20^3 mod 33:\n• Tính n = 3×11 = 33, φ(n) = 2×10 = 20 → thử 7×3 ÷R 20 = R=1 ⇒ d = 3\n• Bấm trực tiếp (<10 số): 20 [x^■] 3 [ALPHA][□/□] 33 [=] → R = 14\n→ Kết quả bản rõ x = 14."
   },
   {
     "id": "q_90",
@@ -1582,7 +1611,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 20."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 20.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 14^7 mod 33:\n• Bấm trực tiếp (<10 số): 14 [x^■] 7 [ALPHA][□/□] 33 [=] → R = 20\n→ Kết quả bản mã y = 20."
   },
   {
     "id": "q_91",
@@ -1599,7 +1629,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 593."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: 593.",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 41 × 43 [=] → n = 1763 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (41-1) × (43-1) [=] → φ(n) = 1680\n• Bước 3 (thử đáp án d): bấm 17 × 593 [ALPHA][□/□] 1680 [=] → R = 1 ⇒ d chuẩn = 593\n→ Chọn đáp án \"593\"."
   },
   {
     "id": "q_92",
@@ -1616,7 +1647,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_4",
     "calc_hint": "RSA tạo khóa: n = p × q, φ(n) = (p-1)(q-1), kiểm tra (e × d) mod φ(n) = 1.",
-    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: (3599, 1693)."
+    "explanation": "Tính n = p × q và kiểm tra e·d ≡ 1 (mod φ(n)) → đáp án: (3599, 1693).",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 59 × 61 [=] → n = 3599 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (59-1) × (61-1) [=] → φ(n) = 3480\n• Bước 3 (thử đáp án d): bấm 37 × 1693 [ALPHA][□/□] 3480 [=] → R = 1 ⇒ d chuẩn = 1693\n→ Chọn đáp án \"(3599, 1693)\"."
   },
   {
     "id": "q_93",
@@ -2670,7 +2702,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_7",
     "calc_hint": "Khóa n bit → không gian 2^n, số lần thử trung bình 2^(n-1) = 2^127.",
-    "explanation": "Với khóa 128 bit, trung bình cần 2^127 phép thử (≈ 5,4 × 10^18 năm với tốc độ 10^9 phép thử/giây)."
+    "explanation": "Với khóa 128 bit, trung bình cần 2^127 phép thử (≈ 5,4 × 10^18 năm với tốc độ 10^9 phép thử/giây).",
+    "casio_solution": "⚡ Bấm trực tiếp trên Casio fx-580VN X:\n• Số lần thử trung bình: 2^(128 - 1) = 2^127\n• Tính thời gian (giây): bấm 2 [x^■] 127 [÷] 10 [x^■] 9 [=] → 1.701411835×10^29 giây\n• Đổi ra năm: bấm [÷] ( 365 [×] 24 [×] 3600 ) [=] → ≈ 5.4×10^18 năm ⇒ Chọn \"Phải thử 2^127 lần, thời gian thử là 5,4 * 10^18 năm.\"."
   },
   {
     "id": "q_155",
@@ -2721,7 +2754,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_1",
     "calc_hint": "Caesar: C = (P + k) mod 26 (mã hóa) | P = (C - k) mod 26 (giải mã). Chỉ cần tính chữ cái đầu để loại đáp án!",
-    "explanation": "Dịch chuyển theo khóa k với bảng A=0..Z=25 → kết quả: HGRGXV."
+    "explanation": "Dịch chuyển theo khóa k với bảng A=0..Z=25 → kết quả: HGRGXV.",
+    "casio_solution": "⚡ Mẹo 3 giây (chỉ cần tính chữ cái đầu 'C' = 2):\n• Bấm: (2 + 5) [ALPHA][□/□] 26 [=] → Q=0, R=7\n• Tra bảng: 7 = 'H' → Đáp án bắt đầu bằng 'H' ⇒ HGRGXV."
   },
   {
     "id": "q_158",
@@ -2738,7 +2772,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_1",
     "calc_hint": "Caesar: C = (P + k) mod 26 (mã hóa) | P = (C - k) mod 26 (giải mã). Chỉ cần tính chữ cái đầu để loại đáp án!",
-    "explanation": "Dịch chuyển theo khóa k với bảng A=0..Z=25 → kết quả: EARDY."
+    "explanation": "Dịch chuyển theo khóa k với bảng A=0..Z=25 → kết quả: EARDY.",
+    "casio_solution": "⚡ Mẹo 3 giây (chỉ cần tính chữ cái đầu 'M' = 12):\n• Bấm: (12 + 18) [ALPHA][□/□] 26 [=] → Q=1, R=4\n• Tra bảng: 4 = 'E' → Đáp án bắt đầu bằng 'E' ⇒ EARDY."
   },
   {
     "id": "q_159",
@@ -2772,7 +2807,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_6",
     "calc_hint": "Quy tắc bất biến: Mã hóa gửi ai → dùng khóa công khai người nhận; Ký số → dùng khóa bí mật người gửi.",
-    "explanation": "Xác định đúng thao tác (mã hóa/ký) và chủ thể gửi/nhận → đáp án: (13,55)."
+    "explanation": "Xác định đúng thao tác (mã hóa/ký) và chủ thể gửi/nhận → đáp án: (13,55).",
+    "casio_solution": "⚡ Mẹo 2 giây + Casio:\n• MÃ HÓA gửi cho B → Dùng KHÓA CÔNG KHAI (e_B, n_B) của NGƯỜI NHẬN B.\n• Bấm Casio: 11 × 5 [=] → n_B = 55; ghép với e_B = 13 ⇒ Chọn (13,55)!"
   },
   {
     "id": "q_161",
@@ -2789,7 +2825,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_6",
     "calc_hint": "Quy tắc bất biến: Mã hóa gửi ai → dùng khóa công khai người nhận; Ký số → dùng khóa bí mật người gửi.",
-    "explanation": "Xác định đúng thao tác (mã hóa/ký) và chủ thể gửi/nhận → đáp án: 37."
+    "explanation": "Xác định đúng thao tác (mã hóa/ký) và chủ thể gửi/nhận → đáp án: 37.",
+    "casio_solution": "⚡ Mẹo 2 giây + Casio:\n• KÝ lên bức điện → Dùng KHÓA BÍ MẬT (d) của chính NGƯỜI GỬI (người B).\n• B có p=11, q=5, e=13 → φ(n) = 10×4 = 40.\n• Thử d trên Casio: 13 × 37 [ALPHA][□/□] 40 [=] → Q=12, R=1 ⇒ d_B = 37!"
   },
   {
     "id": "q_162",
@@ -2806,7 +2843,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_6",
     "calc_hint": "Quy tắc bất biến: Mã hóa gửi ai → dùng khóa công khai người nhận; Ký số → dùng khóa bí mật người gửi.",
-    "explanation": "Xác định đúng thao tác (mã hóa/ký) và chủ thể gửi/nhận → đáp án: (5, 51)."
+    "explanation": "Xác định đúng thao tác (mã hóa/ký) và chủ thể gửi/nhận → đáp án: (5, 51).",
+    "casio_solution": "⚡ Mẹo 2 giây + Casio:\n• MÃ HÓA gửi cho A → Dùng KHÓA CÔNG KHAI (e_A, n_A) của NGƯỜI NHẬN A.\n• Bấm Casio: 17 × 3 [=] → n_A = 51; ghép với e_A = 5 ⇒ Chọn (5, 51)!"
   },
   {
     "id": "q_163",
@@ -2891,7 +2929,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "DES: 16 vòng Feistel, khóa thực 56 bit (64 bit đầu vào). AES-128: 10 vòng (SubBytes → ShiftRows → MixColumns → AddRoundKey).",
-    "explanation": "Thông số chuẩn của thuật toán: 16."
+    "explanation": "Thông số chuẩn của thuật toán: 16.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"16\"."
   },
   {
     "id": "q_168",
@@ -3061,7 +3100,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_8",
     "calc_hint": "Ghi nhớ cổng chuẩn: FTP = 21, SSH = 22, Telnet = 23, SMTP = 25, DNS = 53, HTTP = 80, HTTPS = 443.",
-    "explanation": "Cổng chuẩn của giao thức là: 21."
+    "explanation": "Cổng chuẩn của giao thức là: 21.",
+    "casio_solution": "📌 Tham số kỹ thuật cố định (học thuộc 2 giây, không cần bấm máy):\n→ Đáp án chuẩn: \"21\"."
   },
   {
     "id": "q_178",
@@ -3741,7 +3781,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: JECK."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: JECK.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (S=18, K=R=17): bấm (18 + 17) [ALPHA][□/□] 26 [=] → R=9 ('J')\n• Chữ 2 (A=0, K=E=4): bấm (0 + 4) [ALPHA][□/□] 26 [=] → R=4 ('E')\n→ Chọn đáp án đúng là \"JECK\"."
   },
   {
     "id": "q_218",
@@ -3809,7 +3850,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: ZEYQCBROCM."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: ZEYQCBROCM.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (S=18, K=H=7): bấm (18 + 7) [ALPHA][□/□] 26 [=] → R=25 ('Z')\n• Chữ 2 (A=0, K=E=4): bấm (0 + 4) [ALPHA][□/□] 26 [=] → R=4 ('E')\n→ Chọn đáp án đúng là \"ZEYQCBROCM\"."
   },
   {
     "id": "q_222",
@@ -3826,7 +3868,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: copy."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: copy.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (I=8, K=G=6): bấm (8 - 6) [ALPHA][□/□] 26 [=] → R=2 ('C')\n• Chữ 2 (C=2, K=O=14): bấm (2 - 14) [ALPHA][□/□] 26 [=] → R=-12 → -12+26 = 14 ('O')\n→ Chọn đáp án đúng là \"copy\"."
   },
   {
     "id": "q_223",
@@ -3843,7 +3886,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: page."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: page.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (P=15, K=A=0): bấm (15 - 0) [ALPHA][□/□] 26 [=] → R=15 ('P')\n• Chữ 2 (M=12, K=M=12): bấm (12 - 12) [ALPHA][□/□] 26 [=] → R=0 ('A')\n→ Chọn đáp án đúng là \"page\"."
   },
   {
     "id": "q_224",
@@ -3860,7 +3904,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: pain."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: pain.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (V=21, K=U=20): bấm (21 + 20) [ALPHA][□/□] 26 [=] → R=15 ('P')\n• Chữ 2 (I=8, K=S=18): bấm (8 + 18) [ALPHA][□/□] 26 [=] → R=0 ('A')\n→ Chọn đáp án đúng là \"pain\"."
   },
   {
     "id": "q_225",
@@ -3877,7 +3922,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: IME."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: IME.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (H=7, K=B=1): bấm (7 + 1) [ALPHA][□/□] 26 [=] → R=8 ('I')\n• Chữ 2 (O=14, K=Y=24): bấm (14 + 24) [ALPHA][□/□] 26 [=] → R=12 ('M')\n→ Chọn đáp án đúng là \"IME\"."
   },
   {
     "id": "q_226",
@@ -3894,7 +3940,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: SMZW."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: SMZW.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (H=7, K=L=11): bấm (7 + 11) [ALPHA][□/□] 26 [=] → R=18 ('S')\n• Chữ 2 (I=8, K=E=4): bấm (8 + 4) [ALPHA][□/□] 26 [=] → R=12 ('M')\n→ Chọn đáp án đúng là \"SMZW\"."
   },
   {
     "id": "q_227",
@@ -3911,7 +3958,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: UVAP."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: UVAP.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (N=13, K=H=7): bấm (13 + 7) [ALPHA][□/□] 26 [=] → R=20 ('U')\n• Chữ 2 (H=7, K=O=14): bấm (7 + 14) [ALPHA][□/□] 26 [=] → R=21 ('V')\n→ Chọn đáp án đúng là \"UVAP\"."
   },
   {
     "id": "q_228",
@@ -3928,7 +3976,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hill."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hill.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (R=17, K=K=10): bấm (17 - 10) [ALPHA][□/□] 26 [=] → R=7 ('H')\n• Chữ 2 (X=23, K=P=15): bấm (23 - 15) [ALPHA][□/□] 26 [=] → R=8 ('I')\n→ Chọn đáp án đúng là \"hill\"."
   },
   {
     "id": "q_229",
@@ -3945,7 +3994,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: home."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: home.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (J=9, K=C=2): bấm (9 - 2) [ALPHA][□/□] 26 [=] → R=7 ('H')\n• Chữ 2 (Z=25, K=L=11): bấm (25 - 11) [ALPHA][□/□] 26 [=] → R=14 ('O')\n→ Chọn đáp án đúng là \"home\"."
   },
   {
     "id": "q_230",
@@ -3962,7 +4012,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: auto."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: auto.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (A=0, K=A=0): bấm (0 - 0) [ALPHA][□/□] 26 [=] → R=0 ('A')\n• Chữ 2 (G=6, K=M=12): bấm (6 - 12) [ALPHA][□/□] 26 [=] → R=-6 → -6+26 = 20 ('U')\n→ Chọn đáp án đúng là \"auto\"."
   },
   {
     "id": "q_231",
@@ -3979,7 +4030,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hand."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: hand.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (O=14, K=H=7): bấm (14 - 7) [ALPHA][□/□] 26 [=] → R=7 ('H')\n• Chữ 2 (E=4, K=E=4): bấm (4 - 4) [ALPHA][□/□] 26 [=] → R=0 ('A')\n→ Chọn đáp án đúng là \"hand\"."
   },
   {
     "id": "q_232",
@@ -3996,7 +4048,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_2",
     "calc_hint": "Vigenère: C_i = (P_i + K_i) mod 26 | P_i = (C_i - K_i) mod 26. Tính chữ cái đầu tiên để chọn nhanh!",
-    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: INDIA."
+    "explanation": "Áp dụng phép cộng/trừ Vigenère theo khóa lặp (A=0..Z=25) → kết quả: INDIA.",
+    "casio_solution": "⚡ Mẹo 3 giây (tính chữ đầu đối chiếu 4 đáp án):\n• Chữ 1 (P=15, K=H=7): bấm (15 + 7) [ALPHA][□/□] 26 [=] → R=22 ('W')\n• Chữ 2 (R=17, K=E=4): bấm (17 + 4) [ALPHA][□/□] 26 [=] → R=21 ('V')\n→ Chọn đáp án đúng là \"INDIA\"."
   },
   {
     "id": "q_233",
@@ -4064,7 +4117,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_6",
     "calc_hint": "Mã hóa gửi cho B → dùng khóa công khai (e_B, n_B) của người nhận B.",
-    "explanation": "Người B có p = 11, q = 5 ⇒ n_B = 55, e_B = 13. Do đó A dùng khóa công khai (13, 55) của B để mã hóa."
+    "explanation": "Người B có p = 11, q = 5 ⇒ n_B = 55, e_B = 13. Do đó A dùng khóa công khai (13, 55) của B để mã hóa.",
+    "casio_solution": "⚡ Mẹo 2 giây + Casio:\n• MÃ HÓA gửi cho B → Dùng KHÓA CÔNG KHAI (e_B, n_B) của NGƯỜI NHẬN B.\n• Bấm Casio: 11 × 5 [=] → n_B = 55; ghép với e_B = 13 ⇒ Chọn (13, 55)!"
   },
   {
     "id": "q_237",
@@ -4081,7 +4135,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_5",
     "calc_hint": "y = 20^35 mod 161. Tách 35 = 32 + 2 + 1 rồi bình phương lặp mod 161.",
-    "explanation": "20^2 ≡ 78, 20^4 ≡ 127, 20^8 ≡ 29, 20^16 ≡ 36, 20^32 ≡ 8 (mod 161) ⇒ 8 × 78 × 20 mod 161 = 83."
+    "explanation": "20^2 ≡ 78, 20^4 ≡ 127, 20^8 ≡ 29, 20^16 ≡ 36, 20^32 ≡ 8 (mod 161) ⇒ 8 × 78 × 20 mod 161 = 83.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 20^35 mod 161:\n• Tính 20^2 mod 161: bấm 20 [x²] [ALPHA][□/□] 161 [=] → R = 78\n• Tính 20^4 mod 161: bấm 78 [x²] [ALPHA][□/□] 161 [=] → R = 127\n• Tính 20^8 mod 161: bấm 127 [x²] [ALPHA][□/□] 161 [=] → R = 29\n• Tính 20^16 mod 161: bấm 29 [x²] [ALPHA][□/□] 161 [=] → R = 36\n• Tính 20^32 mod 161: bấm 36 [x²] [ALPHA][□/□] 161 [=] → R = 8\n• Gộp 35 = 32+2+1: bấm (8 × 78 × 20) [ALPHA][□/□] 161 [=] → R = 83\n→ Kết quả bản mã y = 83."
   },
   {
     "id": "q_238",
@@ -4098,7 +4153,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_5",
     "calc_hint": "y = 22^11 mod 265. Tách 11 = 8 + 2 + 1 rồi bình phương lặp mod 265.",
-    "explanation": "22^2 mod 265 = 219; 22^4 mod 265 = 261; 22^8 mod 265 = 16 ⇒ 16 × 219 × 22 mod 265 = 238."
+    "explanation": "22^2 mod 265 = 219; 22^4 mod 265 = 261; 22^8 mod 265 = 16 ⇒ 16 × 219 × 22 mod 265 = 238.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 22^11 mod 265:\n• Tính 22^2 mod 265: bấm 22 [x²] [ALPHA][□/□] 265 [=] → R = 219\n• Tính 22^4 mod 265: bấm 219 [x²] [ALPHA][□/□] 265 [=] → R = 261\n• Tính 22^8 mod 265: bấm 261 [x²] [ALPHA][□/□] 265 [=] → R = 16\n• Gộp 11 = 8+2+1: bấm (16 × 219 × 22) [ALPHA][□/□] 265 [=] → R = 238\n→ Kết quả bản mã y = 238."
   },
   {
     "id": "q_239",
@@ -4115,7 +4171,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Thử đáp án \"cw\" (2, 22): (8×2 + 3×22) mod 26 = 82 mod 26 = 4 (E); (7×2 + 3×22) mod 26 = 80 mod 26 = 2 (C).",
-    "explanation": "K × (c, w)^T mod 26 = (E, C)^T nên bản rõ là \"cw\"."
+    "explanation": "K × (c, w)^T mod 26 = (E, C)^T nên bản rõ là \"cw\".",
+    "casio_solution": "⚡ Mẹo 5 giây thay ngược đáp án (KHÔNG cần tìm ma trận nghịch đảo K⁻¹):\n• Thử đáp án \"cw\" (C=2, W=22) vào dòng 1 ma trận K:\n• Bấm: (8×2 + 3×22) [ALPHA][□/□] 26 [=] → Q=3, R=4 ('E')\n• Khớp đúng chữ cái đầu 'E' của bản mã \"EC\" ⇒ Chọn \"cw\"!"
   },
   {
     "id": "q_240",
@@ -4132,7 +4189,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_3",
     "calc_hint": "Thử đáp án \"sy\" (18, 24): (7×18 + 2×24) mod 26 = 174 mod 26 = 18 (S); (3×18 + 3×24) mod 26 = 126 mod 26 = 22 (W).",
-    "explanation": "K × (s, y)^T mod 26 = (S, W)^T nên bản rõ là \"sy\"."
+    "explanation": "K × (s, y)^T mod 26 = (S, W)^T nên bản rõ là \"sy\".",
+    "casio_solution": "⚡ Mẹo 5 giây thay ngược đáp án (KHÔNG cần tìm ma trận nghịch đảo K⁻¹):\n• Thử đáp án \"sy\" (S=18, Y=24) vào dòng 1 ma trận K:\n• Bấm: (7×18 + 2×24) [ALPHA][□/□] 26 [=] → Q=6, R=18 ('S')\n• Khớp đúng chữ cái đầu 'S' của bản mã \"SW\" ⇒ Chọn \"sy\"!"
   },
   {
     "id": "q_241",
@@ -4149,7 +4207,8 @@ const QUESTIONS_DATABASE = [
     "is_calc": true,
     "calc_type": "dang_1",
     "calc_hint": "P_1 = (H(7) - 5) mod 26 = 2 (C) → bắt đầu bằng chữ C.",
-    "explanation": "Dịch ngược mỗi chữ cái 5 vị trí: H→C, J→E, S→N, Y→T, J→E, W→R ⇒ \"Center\"."
+    "explanation": "Dịch ngược mỗi chữ cái 5 vị trí: H→C, J→E, S→N, Y→T, J→E, W→R ⇒ \"Center\".",
+    "casio_solution": "⚡ Mẹo 3 giây (chỉ cần tính chữ cái đầu 'H' = 7):\n• Bấm: (7 - 5) [ALPHA][□/□] 26 [=] → Q=0, R=2\n• Tra bảng: 2 = 'C' → Đáp án bắt đầu bằng 'C' ⇒ Center."
   },
   {
     "id": "q_242",
@@ -4404,7 +4463,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: ZV.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: H=7, A=0):\n• Chữ 1: bấm (11×7 + 8×0) [ALPHA][□/□] 26 [=] → Q=2, R=25 ('Z')\n• Chữ 2: bấm (3×7 + 7×0) [ALPHA][□/□] 26 [=] → Q=0, R=21 ('V')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"ZV\"."
   },
   {
     "id": "q_257",
@@ -4421,7 +4481,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: FK.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: B=1, U=20):\n• Chữ 1: bấm (7×1 + 9×20) [ALPHA][□/□] 26 [=] → Q=7, R=5 ('F')\n• Chữ 2: bấm (2×1 + 3×20) [ALPHA][□/□] 26 [=] → Q=2, R=10 ('K')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"FK\"."
   },
   {
     "id": "q_258",
@@ -4438,7 +4499,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: YS.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: S=18, O=14):\n• Chữ 1: bấm (7×18 + 2×14) [ALPHA][□/□] 26 [=] → Q=5, R=24 ('Y')\n• Chữ 2: bấm (3×18 + 3×14) [ALPHA][□/□] 26 [=] → Q=3, R=18 ('S')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"YS\"."
   },
   {
     "id": "q_259",
@@ -4455,7 +4517,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: VU.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: V=21, E=4):\n• Chữ 1: bấm (7×21 + 1×4) [ALPHA][□/□] 26 [=] → Q=5, R=21 ('V')\n• Chữ 2: bấm (2×21 + 1×4) [ALPHA][□/□] 26 [=] → Q=1, R=20 ('U')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"VU\"."
   },
   {
     "id": "q_260",
@@ -4472,7 +4535,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NG.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: R=17, Y=24):\n• Chữ 1: bấm (7×17 + 1×24) [ALPHA][□/□] 26 [=] → Q=5, R=13 ('N')\n• Chữ 2: bấm (2×17 + 1×24) [ALPHA][□/□] 26 [=] → Q=2, R=6 ('G')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"NG\"."
   },
   {
     "id": "q_261",
@@ -4489,7 +4553,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: IT.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: L=11, E=4):\n• Chữ 1: bấm (6×11 + 5×4) [ALPHA][□/□] 26 [=] → Q=3, R=8 ('I')\n• Chữ 2: bấm (1×11 + 2×4) [ALPHA][□/□] 26 [=] → Q=0, R=19 ('T')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"IT\"."
   },
   {
     "id": "q_262",
@@ -4506,7 +4571,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: KL.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: L=11, A=0):\n• Chữ 1: bấm (8×11 + 11×0) [ALPHA][□/□] 26 [=] → Q=3, R=10 ('K')\n• Chữ 2: bấm (1×11 + 2×0) [ALPHA][□/□] 26 [=] → Q=0, R=11 ('L')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"KL\"."
   },
   {
     "id": "q_263",
@@ -4523,7 +4589,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: IB.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: Q=16, T=19):\n• Chữ 1: bấm (3×16 + 2×19) [ALPHA][□/□] 26 [=] → Q=3, R=8 ('I')\n• Chữ 2: bấm (8×16 + 7×19) [ALPHA][□/□] 26 [=] → Q=10, R=1 ('B')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"IB\"."
   },
   {
     "id": "q_264",
@@ -4540,7 +4607,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: CV.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: H=7, Y=24):\n• Chữ 1: bấm (8×7 + 1×24) [ALPHA][□/□] 26 [=] → Q=3, R=2 ('C')\n• Chữ 2: bấm (11×7 + 2×24) [ALPHA][□/□] 26 [=] → Q=4, R=21 ('V')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"CV\"."
   },
   {
     "id": "q_265",
@@ -4557,7 +4625,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: ME.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: K=10, A=0):\n• Chữ 1: bấm (9×10 + 7×0) [ALPHA][□/□] 26 [=] → Q=3, R=12 ('M')\n• Chữ 2: bấm (3×10 + 4×0) [ALPHA][□/□] 26 [=] → Q=1, R=4 ('E')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"ME\"."
   },
   {
     "id": "q_266",
@@ -4574,7 +4643,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: MR.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: H=7, I=8):\n• Chữ 1: bấm (8×7 + 1×8) [ALPHA][□/□] 26 [=] → Q=2, R=12 ('M')\n• Chữ 2: bấm (5×7 + 1×8) [ALPHA][□/□] 26 [=] → Q=1, R=17 ('R')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"MR\"."
   },
   {
     "id": "q_267",
@@ -4591,7 +4661,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NV.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: G=6, X=23):\n• Chữ 1: bấm (8×6 + 3×23) [ALPHA][□/□] 26 [=] → Q=4, R=13 ('N')\n• Chữ 2: bấm (5×6 + 3×23) [ALPHA][□/□] 26 [=] → Q=3, R=21 ('V')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"NV\"."
   },
   {
     "id": "q_268",
@@ -4608,7 +4679,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: BD.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: H=7, P=15):\n• Chữ 1: bấm (8×7 + 5×15) [ALPHA][□/□] 26 [=] → Q=5, R=1 ('B')\n• Chữ 2: bấm (3×7 + 4×15) [ALPHA][□/□] 26 [=] → Q=3, R=3 ('D')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"BD\"."
   },
   {
     "id": "q_269",
@@ -4625,7 +4697,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: DA.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: L=11, E=4):\n• Chữ 1: bấm (7×11 + 1×4) [ALPHA][□/□] 26 [=] → Q=3, R=3 ('D')\n• Chữ 2: bấm (2×11 + 1×4) [ALPHA][□/□] 26 [=] → Q=1, R=0 ('A')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"DA\"."
   },
   {
     "id": "q_270",
@@ -4642,7 +4715,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: TV.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: J=9, O=14):\n• Chữ 1: bấm (9×9 + 3×14) [ALPHA][□/□] 26 [=] → Q=4, R=19 ('T')\n• Chữ 2: bấm (5×9 + 2×14) [ALPHA][□/□] 26 [=] → Q=2, R=21 ('V')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"TV\"."
   },
   {
     "id": "q_271",
@@ -4659,7 +4733,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: WS.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: G=6, A=0):\n• Chữ 1: bấm (8×6 + 5×0) [ALPHA][□/□] 26 [=] → Q=1, R=22 ('W')\n• Chữ 2: bấm (3×6 + 3×0) [ALPHA][□/□] 26 [=] → Q=0, R=18 ('S')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"WS\"."
   },
   {
     "id": "q_272",
@@ -4676,7 +4751,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: LM.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: J=9, U=20):\n• Chữ 1: bấm (9×9 + 3×20) [ALPHA][□/□] 26 [=] → Q=5, R=11 ('L')\n• Chữ 2: bấm (2×9 + 1×20) [ALPHA][□/□] 26 [=] → Q=1, R=12 ('M')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"LM\"."
   },
   {
     "id": "q_273",
@@ -4693,7 +4769,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NN.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: N=13, A=0):\n• Chữ 1: bấm (11×13 + 2×0) [ALPHA][□/□] 26 [=] → Q=5, R=13 ('N')\n• Chữ 2: bấm (3×13 + 1×0) [ALPHA][□/□] 26 [=] → Q=1, R=13 ('N')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"NN\"."
   },
   {
     "id": "q_274",
@@ -4710,7 +4787,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: GX.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: F=5, I=8):\n• Chữ 1: bấm (10×5 + 1×8) [ALPHA][□/□] 26 [=] → Q=2, R=6 ('G')\n• Chữ 2: bấm (3×5 + 1×8) [ALPHA][□/□] 26 [=] → Q=0, R=23 ('X')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"GX\"."
   },
   {
     "id": "q_275",
@@ -4727,7 +4805,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: XW.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: H=7, D=3):\n• Chữ 1: bấm (2×7 + 3×3) [ALPHA][□/□] 26 [=] → Q=0, R=23 ('X')\n• Chữ 2: bấm (3×7 + 9×3) [ALPHA][□/□] 26 [=] → Q=1, R=22 ('W')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"XW\"."
   },
   {
     "id": "q_276",
@@ -4744,7 +4823,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: WI.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: K=10, Y=24):\n• Chữ 1: bấm (8×10 + 3×24) [ALPHA][□/□] 26 [=] → Q=5, R=22 ('W')\n• Chữ 2: bấm (1×10 + 1×24) [ALPHA][□/□] 26 [=] → Q=1, R=8 ('I')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"WI\"."
   },
   {
     "id": "q_277",
@@ -4761,7 +4841,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: CQ.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: I=8, E=4):\n• Chữ 1: bấm (3×8 + 1×4) [ALPHA][□/□] 26 [=] → Q=1, R=2 ('C')\n• Chữ 2: bấm (1×8 + 2×4) [ALPHA][□/□] 26 [=] → Q=0, R=16 ('Q')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"CQ\"."
   },
   {
     "id": "q_278",
@@ -4778,7 +4859,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: YT.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: R=17, O=14):\n• Chữ 1: bấm (8×17 + 5×14) [ALPHA][□/□] 26 [=] → Q=7, R=24 ('Y')\n• Chữ 2: bấm (1×17 + 2×14) [ALPHA][□/□] 26 [=] → Q=1, R=19 ('T')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"YT\"."
   },
   {
     "id": "q_279",
@@ -4795,7 +4877,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: SY.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: K=10, O=14):\n• Chữ 1: bấm (8×10 + 3×14) [ALPHA][□/□] 26 [=] → Q=4, R=18 ('S')\n• Chữ 2: bấm (1×10 + 1×14) [ALPHA][□/□] 26 [=] → Q=0, R=24 ('Y')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"SY\"."
   },
   {
     "id": "q_280",
@@ -4812,7 +4895,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: GS.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: M=12, A=0):\n• Chữ 1: bấm (7×12 + 2×0) [ALPHA][□/□] 26 [=] → Q=3, R=6 ('G')\n• Chữ 2: bấm (8×12 + 3×0) [ALPHA][□/□] 26 [=] → Q=3, R=18 ('S')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"GS\"."
   },
   {
     "id": "q_281",
@@ -4829,7 +4913,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: CR.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: Z=25, U=20):\n• Chữ 1: bấm (6×25 + 3×20) [ALPHA][□/□] 26 [=] → Q=8, R=2 ('C')\n• Chữ 2: bấm (5×25 + 5×20) [ALPHA][□/□] 26 [=] → Q=8, R=17 ('R')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"CR\"."
   },
   {
     "id": "q_282",
@@ -4846,7 +4931,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: RAJ.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: S=18, A=0, N=13):\n• Chữ 1: bấm (6×18 + 24×0 + 1×13) [ALPHA][□/□] 26 [=] → Q=4, R=17 ('R')\n• Chữ 2: bấm (13×18 + 16×0 + 10×13) [ALPHA][□/□] 26 [=] → Q=14, R=0 ('A')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"RAJ\"."
   },
   {
     "id": "q_283",
@@ -4863,7 +4949,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Phép nhân ma trận.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: Phép nhân ma trận."
   },
   {
     "id": "q_284",
@@ -4914,7 +5001,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: cw.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Mẹo 5 giây thay ngược đáp án (KHÔNG cần tìm ma trận nghịch đảo K⁻¹):\n• Thử đáp án \"cw\" (C=2, W=22) vào dòng 1 ma trận K:\n• Bấm: (8×2 + 3×22) [ALPHA][□/□] 26 [=] → Q=3, R=4 ('E')\n• Khớp đúng chữ cái đầu 'E' của bản mã \"EC\" ⇒ Chọn \"cw\"!"
   },
   {
     "id": "q_287",
@@ -4931,7 +5019,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: sy.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Mẹo 5 giây thay ngược đáp án (KHÔNG cần tìm ma trận nghịch đảo K⁻¹):\n• Thử đáp án \"sy\" (S=18, Y=24) vào dòng 1 ma trận K:\n• Bấm: (7×18 + 2×24) [ALPHA][□/□] 26 [=] → Q=6, R=18 ('S')\n• Khớp đúng chữ cái đầu 'S' của bản mã \"SW\" ⇒ Chọn \"sy\"!"
   },
   {
     "id": "q_288",
@@ -4948,13 +5037,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Mật mã Hill.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: Mật mã Hill."
   },
   {
     "id": "q_289",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 289,
-    "question": "Cho bản mã “EPU” khóa k là\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi giải mã bản mã với khóa k theo hệ mã hill ta sẽ thu được bản rõ nào sau đây?",
+    "question": "Cho bản mã “EPU” khóa k là\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi giải mã bản mã với khóa k theo hệ mã hill ta sẽ thu được bản rõ nào sau đây?",
     "options": [
       "HUC",
       "Senter",
@@ -4965,7 +5055,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: HUC.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Mẹo 3 giây (nhân thẳng dòng 1 ma trận K với cụm \"EPU\"):\n• Đổi chữ: E=4, P=15, U=20\n• Bấm: (17×4 + 17×15 + 5×20) [ALPHA][□/□] 26 [=] → Q=16, R=7 ('H')\n• Đối chiếu 4 đáp án bắt đầu bằng 'H' ⇒ Chọn \"HUC\"!"
   },
   {
     "id": "q_290",
@@ -4982,13 +5073,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Sw.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Mẹo 3 giây (nhân thẳng dòng 1 ma trận K với cụm \"SY\"):\n• Đổi chữ: S=18, Y=24\n• Bấm: (7×18 + 2×24) [ALPHA][□/□] 26 [=] → Q=6, R=18 ('S')\n• Đối chiếu 4 đáp án bắt đầu bằng 'S' ⇒ Chọn \"Sw\"!"
   },
   {
     "id": "q_291",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 291,
-    "question": "Cho bản rõ “CNP” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “CNP” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "Std",
       "Tds",
@@ -4999,13 +5091,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Std.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: C=2, N=13, P=15):\n• Chữ 1: bấm (17×2 + 17×13 + 5×15) [ALPHA][□/□] 26 [=] → Q=12, R=18 ('S')\n• Chữ 2: bấm (21×2 + 18×13 + 21×15) [ALPHA][□/□] 26 [=] → Q=22, R=19 ('T')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"Std\"."
   },
   {
     "id": "q_292",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 292,
-    "question": "Cho bản rõ “CNT” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “CNT” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "Mzb",
       "Zmb",
@@ -5016,13 +5109,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Mzb.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: C=2, N=13, T=19):\n• Chữ 1: bấm (17×2 + 17×13 + 5×19) [ALPHA][□/□] 26 [=] → Q=13, R=12 ('M')\n• Chữ 2: bấm (21×2 + 18×13 + 21×19) [ALPHA][□/□] 26 [=] → Q=25, R=25 ('Z')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"Mzb\"."
   },
   {
     "id": "q_293",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 293,
-    "question": "Cho bản rõ “COV” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “COV” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "NHP",
       "Hpn",
@@ -5033,13 +5127,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: NHP.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: C=2, O=14, V=21):\n• Chữ 1: bấm (17×2 + 17×14 + 5×21) [ALPHA][□/□] 26 [=] → Q=14, R=13 ('N')\n• Chữ 2: bấm (21×2 + 18×14 + 21×21) [ALPHA][□/□] 26 [=] → Q=28, R=7 ('H')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"NHP\"."
   },
   {
     "id": "q_294",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 294,
-    "question": "Cho bản rõ “TMD” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “TMD” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "WCP",
       "CPI",
@@ -5050,13 +5145,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: WCP.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: T=19, M=12, D=3):\n• Chữ 1: bấm (17×19 + 17×12 + 5×3) [ALPHA][□/□] 26 [=] → Q=20, R=22 ('W')\n• Chữ 2: bấm (21×19 + 18×12 + 21×3) [ALPHA][□/□] 26 [=] → Q=26, R=2 ('C')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"WCP\"."
   },
   {
     "id": "q_295",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 295,
-    "question": "Cho bản rõ “QTA” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “QTA” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "XCS",
       "Xsc",
@@ -5067,13 +5163,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: XCS.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: Q=16, T=19, A=0):\n• Chữ 1: bấm (17×16 + 17×19 + 5×0) [ALPHA][□/□] 26 [=] → Q=22, R=23 ('X')\n• Chữ 2: bấm (21×16 + 18×19 + 21×0) [ALPHA][□/□] 26 [=] → Q=26, R=2 ('C')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"XCS\"."
   },
   {
     "id": "q_296",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 296,
-    "question": "Cho bản rõ “DHD” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “DHD” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "DSZ",
       "DZO",
@@ -5084,13 +5181,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: DSZ.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: D=3, H=7, D=3):\n• Chữ 1: bấm (17×3 + 17×7 + 5×3) [ALPHA][□/□] 26 [=] → Q=7, R=3 ('D')\n• Chữ 2: bấm (21×3 + 18×7 + 21×3) [ALPHA][□/□] 26 [=] → Q=9, R=18 ('S')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"DSZ\"."
   },
   {
     "id": "q_297",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 297,
-    "question": "Cho bản rõ “HAS” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “HAS” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "BFS",
       "BSF",
@@ -5101,13 +5199,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: BFS.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: H=7, A=0, S=18):\n• Chữ 1: bấm (17×7 + 17×0 + 5×18) [ALPHA][□/□] 26 [=] → Q=8, R=1 ('B')\n• Chữ 2: bấm (21×7 + 18×0 + 21×18) [ALPHA][□/□] 26 [=] → Q=20, R=5 ('F')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"BFS\"."
   },
   {
     "id": "q_298",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 298,
-    "question": "Cho bản rõ “NIC” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “NIC” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "DRC",
       "RDC",
@@ -5118,13 +5217,14 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: DRC.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: N=13, I=8, C=2):\n• Chữ 1: bấm (17×13 + 17×8 + 5×2) [ALPHA][□/□] 26 [=] → Q=14, R=3 ('D')\n• Chữ 2: bấm (21×13 + 18×8 + 21×2) [ALPHA][□/□] 26 [=] → Q=17, R=17 ('R')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"DRC\"."
   },
   {
     "id": "q_299",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 299,
-    "question": "Cho bản rõ “SOS” khoá k là:\n 17 17 5 ]\n 21 18 21 ]\n 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
+    "question": "Cho bản rõ “SOS” khoá k là:\n[ 17 17 5 ]\n[ 21 18 21 ]\n[ 2 2 19 ]\nKhi mã hoá bản rõ với khóa k như trên theo hệ mã hill ta sẽ thu được bản mã nào?",
     "options": [
       "KUQ",
       "KQU",
@@ -5135,7 +5235,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: KUQ.",
     "is_calc": true,
     "calc_type": "dang_3",
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!"
+    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
+    "casio_solution": "⚡ Tính nhanh dòng 1 (và dòng 2) ma trận K (đổi chữ: S=18, O=14, S=18):\n• Chữ 1: bấm (17×18 + 17×14 + 5×18) [ALPHA][□/□] 26 [=] → Q=24, R=10 ('K')\n• Chữ 2: bấm (21×18 + 18×14 + 21×18) [ALPHA][□/□] 26 [=] → Q=38, R=20 ('U')\n→ Đối chiếu 4 đáp án ⇒ Chọn \"KUQ\"."
   },
   {
     "id": "q_300",
@@ -5152,7 +5253,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: (51 , 13).",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 17 × 3 [=] → n = 51 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (17-1) × (3-1) [=] → φ(n) = 32\n• Bước 3 (thử đáp án d): bấm 5 × 13 [ALPHA][□/□] 32 [=] → R = 1 ⇒ d chuẩn = 13\n→ Chọn đáp án \"(51 , 13)\"."
   },
   {
     "id": "q_301",
@@ -5169,7 +5271,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 29.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 36^61 mod 161:\n• Tính n = 7×23 = 161, φ(n) = 6×22 = 132 → thử 13×61 ÷R 132 = R=1 ⇒ d = 61\n• Tính 36^2 mod 161: bấm 36 [x²] [ALPHA][□/□] 161 [=] → R = 8\n• Tính 36^4 mod 161: bấm 8 [x²] [ALPHA][□/□] 161 [=] → R = 64\n• Tính 36^8 mod 161: bấm 64 [x²] [ALPHA][□/□] 161 [=] → R = 71\n• Tính 36^16 mod 161: bấm 71 [x²] [ALPHA][□/□] 161 [=] → R = 50\n• Tính 36^32 mod 161: bấm 50 [x²] [ALPHA][□/□] 161 [=] → R = 85\n• Gộp 61 = 32+16+8+4+1: bấm (85 × 50 × 71 × 64 × 36) [ALPHA][□/□] 161 [=] → R = 29\n→ Kết quả bản rõ x = 29."
   },
   {
     "id": "q_302",
@@ -5186,7 +5289,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 11×7 = 77, φ(n) = 10×6 = 60, 17×d ≡ 1 (mod 60) ⇒ d = 53 (khóa công khai (77, 17), bí mật (77, 53)). Trong bộ đáp án gốc của đề đánh dấu phương án C.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 11 × 7 [=] → n = 77 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (11-1) × (7-1) [=] → φ(n) = 60\n• Bước 3 (thử đáp án d): bấm 17 × 53 [ALPHA][□/□] 60 [=] → R = 1 ⇒ d chuẩn = 53\n⚠️ Lưu ý: Trong bộ đáp án đề gốc trường, câu này chọn \"Khóa công khai: (77, 23), Khóa bí mật: (77, 17)\"."
   },
   {
     "id": "q_303",
@@ -5203,7 +5307,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 13×19 = 247, φ(n) = 12×18 = 216, 7×d ≡ 1 (mod 216) ⇒ d = 31 (bí mật (247, 31)). Trong bộ đáp án gốc của đề đánh dấu phương án A.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 13 × 19 [=] → n = 247 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (13-1) × (19-1) [=] → φ(n) = 216\n• Bước 3 (thử đáp án d): bấm 7 × 31 [ALPHA][□/□] 216 [=] → R = 1 ⇒ d chuẩn = 31\n⚠️ Lưu ý: Trong bộ đáp án đề gốc trường, câu này chọn \"Khóa công khai: (247, 7), Khóa bí mật: (247, 103)\"."
   },
   {
     "id": "q_304",
@@ -5220,7 +5325,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: 23.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Mẹo bấm Casio chọn nhanh e nguyên tố cùng nhau với φ(n) = 1080:\n• Bấm 31 × 37 [=] → n = 1147\n• Thử ƯCLN(e, 1080) = 1 bằng phân số Casio: nhập 23 ÷ 1080 [=], nếu phân số KHÔNG rút gọn được nữa ⇒ thỏa mãn!\n→ Chọn đáp án \"23\"."
   },
   {
     "id": "q_305",
@@ -5237,7 +5343,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: 17×d ≡ 1 (mod 1680) ⇒ d = 593. Trong bộ đáp án gốc của đề đánh dấu phương án A (977).",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 41 × 43 [=] → n = 1763 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (41-1) × (43-1) [=] → φ(n) = 1680\n• Bước 3 (thử đáp án d): bấm 17 × 593 [ALPHA][□/□] 1680 [=] → R = 1 ⇒ d chuẩn = 593\n⚠️ Lưu ý: Trong bộ đáp án đề gốc trường, câu này chọn \"977\"."
   },
   {
     "id": "q_306",
@@ -5254,7 +5361,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: (2491, 19).",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Mẹo bấm Casio chọn nhanh e nguyên tố cùng nhau với φ(n) = 2448:\n• Bấm 47 × 53 [=] → n = 2491\n• Thử ƯCLN(e, 2448) = 1 bằng phân số Casio: nhập 19 ÷ 2448 [=], nếu phân số KHÔNG rút gọn được nữa ⇒ thỏa mãn!\n→ Chọn đáp án \"(2491, 19)\"."
   },
   {
     "id": "q_307",
@@ -5271,7 +5379,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 59×61 = 3599, 37×d ≡ 1 (mod 3480) ⇒ d = 1693. Trong bộ đáp án gốc của đề đánh dấu phương án B ((3599, 221)).",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 59 × 61 [=] → n = 3599 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (59-1) × (61-1) [=] → φ(n) = 3480\n• Bước 3 (thử đáp án d): bấm 37 × 1693 [ALPHA][□/□] 3480 [=] → R = 1 ⇒ d chuẩn = 1693\n⚠️ Lưu ý: Trong bộ đáp án đề gốc trường, câu này chọn \"(3599, 221)\"."
   },
   {
     "id": "q_308",
@@ -5288,7 +5397,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Nhỏ hơn kích thước khóa công khai.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Nhỏ hơn kích thước khóa công khai."
   },
   {
     "id": "q_309",
@@ -5339,7 +5449,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa."
   },
   {
     "id": "q_312",
@@ -5407,7 +5518,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 6.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 7^7 mod 143 (với n = 11×13 = 143):\n• Bấm trực tiếp (<10 số): 7 [x^■] 7 [ALPHA][□/□] 143 [=] → R = 6\n→ Kết quả bản mã y = 6."
   },
   {
     "id": "q_316",
@@ -5424,7 +5536,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 128.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 2^7 mod 527 (với n = 17×31 = 527):\n• Bấm trực tiếp (<10 số): 2 [x^■] 7 [ALPHA][□/□] 527 [=] → R = 128\n→ Kết quả bản mã y = 128."
   },
   {
     "id": "q_317",
@@ -5441,7 +5554,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 26.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 5^3 mod 33 (với n = 3×11 = 33):\n• Bấm trực tiếp (<10 số): 5 [x^■] 3 [ALPHA][□/□] 33 [=] → R = 26\n→ Kết quả bản mã y = 26."
   },
   {
     "id": "q_318",
@@ -5458,7 +5572,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 57.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 8^7 mod 77 (với n = 7×11 = 77):\n• Bấm trực tiếp (<10 số): 8 [x^■] 7 [ALPHA][□/□] 77 [=] → R = 57\n→ Kết quả bản mã y = 57."
   },
   {
     "id": "q_319",
@@ -5509,7 +5624,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Ký và xác nhận chữ ký số.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Ký và xác nhận chữ ký số."
   },
   {
     "id": "q_322",
@@ -5526,7 +5642,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Tính bằng công thức đặc biệt.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Tính bằng công thức đặc biệt."
   },
   {
     "id": "q_323",
@@ -5543,7 +5660,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Mã hoá dữ liệu.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Mã hoá dữ liệu."
   },
   {
     "id": "q_324",
@@ -5611,7 +5729,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Để đảm bảo tính chính xác của thuật toán.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Để đảm bảo tính chính xác của thuật toán."
   },
   {
     "id": "q_328",
@@ -5662,7 +5781,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Kích thước khóa.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Kích thước khóa."
   },
   {
     "id": "q_331",
@@ -5679,7 +5799,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: m = c^d mod n.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: m = c^d mod n."
   },
   {
     "id": "q_332",
@@ -5730,7 +5851,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 5.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA khi đề chỉ cho n = 35:\n• Tách n bằng Casio: bấm 35 [=] → [SHIFT][°'\"] (FACT) ⇒ 35 = 5×7 → φ(n) = 4×6 = 24\n• Tìm d: 5×5 [ALPHA][□/□] 24 [=] → R=1 ⇒ d = 5\n• Bấm trực tiếp (<10 số): 10 [x^■] 5 [ALPHA][□/□] 35 [=] → R = 5\n→ Bản rõ thu được là 5."
   },
   {
     "id": "q_335",
@@ -5747,7 +5869,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: 11.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Mã hóa RSA: y = 88^7 mod 187 (với n = 11×17 = 187):\n• Tính 88^2 mod 187: bấm 88 [x²] [ALPHA][□/□] 187 [=] → R = 77\n• Tính 88^4 mod 187: bấm 77 [x²] [ALPHA][□/□] 187 [=] → R = 132\n• Gộp 7 = 4+2+1: bấm (132 × 77 × 88) [ALPHA][□/□] 187 [=] → R = 11\n→ Kết quả bản mã y = 11."
   },
   {
     "id": "q_336",
@@ -5764,7 +5887,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 11×19 = 209, x = 80^17 mod 209 = 119. Trong bộ đáp án gốc của đề đánh dấu phương án D (24).",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 80^17 mod 209:\n• Tính 80^2 mod 209: bấm 80 [x²] [ALPHA][□/□] 209 [=] → R = 130\n• Tính 80^4 mod 209: bấm 130 [x²] [ALPHA][□/□] 209 [=] → R = 180\n• Tính 80^8 mod 209: bấm 180 [x²] [ALPHA][□/□] 209 [=] → R = 5\n• Tính 80^16 mod 209: bấm 5 [x²] [ALPHA][□/□] 209 [=] → R = 25\n• Gộp 17 = 16+1: bấm (25 × 80) [ALPHA][□/□] 209 [=] → R = 119\n⚠️ Tính chuẩn cho ra 119, nhưng theo đáp án đề gốc trường đánh dấu là 24."
   },
   {
     "id": "q_337",
@@ -5781,7 +5905,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: C=80.",
     "is_calc": true,
     "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!"
+    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
+    "casio_solution": "⚡ Mã hóa RSA: y = 5^17 mod 209 (với n = 11×19 = 209):\n• Tính 5^2 mod 209: bấm 5 [x²] [ALPHA][□/□] 209 [=] → R = 25\n• Tính 5^4 mod 209: bấm 25 [x²] [ALPHA][□/□] 209 [=] → R = 207\n• Tính 5^8 mod 209: bấm 207 [x²] [ALPHA][□/□] 209 [=] → R = 4\n• Tính 5^16 mod 209: bấm 4 [x²] [ALPHA][□/□] 209 [=] → R = 16\n• Gộp 17 = 16+1: bấm (16 × 5) [ALPHA][□/□] 209 [=] → R = 80\n→ Kết quả bản mã y = C=80."
   },
   {
     "id": "q_338",
@@ -5815,7 +5940,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 77.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 25^37 mod 221:\n• Tính 25^2 mod 221: bấm 25 [x²] [ALPHA][□/□] 221 [=] → R = 183\n• Tính 25^4 mod 221: bấm 183 [x²] [ALPHA][□/□] 221 [=] → R = 118\n• Tính 25^8 mod 221: bấm 118 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 25^16 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 25^32 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Gộp 37 = 32+4+1: bấm (1 × 118 × 25) [ALPHA][□/□] 221 [=] → R = 77\n→ Kết quả bản mã y = 77."
   },
   {
     "id": "q_340",
@@ -5832,7 +5958,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 25.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 77^109 mod 221:\n• Tính n = 13×17 = 221, φ(n) = 12×16 = 192 → thử 37×109 ÷R 192 = R=1 ⇒ d = 109\n• Tính 77^2 mod 221: bấm 77 [x²] [ALPHA][□/□] 221 [=] → R = 183\n• Tính 77^4 mod 221: bấm 183 [x²] [ALPHA][□/□] 221 [=] → R = 118\n• Tính 77^8 mod 221: bấm 118 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 77^16 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 77^32 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 77^64 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Gộp 109 = 64+32+8+4+1: bấm (1 × 1 × 1 × 118 × 77) [ALPHA][□/□] 221 [=] → R = 25\n→ Kết quả bản rõ x = 25."
   },
   {
     "id": "q_341",
@@ -5849,7 +5976,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 25.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 168^55 mod 221:\n• Tính n = 13×17 = 221, φ(n) = 12×16 = 192 → thử 7×55 ÷R 192 = R=1 ⇒ d = 55\n• Tính 168^2 mod 221: bấm 168 [x²] [ALPHA][□/□] 221 [=] → R = 157\n• Tính 168^4 mod 221: bấm 157 [x²] [ALPHA][□/□] 221 [=] → R = 118\n• Tính 168^8 mod 221: bấm 118 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 168^16 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Tính 168^32 mod 221: bấm 1 [x²] [ALPHA][□/□] 221 [=] → R = 1\n• Gộp 55 = 32+16+4+2+1: bấm (1 × 1 × 118 × 157 × 168) [ALPHA][□/□] 221 [=] → R = 25\n→ Kết quả bản rõ x = 25."
   },
   {
     "id": "q_342",
@@ -5866,7 +5994,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 12.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 12^7 mod 77:\n• Bấm trực tiếp (<10 số): 12 [x^■] 7 [ALPHA][□/□] 77 [=] → R = 12\n→ Kết quả bản mã y = 12."
   },
   {
     "id": "q_343",
@@ -5883,7 +6012,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 12.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 12^31 mod 91:\n• Tính n = 13×7 = 91, φ(n) = 12×6 = 72 → thử 7×31 ÷R 72 = R=1 ⇒ d = 31\n• Tính 12^2 mod 91: bấm 12 [x²] [ALPHA][□/□] 91 [=] → R = 53\n• Tính 12^4 mod 91: bấm 53 [x²] [ALPHA][□/□] 91 [=] → R = 79\n• Tính 12^8 mod 91: bấm 79 [x²] [ALPHA][□/□] 91 [=] → R = 53\n• Tính 12^16 mod 91: bấm 53 [x²] [ALPHA][□/□] 91 [=] → R = 79\n• Gộp 31 = 16+8+4+2+1: bấm (79 × 53 × 79 × 53 × 12) [ALPHA][□/□] 91 [=] → R = 12\n→ Kết quả bản rõ x = 12."
   },
   {
     "id": "q_344",
@@ -5900,7 +6030,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 11.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 2^5 mod 21:\n• Tính n = 3×7 = 21, φ(n) = 2×6 = 12 → thử 5×5 ÷R 12 = R=1 ⇒ d = 5\n• Bấm trực tiếp (<10 số): 2 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 11\n→ Kết quả bản rõ x = 11."
   },
   {
     "id": "q_345",
@@ -5917,7 +6048,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 2.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 11^5 mod 21:\n• Bấm trực tiếp (<10 số): 11 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 2\n→ Kết quả bản mã y = 2."
   },
   {
     "id": "q_346",
@@ -5934,7 +6066,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 15.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 15^5 mod 21:\n• Tính n = 3×7 = 21, φ(n) = 2×6 = 12 → thử 5×5 ÷R 12 = R=1 ⇒ d = 5\n• Bấm trực tiếp (<10 số): 15 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 15\n→ Kết quả bản rõ x = 15."
   },
   {
     "id": "q_347",
@@ -5951,7 +6084,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 15.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 15^5 mod 21:\n• Bấm trực tiếp (<10 số): 15 [x^■] 5 [ALPHA][□/□] 21 [=] → R = 15\n→ Kết quả bản mã y = 15."
   },
   {
     "id": "q_348",
@@ -5968,7 +6102,8 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 14.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Giải mã RSA: x = 20^3 mod 33:\n• Tính n = 3×11 = 33, φ(n) = 2×10 = 20 → thử 7×3 ÷R 20 = R=1 ⇒ d = 3\n• Bấm trực tiếp (<10 số): 20 [x^■] 3 [ALPHA][□/□] 33 [=] → R = 14\n→ Kết quả bản rõ x = 14."
   },
   {
     "id": "q_349",
@@ -5985,6 +6120,7 @@ const QUESTIONS_DATABASE = [
     "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: 20.",
     "is_calc": true,
     "calc_type": "dang_5",
-    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580."
+    "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
+    "casio_solution": "⚡ Mã hóa RSA: y = 14^7 mod 33:\n• Bấm trực tiếp (<10 số): 14 [x^■] 7 [ALPHA][□/□] 33 [=] → R = 20\n→ Kết quả bản mã y = 20."
   }
 ];

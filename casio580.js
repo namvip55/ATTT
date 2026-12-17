@@ -129,6 +129,21 @@
         i += 3;
         continue;
       }
+      if (str.startsWith('e^', i)) {
+        tokens.push('e^');
+        i += 2;
+        continue;
+      }
+      if (str.toLowerCase().startsWith('pi', i)) {
+        tokens.push('π');
+        i += 2;
+        continue;
+      }
+      if (ch === 'e' || ch === 'π') {
+        tokens.push(ch);
+        i++;
+        continue;
+      }
       if (ch === '*') {
         tokens.push('×');
         i++;
@@ -167,6 +182,21 @@
       }
       if (t === 'Ans') {
         out.push({ type: 'num', value: ansValue });
+        i++;
+        continue;
+      }
+      if (t === 'e') {
+        out.push({ type: 'num', value: Math.E });
+        i++;
+        continue;
+      }
+      if (t === 'π') {
+        out.push({ type: 'num', value: Math.PI });
+        i++;
+        continue;
+      }
+      if (t === 'e^') {
+        out.push({ type: 'exp_e' });
         i++;
         continue;
       }
@@ -228,7 +258,7 @@
 
     function canStartImplicitFactor(tok) {
       if (!tok) return false;
-      if (tok.type === 'num') return true;
+      if (tok.type === 'num' || tok.type === 'exp_e') return true;
       if (tok.type === 'paren' && tok.value === '(') return true;
       return false;
     }
@@ -271,6 +301,12 @@
 
     function parseUnary() {
       const next = peek();
+      if (next && next.type === 'exp_e') {
+        consume();
+        const val = Math.exp(parseUnary());
+        if (!Number.isFinite(val)) throw new Error('Math ERROR');
+        return val;
+      }
       if (next && next.type === 'op' && (next.value === '-' || next.value === '+' || next.value === 'neg')) {
         consume();
         const val = parseUnary();
@@ -449,6 +485,7 @@
   };
 
   let helperTimer = null;
+  let modGuideTimer = null;
   let widgetEl = null;
   let lcdEl = null;
   let exprEl = null;
@@ -458,12 +495,13 @@
   let guideBtnEl = null;
   let shiftKeyEl = null;
   let alphaKeyEl = null;
+  let fracKeyEl = null;
   let indShiftEl = null;
   let indAlphaEl = null;
   let indDivREl = null;
   let shiftTargetEls = [];
   let alphaTargetEls = [];
-  let factKeyEl = null;
+  let shiftOverrideEls = [];
 
   function tokenToDisplay(tok) {
     if (tok === 'neg') return '⁻';
@@ -485,9 +523,7 @@
 
     shiftTargetEls.forEach((el) => el.classList.toggle('is-shift-target', state.shift));
     alphaTargetEls.forEach((el) => el.classList.toggle('is-alpha-target', state.alpha));
-    if (factKeyEl) {
-      factKeyEl.classList.toggle('is-shift-active-override', state.shift);
-    }
+    shiftOverrideEls.forEach((el) => el.classList.toggle('is-shift-active-override', state.shift));
 
     if (state.isOff) {
       exprEl.innerHTML = '';
@@ -570,7 +606,7 @@
         renderDisplay();
         return;
       }
-      if (/^[0-9.(]$/.test(first) || first === 'neg' || first === 'Ans') {
+      if (/^[0-9.(]$/.test(first) || ['neg', 'Ans', 'e', 'π', 'e^'].includes(first)) {
         state.tokens = [...newToks];
         state.cursor = state.tokens.length;
         state.lastResult = null;
@@ -614,7 +650,7 @@
       if (res.hint) {
         setHelper(res.hint, 'tip');
       } else if (res.kind === 'divR') {
-        setHelper(`Ans = ${res.quotient} (thương). Số dư R = ${res.remainder}`, 'tip', 5000);
+        setHelper(`👉 Kết quả Mod (số dư) = ${res.remainder}  |  Thương Q = ${res.quotient}`, 'tip', 6000);
       } else {
         setHelper('Mẹo: Bấm SHIFT + °\'" (FACT) để phân tích thừa số nguyên tố.', '');
       }
@@ -754,6 +790,20 @@
     renderDisplay();
   }
 
+  function triggerModPulse() {
+    if (state.isOff) handleON();
+    clearMods();
+    setHelper('Bước 1: Bấm [ALPHA] (hồng) → Bước 2: Bấm [□/□] (hiện ÷R) → Nhập 26 → [=] và đọc R!', 'tip', 5500);
+    if (alphaKeyEl) alphaKeyEl.classList.add('is-guide-pulse');
+    if (fracKeyEl) fracKeyEl.classList.add('is-guide-pulse');
+    if (modGuideTimer) clearTimeout(modGuideTimer);
+    modGuideTimer = setTimeout(() => {
+      if (alphaKeyEl) alphaKeyEl.classList.remove('is-guide-pulse');
+      if (fracKeyEl) fracKeyEl.classList.remove('is-guide-pulse');
+    }, 4200);
+    renderDisplay();
+  }
+
   function handleDisabledClick(label) {
     if (state.isOff) return;
     clearMods();
@@ -761,10 +811,10 @@
     renderDisplay();
   }
 
-  function createKeyCell({ sLabel = '', aLabel = '', sDim = false, aDim = false, mainHtml, classes = [], disabled = false, shiftTarget = false, alphaTarget = false, isFactKey = false, title = '', onClick }) {
+  function createKeyCell({ sLabel = '', aLabel = '', sDim = false, aDim = false, mainHtml, classes = [], disabled = false, shiftTarget = false, alphaTarget = false, isShiftOverride = false, title = '', onClick }) {
     const cell = document.createElement('div');
     cell.className = 'casio-cell';
-    if (disabled && !isFactKey && !sLabel && !aLabel) {
+    if (disabled && !isShiftOverride && !sLabel && !aLabel) {
       cell.classList.add('is-fully-disabled');
     }
 
@@ -791,7 +841,7 @@
     if (title) btn.title = title;
     if (shiftTarget) shiftTargetEls.push(btn);
     if (alphaTarget) alphaTargetEls.push(btn);
-    if (isFactKey) factKeyEl = btn;
+    if (isShiftOverride) shiftOverrideEls.push(btn);
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -820,6 +870,7 @@
         <span>Casio fx-580VN X • ATTT</span>
       </div>
       <div class="casio-topbar-actions">
+        <button type="button" class="casio-top-btn" id="casio-mod-guide-btn" title="Nháy đèn chỉ đường bấm chia lấy dư Mod (÷R)">👉 Chỉ bấm Mod</button>
         <button type="button" class="casio-top-btn" id="casio-guide-toggle">📖 Cách bấm</button>
         <button type="button" class="casio-top-btn casio-close-btn" id="casio-close-btn" title="Đóng máy tính">✕</button>
       </div>
@@ -848,6 +899,10 @@
         <div class="casio-guide-item">
           <strong>4. Tách n = p × q bằng FACT:</strong>
           Nhập số <i>n</i> → <span class="casio-kbd">=</span> → bấm <span class="casio-kbd shift">SHIFT</span> + <span class="casio-kbd">° ' "</span> (<b>FACT</b>) để phân tích ra tích hai số nguyên tố.
+        </div>
+        <div class="casio-guide-item">
+          <strong>5. Hằng số e, π &amp; mũ eˣ:</strong>
+          Bấm <span class="casio-kbd alpha">ALPHA</span> + <span class="casio-kbd">×10ˣ</span> để nhập số <b>e</b> (2.71828...); <span class="casio-kbd shift">SHIFT</span> + <span class="casio-kbd">×10ˣ</span> để nhập <b>π</b>; <span class="casio-kbd shift">SHIFT</span> + <span class="casio-kbd">ln</span> để tính <b>e^x</b>.
         </div>
       </div>
     `;
@@ -910,11 +965,16 @@
     const shiftObj = createKeyCell({
       mainHtml: 'SHIFT',
       classes: ['is-pill', 'key-shift'],
-      title: 'Bật SHIFT (dùng với x², °\'"[FACT], AC[OFF])',
+      title: 'Bật SHIFT (dùng với x², °\'"[FACT], ln[eˣ], ×10ˣ[π], AC[OFF])',
       onClick: () => {
         if (state.isOff) return;
         state.shift = !state.shift;
-        if (state.shift) state.alpha = false;
+        if (state.shift) {
+          state.alpha = false;
+          setHelper('Đang bật SHIFT → [°\'"] FACT | [x²] x³ | [ln] eˣ | [×10ˣ] π | [AC] tắt máy', 'tip');
+        } else {
+          setHelper('Môn ATTT: Dùng ÷R (ALPHA + ⌷/⌷), ^, x², x³, S⇔D, FACT.', '');
+        }
         renderDisplay();
       }
     });
@@ -922,11 +982,16 @@
     const alphaObj = createKeyCell({
       mainHtml: 'ALPHA',
       classes: ['is-pill', 'key-alpha'],
-      title: 'Bật ALPHA (dùng với ⌷/⌷ để nhập chia có dư ÷R)',
+      title: 'Bật ALPHA (dùng với ⌷/⌷ để nhập ÷R hoặc ×10ˣ để nhập số e)',
       onClick: () => {
         if (state.isOff) return;
         state.alpha = !state.alpha;
-        if (state.alpha) state.shift = false;
+        if (state.alpha) {
+          state.shift = false;
+          setHelper('Đang bật ALPHA → Bấm [□/□] lấy ÷R (Mod), hoặc [×10ˣ] lấy số e (2.71828...)', 'tip');
+        } else {
+          setHelper('Môn ATTT: Dùng ÷R (ALPHA + ⌷/⌷), ^, x², x³, S⇔D, FACT.', '');
+        }
         renderDisplay();
       }
     });
@@ -1051,10 +1116,16 @@
         onClick: () => handleDisabledClick('log')
       },
       {
-        sLabel: 'eˣ', sDim: true, disabled: true,
+        sLabel: 'eˣ', shiftTarget: true, isShiftOverride: true, disabled: true,
         mainHtml: 'ln',
-        title: 'Không dùng trong môn ATTT',
-        onClick: () => handleDisabledClick('ln')
+        title: 'ln đã tắt — nhưng Bấm SHIFT + phím này để tính e^x!',
+        onClick: () => {
+          if (state.shift) {
+            insertTokens(['e^']);
+          } else {
+            handleDisabledClick('ln (bấm SHIFT trước để dùng eˣ)');
+          }
+        }
       },
       // Row 2
       {
@@ -1064,7 +1135,7 @@
         onClick: () => insertTokens(['neg'])
       },
       {
-        sLabel: 'FACT', shiftTarget: true, isFactKey: true, disabled: true,
+        sLabel: 'FACT', shiftTarget: true, isShiftOverride: true, disabled: true,
         mainHtml: '° \' "',
         title: 'Độ/phút/giây đã tắt — nhưng Bấm SHIFT + phím này để chạy FACT (phân tích thừa số nguyên tố)!',
         onClick: () => {
@@ -1138,8 +1209,10 @@
       }
     ];
 
-    sciKeys.forEach((cfg) => {
-      sciGrid.appendChild(createKeyCell({ ...cfg, classes: ['is-sci'] }).cell);
+    sciKeys.forEach((cfg, idx) => {
+      const created = createKeyCell({ ...cfg, classes: ['is-sci'] });
+      if (idx === 0) fracKeyEl = created.btn;
+      sciGrid.appendChild(created.cell);
     });
     body.appendChild(sciGrid);
 
@@ -1169,7 +1242,16 @@
       // Row 4
       { mainHtml: '0', onClick: () => insertTokens(['0']) },
       { mainHtml: '.', onClick: () => insertTokens(['.']) },
-      { mainHtml: '×10<sup>x</sup>', classes: ['is-small-txt'], onClick: () => insertTokens(['×10^']) },
+      {
+        sLabel: 'π', aLabel: 'e', shiftTarget: true, alphaTarget: true,
+        mainHtml: '×10<sup>x</sup>', classes: ['is-small-txt'],
+        title: 'Nhập ×10^x — Bấm ALPHA trước lấy số e, bấm SHIFT trước lấy số π',
+        onClick: () => {
+          if (state.alpha) insertTokens(['e']);
+          else if (state.shift) insertTokens(['π']);
+          else insertTokens(['×10^']);
+        }
+      },
       { sLabel: 'PreAns', sDim: true, mainHtml: 'Ans', classes: ['is-small-txt'], onClick: () => insertTokens(['Ans']) },
       { sLabel: '≈', sDim: true, mainHtml: '=', classes: ['is-op'], onClick: handleEvaluate }
     ];
@@ -1196,6 +1278,12 @@
       state.guideOpen = !state.guideOpen;
       guideEl.classList.toggle('is-open', state.guideOpen);
       guideBtnEl.classList.toggle('is-active', state.guideOpen);
+    });
+
+    wrap.querySelector('#casio-mod-guide-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setFocused(true);
+      triggerModPulse();
     });
 
     wrap.querySelector('#casio-close-btn').addEventListener('click', (e) => {
@@ -1307,6 +1395,9 @@
     } else if (k === '(' || k === ')') {
       e.preventDefault();
       insertTokens([k]);
+    } else if (k === 'e' || k === 'E') {
+      e.preventDefault();
+      insertTokens(['e']);
     } else if (k === 'r' || k === 'R' || k === '%') {
       e.preventDefault();
       insertTokens(['÷R']);

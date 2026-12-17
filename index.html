@@ -82,16 +82,20 @@
               <span class="meta-tag" id="q-source-badge">Nguồn</span>
               <span class="meta-tag calc" id="q-calc-badge" style="display: none;">Tính toán</span>
             </div>
-            <button id="hint-toggle-btn" class="link-btn" style="display: none;">⚡ Mẹo tính nhanh [H]</button>
+            <button id="hint-toggle-btn" class="link-btn" style="display: none;">⚡ Cách bấm máy bài này [H]</button>
           </div>
 
           <!-- Compact Calc Formula Line -->
           <div class="formula-strip" id="calc-type-box" style="display: none;">
             <div class="formula-strip-head">
               <strong id="calc-type-title">Dạng</strong>
-              <button type="button" id="open-casio-inline-btn" class="link-btn">🧮 Bấm Casio</button>
+              <div class="formula-strip-actions">
+                <button type="button" id="toggle-alpha-table-btn" class="link-btn">🔤 A=0..Z=25</button>
+                <button type="button" id="open-casio-inline-btn" class="link-btn">🧮 Bấm Casio</button>
+              </div>
             </div>
             <code id="calc-type-formula"></code>
+            <div id="alpha-table-strip" class="alpha-table-strip" style="display: none;"></div>
           </div>
 
           <!-- Question -->

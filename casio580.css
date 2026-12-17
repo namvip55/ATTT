@@ -682,6 +682,24 @@
   opacity: 0.3;
 }
 
+/* Interactive Pulsing Highlight for "Chỉ bấm Mod" */
+@keyframes casioGuidePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #f472b6, 0 0 12px rgba(244, 114, 182, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #fde047, 0 0 18px rgba(250, 204, 21, 0.9);
+    transform: scale(1.06);
+  }
+}
+
+.casio-key.is-guide-pulse {
+  animation: casioGuidePulse 0.85s ease-in-out infinite;
+  z-index: 2;
+  border-color: #f472b6 !important;
+}
+
 /* Fraction Mini Icon */
 .casio-frac-icon {
   display: inline-flex;

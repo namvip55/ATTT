@@ -50,6 +50,8 @@ const qCalcBadge = document.getElementById('q-calc-badge');
 const calcTypeBox = document.getElementById('calc-type-box');
 const calcTypeTitle = document.getElementById('calc-type-title');
 const calcTypeFormula = document.getElementById('calc-type-formula');
+const toggleAlphaTableBtn = document.getElementById('toggle-alpha-table-btn');
+const alphaTableStrip = document.getElementById('alpha-table-strip');
 const openCasioInlineBtn = document.getElementById('open-casio-inline-btn');
 const qTitle = document.getElementById('q-title');
 const optionsList = document.getElementById('options-list');
@@ -167,10 +169,22 @@ function populateCalcTypeFilter() {
   });
 }
 
+function populateAlphaTableStrip() {
+  if (!alphaTableStrip) return;
+  alphaTableStrip.innerHTML = '';
+  for (let i = 0; i < 26; i++) {
+    const span = document.createElement('span');
+    span.className = 'alpha-cell';
+    span.textContent = `${String.fromCharCode(65 + i)}=${i}`;
+    alphaTableStrip.appendChild(span);
+  }
+}
+
 function init() {
   normalizeQuizOptionsDeterministically();
   userAnswers = loadStorage(STORAGE_PROGRESS_KEY, {});
   populateCalcTypeFilter();
+  populateAlphaTableStrip();
 
   setupTheme();
   setupEventListeners();
@@ -424,12 +438,21 @@ function renderQuestion() {
     optionsList.appendChild(item);
   });
 
-  // Hint & Fast Tricks
+  // Hint & Per-Question Fast Casio Solution
   const cat = q.calc_type && CALC_CATEGORIES[q.calc_type] ? CALC_CATEGORIES[q.calc_type] : null;
-  if (q.is_calc && (q.calc_hint || cat)) {
+  if (q.is_calc && (q.casio_solution || q.calc_hint || cat)) {
     hintToggleBtn.style.display = 'inline-block';
     hintContent.innerHTML = '';
-    if (q.calc_hint) {
+    if (q.casio_solution) {
+      const titleDiv = document.createElement('div');
+      titleDiv.style.fontWeight = '700';
+      titleDiv.textContent = '🧮 Lời giải ấn máy nhanh (Casio fx-580VN X):';
+      hintContent.appendChild(titleDiv);
+      const solBox = document.createElement('div');
+      solBox.className = 'casio-solution-box';
+      solBox.textContent = q.casio_solution;
+      hintContent.appendChild(solBox);
+    } else if (q.calc_hint) {
       const strong = document.createElement('strong');
       strong.textContent = '💡 Gợi ý nhanh: ';
       hintContent.appendChild(strong);
@@ -437,24 +460,14 @@ function renderQuestion() {
     }
     if (cat && cat.trick) {
       const tipLine = document.createElement('div');
-      if (q.calc_hint) tipLine.style.marginTop = '5px';
-      tipLine.style.fontSize = '0.85rem';
+      tipLine.style.marginTop = '6px';
+      tipLine.style.fontSize = '0.83rem';
       tipLine.style.whiteSpace = 'pre-line';
       tipLine.textContent = cat.trick;
       hintContent.appendChild(tipLine);
     }
-    if (cat && cat.shortcut_casio) {
-      const casioLine = document.createElement('div');
-      casioLine.style.marginTop = '5px';
-      casioLine.style.fontSize = '0.84rem';
-      const cStrong = document.createElement('strong');
-      cStrong.textContent = '🧮 Mẹo Casio: ';
-      casioLine.appendChild(cStrong);
-      casioLine.appendChild(document.createTextNode(cat.shortcut_casio));
-      hintContent.appendChild(casioLine);
-    }
     hintBox.style.display = isHintVisible ? 'block' : 'none';
-    hintToggleBtn.textContent = isHintVisible ? 'Ẩn mẹo [H]' : '⚡ Mẹo tính nhanh [H]';
+    hintToggleBtn.textContent = isHintVisible ? 'Ẩn lời giải [H]' : '⚡ Cách bấm máy bài này [H]';
   } else {
     hintToggleBtn.style.display = 'none';
     hintBox.style.display = 'none';
@@ -475,6 +488,19 @@ function renderQuestion() {
     const expText = document.createElement('div');
     expText.textContent = q.explanation || '';
     explanationContent.appendChild(expText);
+
+    if (q.is_calc && q.casio_solution) {
+      const solTitle = document.createElement('div');
+      solTitle.style.fontWeight = '700';
+      solTitle.style.marginTop = '8px';
+      solTitle.style.fontSize = '0.86rem';
+      solTitle.textContent = '🧮 Cách bấm Casio nhanh cho bài này:';
+      explanationContent.appendChild(solTitle);
+      const solBox = document.createElement('div');
+      solBox.className = 'casio-solution-box';
+      solBox.textContent = q.casio_solution;
+      explanationContent.appendChild(solBox);
+    }
 
     submitBtn.style.display = 'none';
   } else {
@@ -942,6 +968,14 @@ function setupEventListeners() {
       renderQuestion();
       renderGrid();
       updateStats();
+    });
+  }
+
+  if (toggleAlphaTableBtn && alphaTableStrip) {
+    toggleAlphaTableBtn.addEventListener('click', () => {
+      const open = alphaTableStrip.style.display !== 'none';
+      alphaTableStrip.style.display = open ? 'none' : 'flex';
+      toggleAlphaTableBtn.textContent = open ? '🔤 A=0..Z=25' : '🔤 Ẩn bảng chữ';
     });
   }
 
