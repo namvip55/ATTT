@@ -875,6 +875,15 @@ button, select, summary { touch-action: manipulation; }
 
 
 @media (max-width: 800px) {
+  .quiz-stage.showing-wrong-answer .stage-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -14px -14px;
+    padding: 10px 14px;
+    background: var(--surface);
+    box-shadow: 0 -8px 20px rgba(25, 46, 76, .09);
+  }
   .topbar .topbar-inner { flex-wrap: wrap; padding: 4px 14px 0; gap: 0; }
   .topbar .nav-pills { width: 100%; order: 3; justify-content: space-between; gap: 0; }
   .topbar .pill-tab { font-size: clamp(.72rem, 3.3vw, .9rem); padding: 8px 0; }

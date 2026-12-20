@@ -478,6 +478,7 @@ function renderMemoryTitle(q) {
 
 function renderQuestion() {
   memoryStrip.hidden = !isMemoryMode() || !currentQuestionList.length;
+  document.querySelector('.quiz-stage').classList.remove('showing-wrong-answer');
   if (!currentQuestionList.length) {
     qCurrentBadge.textContent = '0 / 0';
     qCurrentBadge.removeAttribute('title');
@@ -500,6 +501,9 @@ function renderQuestion() {
   const q = currentQuestionList[currentIndex];
   const qState = gradedId === q.id ? userAnswers[q.id]
     : { selectedOption: drafts.get(q.id) ?? null, isSubmitted: false };
+  document.querySelector('.quiz-stage').classList.toggle(
+    'showing-wrong-answer', Boolean(qState.isSubmitted && !qState.isCorrect)
+  );
   memoryToggle.textContent = revealedId === q.id ? 'Ẩn đáp án' : 'Xem đáp án';
   memoryToggle.setAttribute('aria-expanded', String(revealedId === q.id));
   qCurrentBadge.textContent = currentTab === 'calc'
@@ -593,15 +597,14 @@ function renderQuestion() {
   }
 
   // Explanation & Submit button visibility
-  if (qState.isSubmitted) {
+  if (qState.isSubmitted && !qState.isCorrect) {
     explanationCard.style.display = 'block';
     explanationContent.innerHTML = '';
-    const ok = qState.selectedOption === q.correct;
     const status = document.createElement('div');
     status.style.fontWeight = '700';
     status.style.marginBottom = '4px';
-    status.style.color = ok ? 'var(--ok)' : 'var(--bad)';
-    status.textContent = ok ? '✔ Chính xác!' : `✘ Chưa đúng — Đáp án đúng là ${optLabels[q.correct]}.`;
+    status.style.color = 'var(--bad)';
+    status.textContent = `✘ Chưa đúng — Đáp án đúng là ${optLabels[q.correct]}.`;
     explanationContent.appendChild(status);
 
     const expText = document.createElement('div');
@@ -624,7 +627,7 @@ function renderQuestion() {
     submitBtn.style.display = 'none';
   } else {
     explanationCard.style.display = 'none';
-    if (!instantMode && qState.selectedOption !== null) {
+    if (!qState.isSubmitted && !instantMode && qState.selectedOption !== null) {
       submitBtn.style.display = 'inline-flex';
       submitBtn.disabled = false;
     } else {
@@ -652,14 +655,20 @@ function submitCurrentQuestion() {
   if (gradedId === q.id) return nextQuestion();
   if (!drafts.has(q.id)) return;
   const selectedOption = drafts.get(q.id);
-  userAnswers[q.id] = { selectedOption, isSubmitted: true, isCorrect: selectedOption === q.correct };
+  const isCorrect = selectedOption === q.correct;
+  userAnswers[q.id] = { selectedOption, isSubmitted: true, isCorrect };
   drafts.delete(q.id);
-  gradedId = q.id;
   saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
   updateBadges();
+  updateStats();
+  if (isCorrect && currentIndex < currentQuestionList.length - 1) {
+    renderGrid();
+    nextQuestion();
+    return;
+  }
+  gradedId = q.id;
   renderQuestion();
   renderGrid();
-  updateStats();
 }
 
 function goToQuestion(index) {
