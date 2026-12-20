@@ -947,7 +947,7 @@ button, select, summary { touch-action: manipulation; }
   }
   .topbar .topbar-inner { flex-wrap: wrap; padding: 4px 14px 0; gap: 0; }
   .topbar .nav-pills { width: 100%; order: 3; justify-content: space-between; gap: 0; }
-  .topbar .pill-tab { font-size: clamp(.72rem, 3.3vw, .9rem); padding: 8px 0; }
+  .topbar .pill-tab { font-size: clamp(.68rem, 2.9vw, .86rem); padding: 8px 2px; white-space: nowrap; }
   #calc-memorize-bar, #calc-mem-pills { width: 100%; }
   #calc-mem-pills .chip { flex: auto; font-size: clamp(.73rem, 3.35vw, .87rem); padding: 10px 2px; }
   .app-shell .view-section { gap: 10px; }

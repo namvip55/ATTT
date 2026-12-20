@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ôn Thi An Toàn & Bảo Mật Thông Tin - EPU</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bullet.css">
   <link rel="stylesheet" href="casio580.css">
   <link rel="stylesheet" href="on-tap/review.css">
 </head>
@@ -17,6 +18,7 @@
         <button class="pill-tab active" data-tab="theory">Lý thuyết</button>
         <button class="pill-tab" data-tab="calc">Tính toán</button>
         <button class="pill-tab" data-tab="exam">Thi thử</button>
+        <button class="pill-tab pill-tab-bullet" data-tab="bullet">⚡ Bullet</button>
         <button class="pill-tab" data-tab="ref">Tra cứu</button>
         <button class="pill-tab" data-tab="teacher">Trọng tâm</button>
       </nav>
@@ -264,11 +266,217 @@
       <div id="ref-formulas-pane" class="formulas-grid" style="display: none;"></div>
     </section>
 
+    <!-- TAB 5: BULLET MINI GAME -->
+    <section id="view-bullet" class="view-section" style="display: none;">
+      <!-- 1. Lobby -->
+      <div class="card bullet-lobby" id="bullet-lobby">
+        <div class="bullet-hero">
+          <div class="bullet-hero-badge">⚡ Mini Game Phản Xạ</div>
+          <h2>Bullet Mode</h2>
+          <p class="muted-text">Trả lời càng nhanh điểm càng cao. Giữ chuỗi 5 câu để bật <strong>🔥 Fever Mode</strong>, đúng nhanh liên tiếp để nhận <strong>🛡️ Khiên bảo vệ</strong> và săn <strong>✨ Câu hỏi vàng x2</strong>!</p>
+        </div>
+
+        <div class="bullet-section-label">Chọn chế độ chơi</div>
+        <div class="bullet-mode-grid" id="bullet-mode-grid" role="radiogroup" aria-label="Chọn chế độ Bullet">
+          <button type="button" class="bullet-mode-card active" data-bmode="bullet60" aria-pressed="true">
+            <div class="bullet-mode-top">
+              <span class="bullet-mode-icon">⚡</span>
+              <span class="bullet-mode-tag">Chuẩn</span>
+            </div>
+            <strong>Bullet 60s</strong>
+            <span>60s tổng · 8s/câu · Đúng &lt;2.5s thưởng +1.5s · Sai -3s</span>
+          </button>
+          <button type="button" class="bullet-mode-card" data-bmode="bullet30" aria-pressed="false">
+            <div class="bullet-mode-top">
+              <span class="bullet-mode-icon">🔥</span>
+              <span class="bullet-mode-tag hot">x1.25đ</span>
+            </div>
+            <strong>Siêu tốc 30s</strong>
+            <span>30s căng não · 6s/câu · Đúng &lt;2s thưởng +1s · Sai -3s</span>
+          </button>
+          <button type="button" class="bullet-mode-card" data-bmode="survival" aria-pressed="false">
+            <div class="bullet-mode-top">
+              <span class="bullet-mode-icon">❤️</span>
+              <span class="bullet-mode-tag">3 mạng</span>
+            </div>
+            <strong>Sinh tồn</strong>
+            <span>7s/câu tăng tốc dần xuống 3.5s · Câu vàng hồi +1 mạng</span>
+          </button>
+        </div>
+
+        <div class="bullet-scope-row">
+          <div class="bullet-section-label" style="margin:0;">Bộ câu hỏi</div>
+          <div class="filter-pills" id="bullet-scope-pills">
+            <button type="button" class="chip active" data-bscope="theory">Lý thuyết siêu tốc <span id="bullet-cnt-theory"></span></button>
+            <button type="button" class="chip" data-bscope="all">Tất cả <span id="bullet-cnt-all"></span></button>
+            <button type="button" class="chip" data-bscope="wrong">Câu hay sai <span id="bullet-cnt-wrong"></span></button>
+          </div>
+        </div>
+
+        <div class="bullet-records" aria-label="Kỷ lục cá nhân">
+          <div class="bullet-rec-item">
+            <span class="bullet-rec-label">Điểm cao nhất</span>
+            <strong id="bullet-rec-score">0</strong>
+          </div>
+          <div class="bullet-rec-item">
+            <span class="bullet-rec-label">Chuỗi dài nhất</span>
+            <strong id="bullet-rec-streak">0</strong>
+          </div>
+          <div class="bullet-rec-item">
+            <span class="bullet-rec-label">Phản xạ nhanh nhất</span>
+            <strong id="bullet-rec-fastest">--</strong>
+          </div>
+          <div class="bullet-rec-item">
+            <span class="bullet-rec-label">Số ván đã chơi</span>
+            <strong id="bullet-rec-games">0</strong>
+          </div>
+        </div>
+
+        <div class="bullet-lobby-actions">
+          <button type="button" class="btn btn-primary bullet-start-btn" id="bullet-start-btn">⚡ Bắt đầu chơi (Space)</button>
+          <button type="button" class="btn btn-ghost" id="bullet-sound-btn" aria-pressed="true">🔊 Âm thanh: Bật</button>
+        </div>
+      </div>
+
+      <!-- 2. Active Gameplay -->
+      <div class="bullet-play" id="bullet-play" style="display: none;">
+        <div class="bullet-hud card">
+          <div class="bullet-hud-left">
+            <div class="bullet-clock-box" id="bullet-timer-wrap">
+              <span class="bullet-hud-label">Còn lại</span>
+              <div class="bullet-clock-line">
+                <strong id="bullet-timer-val">60.0s</strong>
+                <span class="bullet-delta" id="bullet-time-delta" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="bullet-lives-box" id="bullet-lives-wrap" style="display: none;">
+              <span class="bullet-hud-label">Mạng</span>
+              <div class="bullet-clock-line">
+                <strong id="bullet-lives-val" class="bullet-lives-icons">❤️❤️❤️</strong>
+                <span class="bullet-delta" id="bullet-life-delta" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="bullet-score-box" id="bullet-score-wrap">
+              <span class="bullet-hud-label">Điểm</span>
+              <strong id="bullet-score-val">0</strong>
+            </div>
+          </div>
+          <div class="bullet-hud-right">
+            <span class="bullet-combo-badge" id="bullet-combo-badge">x1</span>
+            <span class="bullet-shield-badge" id="bullet-shield-badge" title="Đúng nhanh 4 câu liên tiếp (<3s) để nhận khiên bảo vệ">🛡️ 0/4</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="bullet-sound-btn-play" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="bullet-quit-btn" title="Dừng ván chơi (Esc)">Thoát</button>
+          </div>
+        </div>
+
+        <div class="bullet-speed-wrap">
+          <div class="bullet-speed-track">
+            <div class="bullet-speed-fill" id="bullet-q-timer-bar"></div>
+          </div>
+          <div class="bullet-speed-meta">
+            <span id="bullet-q-time-text">8.0s</span>
+            <span id="bullet-q-potential">+150đ tốc độ</span>
+          </div>
+        </div>
+
+        <div class="card quiz-stage bullet-stage" id="bullet-stage">
+          <div class="bullet-float-layer" id="bullet-float-layer" aria-hidden="true"></div>
+          <div class="bullet-toast" id="bullet-toast" role="status" aria-live="polite" hidden></div>
+
+          <div class="stage-meta bullet-stage-meta">
+            <span class="meta-index" id="bullet-q-count">Câu 1</span>
+            <div class="bullet-status-badges" id="bullet-status-badges">
+              <span class="bullet-chip-badge golden" id="bullet-badge-golden" hidden>✨ CÂU HỎI VÀNG x2</span>
+              <span class="bullet-chip-badge fever" id="bullet-badge-fever" hidden>🔥 FEVER MODE</span>
+              <span class="bullet-chip-badge freeze" id="bullet-badge-freeze" hidden>❄️ ĐÓNG BĂNG</span>
+              <span class="bullet-chip-badge double" id="bullet-badge-double" hidden>⚡ X2 ĐIỂM</span>
+            </div>
+          </div>
+
+          <div class="question-text bullet-q-text" id="bullet-q-text">Sẵn sàng...</div>
+          <div class="options-stack bullet-options" id="bullet-options"></div>
+        </div>
+
+        <div class="bullet-powerups" aria-label="Kỹ năng trợ giúp">
+          <button type="button" class="bullet-pu-btn" id="bullet-pu-5050">
+            <kbd>Q</kbd>
+            <span class="bullet-pu-label">50/50</span>
+            <span class="bullet-pu-cnt" id="bullet-pu-5050-cnt">1</span>
+          </button>
+          <button type="button" class="bullet-pu-btn" id="bullet-pu-freeze">
+            <kbd>W</kbd>
+            <span class="bullet-pu-label">❄️ Đóng băng</span>
+            <span class="bullet-pu-cnt" id="bullet-pu-freeze-cnt">1</span>
+          </button>
+          <button type="button" class="bullet-pu-btn" id="bullet-pu-double">
+            <kbd>E</kbd>
+            <span class="bullet-pu-label">⚡ X2 Điểm</span>
+            <span class="bullet-pu-cnt" id="bullet-pu-double-cnt">1</span>
+          </button>
+        </div>
+        <p class="kbd-hint">1–4 hoặc A–D chọn nhanh · Q: 50/50 · W: Đóng băng · E: X2 Điểm · Esc: Dừng</p>
+      </div>
+
+      <!-- 3. Result Summary -->
+      <div class="card bullet-result" id="bullet-result" style="display: none;">
+        <div class="bullet-res-head">
+          <div class="bullet-rank-badge" id="bullet-rank-badge">A</div>
+          <div class="bullet-res-title-wrap">
+            <div class="bullet-res-flags">
+              <span class="bullet-record-flag" id="bullet-record-flag" hidden>👑 KỶ LỤC MỚI!</span>
+              <span class="bullet-res-mode" id="bullet-result-mode-label">Bullet 60s</span>
+            </div>
+            <h2 id="bullet-rank-title">Chuyên Gia Mật Mã</h2>
+          </div>
+        </div>
+
+        <div class="bullet-res-grid">
+          <div class="bullet-res-stat highlight">
+            <span>Tổng điểm</span>
+            <strong id="bullet-res-score">0</strong>
+          </div>
+          <div class="bullet-res-stat">
+            <span>Đúng / Tổng</span>
+            <strong id="bullet-res-acc">0/0 (0%)</strong>
+          </div>
+          <div class="bullet-res-stat">
+            <span>Chuỗi dài nhất</span>
+            <strong id="bullet-res-streak">0</strong>
+          </div>
+          <div class="bullet-res-stat">
+            <span>Tốc độ TB</span>
+            <strong id="bullet-res-avg">--</strong>
+          </div>
+          <div class="bullet-res-stat">
+            <span>Câu nhanh nhất</span>
+            <strong id="bullet-res-fastest">--</strong>
+          </div>
+          <div class="bullet-res-stat">
+            <span>Câu vàng săn được</span>
+            <strong id="bullet-res-golden">0</strong>
+          </div>
+        </div>
+
+        <div class="bullet-achievements" id="bullet-achievements"></div>
+
+        <div class="bullet-res-actions">
+          <button type="button" class="btn btn-primary bullet-start-btn" id="bullet-replay-btn">⚡ Chơi lại ngay (Space)</button>
+          <button type="button" class="btn btn-ghost" id="bullet-change-mode-btn">Đổi chế độ</button>
+        </div>
+
+        <div class="bullet-wrong-review" id="bullet-wrong-review" hidden>
+          <h3 id="bullet-wrong-title">Xem lại câu sai trong ván</h3>
+          <div class="bullet-wrong-list" id="bullet-wrong-list"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script src="questions_data.js"></script>
   <script src="casio580.js"></script>
   <script src="script.js"></script>
+  <script src="bullet.js"></script>
   <script src="on-tap/data.js"></script>
   <script src="on-tap/review.js"></script>
 </body>

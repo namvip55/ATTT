@@ -23,14 +23,13 @@ const calcNumbers = new Map(calcQuestions.map((q, i) => [q.id, i + 1]));
 const memoryHints = {
   q_305: 'giá trị của d', q_91: 'Số mũ bí mật',
   q_344: 'bản mã y', q_85: 'bản mã y',
-  q_160: 'A mã', q_236: 'A mã', q_162: 'B mã', q_300: 'khóa riêng', q_82: 'Khóa công khai',
-  q_307: '(n, D)', q_92: '(n, d)'
+  q_160: 'A mã', q_236: 'A mã', q_162: 'B mã', q_300: 'khóa riêng', q_82: 'Khóa công khai'
 };
 const memoryKeywords = {
   q_20: 'Công thức Hill', q_29: 'Điều kiện giải mã Hill',
   q_308: 'Kích thước khối RSA', q_283: 'Phép toán Hill', q_311: 'Vì sao RSA mạnh?',
   q_51: 'Một vòng AES', q_321: 'Dùng khóa bí mật', q_322: 'Tính khóa công khai',
-  q_323: 'Dùng khóa công khai', q_327: 'Vì sao chọn e?', q_330: 'Tốc độ RSA',
+  q_327: 'Vì sao chọn e?', q_330: 'Tốc độ RSA',
   q_177: 'FTP', q_48: 'DES · số vòng', q_167: 'DES · số vòng', q_52: 'DES và AES',
   q_50: 'AES · số vòng', q_24: 'Hill · x', q_331: 'RSA · giải mã'
 };
@@ -387,6 +386,9 @@ function resetStudyView() {
 function switchTab(tabId) {
   clearTimeout(advanceTimer);
   advanceTimer = null;
+  if (currentTab === 'bullet' && tabId !== 'bullet') {
+    window.BulletGame?.onLeaveTab?.();
+  }
   currentTab = tabId;
   tabBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -397,8 +399,11 @@ function switchTab(tabId) {
   viewQuiz.style.display = isQuizTab ? 'flex' : 'none';
   viewExam.style.display = tabId === 'exam' ? 'flex' : 'none';
   viewRef.style.display = tabId === 'ref' ? 'flex' : 'none';
+  const viewBullet = document.getElementById('view-bullet');
+  if (viewBullet) viewBullet.style.display = tabId === 'bullet' ? 'flex' : 'none';
   document.getElementById('view-teacher').style.display = tabId === 'teacher' ? 'flex' : 'none';
   if (tabId === 'teacher') openTeacherReview();
+  if (tabId === 'bullet') window.BulletGame?.onEnterTab?.();
 
   if (tabId === 'exam' && examPaper.style.display !== 'none') document.activeElement.blur();
   if (isQuizTab) {
@@ -1292,5 +1297,7 @@ function setupTheme() {
 function updateThemeButton(theme) {
   themeToggleBtn.textContent = theme === 'dark' ? 'Sáng' : 'Tối';
 }
+
+window.getCurrentTab = () => currentTab;
 
 document.addEventListener('DOMContentLoaded', init);

@@ -1321,23 +1321,6 @@ const QUESTIONS_DATABASE = [
     "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
   },
   {
-    "id": "q_72",
-    "source": "Ôn tập Mật mã & ATTT",
-    "num": 72,
-    "question": "RSA được đặt theo tên các nhà nghiên cứu nào?",
-    "options": [
-      "Rivest, Shamir, Adleman",
-      "River, Shamir, Adleman",
-      "Rivest, Shamus, Adleman",
-      "Rivest, Shamir, Adelmar"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
-  },
-  {
     "id": "q_73",
     "source": "Ôn tập Mật mã & ATTT",
     "num": 73,
@@ -1389,23 +1372,6 @@ const QUESTIONS_DATABASE = [
     "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
   },
   {
-    "id": "q_76",
-    "source": "Ôn tập Mật mã & ATTT",
-    "num": 76,
-    "question": "Vì sao RSA được gọi là hệ mã hóa khóa công khai?",
-    "options": [
-      "Khóa công khai dùng để mã hóa thông điệp",
-      "Khóa bí mật dùng để mã hóa thông điệp",
-      "Cả hai khóa đều công khai cho mọi người",
-      "Chỉ cần một khóa duy nhất cho mọi thao tác"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
-  },
-  {
     "id": "q_77",
     "source": "Ôn tập Mật mã & ATTT",
     "num": 77,
@@ -1415,23 +1381,6 @@ const QUESTIONS_DATABASE = [
       "p / q",
       "p × q",
       "(p + 1)(q + 1)"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
-  },
-  {
-    "id": "q_78",
-    "source": "Ôn tập Mật mã & ATTT",
-    "num": 78,
-    "question": "Tại sao RSA được coi là thuật toán mã hóa mạnh (theo tài liệu)?",
-    "options": [
-      "Vì việc giải mã thông điệp trong RSA rất phức tạp",
-      "Vì RSA dùng khóa bí mật và khóa công khai",
-      "Vì RSA dùng phép toán mũ để mã hóa",
-      "Vì RSA dùng hai số nguyên tố lớn"
     ],
     "correct": 0,
     "is_calc": false,
@@ -2357,23 +2306,6 @@ const QUESTIONS_DATABASE = [
     "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
   },
   {
-    "id": "q_131",
-    "source": "Ôn tập Mật mã & ATTT",
-    "num": 131,
-    "question": "Vì sao các thiết bị bảo mật mạng truyền thống không chặn được các cuộc tấn công ứng dụng web?",
-    "options": [
-      "Chúng bỏ qua nội dung lưu lượng HTTP, là phương tiện tấn công ứng dụng web",
-      "Các cuộc tấn công ứng dụng web dùng trình duyệt không thể điều khiển trên máy cục bộ",
-      "Chúng không thể ngăn chặn các cuộc tấn công từ tài nguyên web",
-      "Tính phức tạp của TCP/IP cho phép quá nhiều lần ping bị chặn"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ bộ đề Ôn tập An toàn thông tin & Mật mã."
-  },
-  {
     "id": "q_132",
     "source": "Ôn tập Mật mã & ATTT",
     "num": 132,
@@ -2442,23 +2374,6 @@ const QUESTIONS_DATABASE = [
     "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
   },
   {
-    "id": "q_136",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 136,
-    "question": "Metasploit Framework là công cụ tấn công khai thác lỗ hổng để lấy Shell của máy nạn nhân. Ngay sau khi cài đặt, chạy công cụ này thì gặp sự cố: tất cả các lệnh gõ trên Metasploit không được thi hành. Nguyên nhân là do:",
-    "options": [
-      "Do không kết nối được tới máy nạn nhân.",
-      "Do không cài đặt công cụ Metasploit vào ổ C:",
-      "Do máy nạn nhân không cho phép tấn công.",
-      "Do Phần mềm Anti Virus trên máy tấn công đã khóa (blocked) không cho thi hành."
-    ],
-    "correct": 3,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
-  },
-  {
     "id": "q_137",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 137,
@@ -2474,23 +2389,6 @@ const QUESTIONS_DATABASE = [
     "calc_type": null,
     "calc_hint": null,
     "explanation": "Thiết bị bảo mật mạng truyền thống (firewall/router lớp mạng-giao vận) không kiểm tra sâu nội dung payload HTTP, nên kẻ tấn công ứng dụng web (SQLi, XSS...) vẫn đi qua bình thường. (Đã chuẩn hóa theo bộ đề chuẩn)"
-  },
-  {
-    "id": "q_138",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 138,
-    "question": "Trojan Horse là gì?",
-    "options": [
-      "Một chương trình độc hại mà lấy cắp tên người dùng và mật khẩu của bạn",
-      "Gây hại như mã giả mạo hoặc thay thế mã hợp pháp",
-      "Một người sử dụng trái phép những người thu truy cập vào cơ sở dữ liệu người dùng của bạn và cho biết thêm mình như một người sử dụng",
-      "Một máy chủ đó là phải hy sinh cho tất cả các hacking nỗ lực để đăng nhập và giám sát các hoạt động hacking"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
   },
   {
     "id": "q_139",
@@ -2570,23 +2468,6 @@ const QUESTIONS_DATABASE = [
       "Khoá công khai của Alice",
       "Khoá bí mật của Bob",
       "Khoá công khai của Bob"
-    ],
-    "correct": 1,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
-  },
-  {
-    "id": "q_144",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 144,
-    "question": "Chữ ký điện tử có thể cung cấp cho từng lợi ích sau đây NGOẠI TRỪ",
-    "options": [
-      "chứng minh tính toàn vẹn của thông điệp",
-      "xác minh người nhận",
-      "xác minh người gửi",
-      "thực thi không từ chối"
     ],
     "correct": 1,
     "is_calc": false,
@@ -2785,23 +2666,6 @@ const QUESTIONS_DATABASE = [
     "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
   },
   {
-    "id": "q_156",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 156,
-    "question": "RSA là giải thuật",
-    "options": [
-      "Mã hóa công khai",
-      "Là tên của một tổ chức quốc tế về mã hóa",
-      "Mã hóa khóa bí mật",
-      "Tất cả đều sai"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
-  },
-  {
     "id": "q_157",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 157,
@@ -2840,23 +2704,6 @@ const QUESTIONS_DATABASE = [
     "casio_solution": "⚡ Mẹo 3 giây (chỉ cần tính chữ cái đầu 'M' = 12):\n• Bấm: (12 + 18) [ALPHA][□/□] 26 [=] → Q=1, R=4\n• Tra bảng: 4 = 'E' → Đáp án bắt đầu bằng 'E' ⇒ EARDY.",
     "calc_memorable": true,
     "calc_memorable_note": "Không nhiễu • Đáp án duy nhất"
-  },
-  {
-    "id": "q_159",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 159,
-    "question": "Người A chọn các thông số p =17, q = 3, e = 5. Hỏi khóa công khai của A là gì?",
-    "options": [
-      "(51, 5)",
-      "(32, 5)",
-      "(17,3)",
-      "(17, 3, 5)"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
   },
   {
     "id": "q_160",
@@ -3823,40 +3670,6 @@ const QUESTIONS_DATABASE = [
     "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
   },
   {
-    "id": "q_218",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 218,
-    "question": "Cho bản mã HJSYJW khoá k =5, hãy cho biết bản rõ:",
-    "options": [
-      "CENTER",
-      "ANCOOK",
-      "ANDAUBUOI",
-      "TRUONGLON"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
-  },
-  {
-    "id": "q_219",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 219,
-    "question": "Bảng Vigenere bao gồm _________",
-    "options": [
-      "26 hàng và 26 cột",
-      "26 hàng và 1 cột",
-      "1 hàng và 26 cột",
-      "27 hàng và 27 cột"
-    ],
-    "correct": 0,
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null,
-    "explanation": "Đáp án chuẩn từ tài liệu Nhập môn An toàn bảo mật thông tin."
-  },
-  {
     "id": "q_220",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 220,
@@ -4080,40 +3893,6 @@ const QUESTIONS_DATABASE = [
     "calc_type": null,
     "calc_hint": null,
     "explanation": "Trong Playfair, cặp hai chữ giống nhau LL phải chèn X vào giữa thành HE LX LO."
-  },
-  {
-    "id": "q_244",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 244,
-    "question": "Thám mã là gì?",
-    "options": [
-      "Quá trình tấn công hệ mật mã để tìm bản rõ và khóa bí mật",
-      "Quá trình biến đổi thông tin từ dạng đọc được sang dạng không đọc được",
-      "Quá trình biến đổi thông tin từ dạng không đọc được sang dạng đọc được.",
-      "Giấu thông tin để không nhìn thấy"
-    ],
-    "correct": 0,
-    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Quá trình tấn công hệ mật mã để tìm bản rõ và khóa bí mật.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null
-  },
-  {
-    "id": "q_254",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 254,
-    "question": "Điều nào trong số này KHÔNG phải là nơi khóa có thể được lưu trữ?",
-    "options": [
-      "Trong tokens",
-      "Trong digests",
-      "Trên hệ thống của người dùng cục bộ",
-      "Nhúng trong chứng chỉ kỹ thuật số"
-    ],
-    "correct": 1,
-    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Trong digests.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null
   },
   {
     "id": "q_256",
@@ -4656,43 +4435,6 @@ const QUESTIONS_DATABASE = [
     "calc_memorable_note": "Có đáp án nhiễu na ná"
   },
   {
-    "id": "q_284",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 284,
-    "question": "Mật mã Hill yêu cầu có kiến thức cơ bản về ?",
-    "options": [
-      "Phép toán tích phân",
-      "Phép toán vi phân",
-      "Đại số ma trận",
-      "Phương trình vi phân"
-    ],
-    "correct": 2,
-    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Đại số ma trận.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null
-  },
-  {
-    "id": "q_288",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 288,
-    "question": "Điều nào sau đây là mật mã đa hình đầu tiên có thể hoạt động trên nhiều hơn 3 chữ cái cùng một lúc?",
-    "options": [
-      "Mật mã Autokey (Mật mã autokey còn được gọi là mật mã autoclave là một mật mã kết hợp thông điệp bản rõ vào khóa)",
-      "Mật mã Hill",
-      "Mật mã One time password (mã một lần)",
-      "Mật mã Playfair"
-    ],
-    "correct": 1,
-    "explanation": "Áp dụng phép nhân ma trận Hill Y = K × X (mod 26). Kết quả: Mật mã Hill.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": "Đổi chữ sang số (A=0..Z=25), nhân dòng đầu ma trận K rồi bấm Casio: ALPHA + ⌷/⌷ (÷R) 26 để kiểm tra nhanh chữ cái đầu tiên của 4 đáp án!",
-    "casio_solution": "📌 Ghi nhớ nhanh hệ mã Hill:\n• Công thức mã hóa: Y = K × X (mod 26) với 26 chữ cái (A=0..Z=25).\n• Khóa K kích thước m×m phải khả nghịch mod 26 mới giải mã được.\n→ Đáp án: Mật mã Hill.",
-    "calc_memorable": true,
-    "calc_memorable_note": "Không nhiễu • Đáp án duy nhất"
-  },
-  {
     "id": "q_289",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 289,
@@ -5053,26 +4795,6 @@ const QUESTIONS_DATABASE = [
     "calc_memorable_note": "Có đáp án nhiễu na ná"
   },
   {
-    "id": "q_307",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 307,
-    "question": "Cho p = 59 và q = 61, tính giá trị của khóa bí mật (n, D) trong thuật toán RSA nếu e = 37 và phi(n) = 3480?",
-    "options": [
-      "(3599, 149)",
-      "(3599, 221)",
-      "(3639, 149)",
-      "(3639, 221)"
-    ],
-    "correct": 1,
-    "explanation": "⚠️ Lưu ý đề gốc có lỗi đáp án: Tính đúng theo RSA: n = 59×61 = 3599, 37×d ≡ 1 (mod 3480) ⇒ d = 1693. Trong bộ đáp án gốc của đề đánh dấu phương án B ((3599, 221)).",
-    "is_calc": true,
-    "calc_type": "dang_4",
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
-    "casio_solution": "⚡ Bấm Casio tìm nhanh cặp khóa RSA:\n• Bước 1: Bấm 59 × 61 [=] → n = 3599 (loại ngay các đáp án sai n)\n• Bước 2: Bấm (59-1) × (61-1) [=] → φ(n) = 3480\n• Bước 3 (thử đáp án d): bấm 37 × 1693 [ALPHA][□/□] 3480 [=] → R = 1 ⇒ d chuẩn = 1693\n⚠️ Lưu ý: Trong bộ đáp án đề gốc trường, câu này chọn \"(3599, 221)\".",
-    "calc_memorable": false,
-    "calc_memorable_note": "Có đáp án nhiễu na ná"
-  },
-  {
     "id": "q_311",
     "source": "Nhập môn ATTT (Chuẩn)",
     "num": 311,
@@ -5084,47 +4806,13 @@ const QUESTIONS_DATABASE = [
       "Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa"
     ],
     "correct": 3,
-    "explanation": "Áp dụng lũy thừa modulo trong RSA. Đáp án chuẩn: Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa.",
+    "explanation": "Tính bảo mật của RSA dựa trên độ khó của bài toán phân tích tích n = p × q thành hai số nguyên tố lớn p và q.",
     "is_calc": false,
     "calc_type": null,
     "calc_hint": "Dùng y = x^e mod n (mã hóa) hoặc x = y^d mod n (giải mã). Nếu mũ lớn, tách mũ thành lũy thừa của 2 rồi bấm ÷R n từng bước trên Casio 580.",
     "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Vì thuật toán RSA sử dụng hai số nguyên tố lớn để tạo khóa.",
     "calc_memorable": true,
     "calc_memorable_note": "Không nhiễu • Đáp án duy nhất"
-  },
-  {
-    "id": "q_312",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 312,
-    "question": "Thuật toán RSA có thể được sử dụng để thực hiện các thao tác nào sau đây?",
-    "options": [
-      "Mã hoá và giải mã dữ liệu",
-      "Ký và xác nhận chữ ký số",
-      "Mã hoá dữ liệu và ký số",
-      "Tất cả các phương án trên đều đúng"
-    ],
-    "correct": 3,
-    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Tất cả các phương án trên đều đúng.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null
-  },
-  {
-    "id": "q_313",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 313,
-    "question": "Thuật toán RSA là gì?",
-    "options": [
-      "Thuật toán mã hoá đối xứng",
-      "Thuật toán mã hoá khóa bí mật",
-      "Thuật toán mã hoá khoá công khai",
-      "Thuật toán mã hoá dữ liệu"
-    ],
-    "correct": 2,
-    "explanation": "Đáp án đúng theo bộ đề chuẩn Nhập môn ATTT là: Thuật toán mã hoá khoá công khai.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": null
   },
   {
     "id": "q_315",
@@ -5277,26 +4965,6 @@ const QUESTIONS_DATABASE = [
     "calc_type": null,
     "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
     "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Tính bằng công thức đặc biệt.",
-    "calc_memorable": true,
-    "calc_memorable_note": "Không nhiễu • Đáp án duy nhất"
-  },
-  {
-    "id": "q_323",
-    "source": "Nhập môn ATTT (Chuẩn)",
-    "num": 323,
-    "question": "Trong thuật toán RSA, khóa công khai được sử dụng để làm gì?",
-    "options": [
-      "Mã hoá dữ liệu",
-      "Giải mã dữ liệu",
-      "Ký và xác nhận chữ ký số",
-      "Cả mã hoá và giải mã dữ liệu"
-    ],
-    "correct": 0,
-    "explanation": "Áp dụng công thức sinh khóa RSA: n = p×q, φ(n) = (p-1)(q-1), e×d ≡ 1 (mod φ(n)). Đáp án: Mã hoá dữ liệu.",
-    "is_calc": false,
-    "calc_type": null,
-    "calc_hint": "Tính n = p×q và φ(n) = (p-1)(q-1). Kiểm tra d bằng Casio: nhập e × d → ALPHA + ⌷/⌷ (÷R) φ(n) → =, đáp án nào ra R = 1 là đúng!",
-    "casio_solution": "📌 Ghi nhớ nhanh RSA:\n• Sinh khóa: n = p×q, φ(n) = (p-1)(q-1), chọn e nguyên tố cùng nhau với φ(n), e·d ≡ 1 (mod φ(n)).\n• Mã hóa: c = mᵉ mod n (dùng khóa công khai) | Giải mã: m = cᵈ mod n (dùng khóa bí mật).\n→ Đáp án: Mã hoá dữ liệu.",
     "calc_memorable": true,
     "calc_memorable_note": "Không nhiễu • Đáp án duy nhất"
   },
