@@ -91,6 +91,7 @@ let quizShuffleOrder = null;
 let instantMode = false;
 let gradedId = null;
 let revealedId = null;
+let advanceTimer = null;
 const drafts = new Map();
 let currentQuestionList = [];
 let currentIndex = 0;
@@ -127,6 +128,7 @@ const shuffleQuizBtn = document.getElementById('shuffle-quiz-btn');
 const instantModeToggle = document.getElementById('instant-mode-toggle');
 const quizThinProgressFill = document.getElementById('quiz-thin-progress-fill');
 const qCurrentBadge = document.getElementById('q-current-badge');
+const answerFeedback = document.getElementById('answer-feedback');
 const calcTypeBox = document.getElementById('calc-type-box');
 const calcTypeTitle = document.getElementById('calc-type-title');
 const calcTypeFormula = document.getElementById('calc-type-formula');
@@ -363,6 +365,8 @@ function renderPhaseBar() {
 }
 
 function resetStudyView() {
+  clearTimeout(advanceTimer);
+  advanceTimer = null;
   gradedId = revealedId = null;
   isHintVisible = false;
   currentIndex = 0;
@@ -374,6 +378,8 @@ function resetStudyView() {
 }
 
 function switchTab(tabId) {
+  clearTimeout(advanceTimer);
+  advanceTimer = null;
   currentTab = tabId;
   tabBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -479,6 +485,7 @@ function renderMemoryTitle(q) {
 function renderQuestion() {
   memoryStrip.hidden = !isMemoryMode() || !currentQuestionList.length;
   document.querySelector('.quiz-stage').classList.remove('showing-wrong-answer');
+  answerFeedback.hidden = true;
   if (!currentQuestionList.length) {
     qCurrentBadge.textContent = '0 / 0';
     qCurrentBadge.removeAttribute('title');
@@ -501,6 +508,7 @@ function renderQuestion() {
   const q = currentQuestionList[currentIndex];
   const qState = gradedId === q.id ? userAnswers[q.id]
     : { selectedOption: drafts.get(q.id) ?? null, isSubmitted: false };
+  answerFeedback.hidden = !(qState.isSubmitted && qState.isCorrect);
   document.querySelector('.quiz-stage').classList.toggle(
     'showing-wrong-answer', Boolean(qState.isSubmitted && !qState.isCorrect)
   );
@@ -658,21 +666,25 @@ function submitCurrentQuestion() {
   const isCorrect = selectedOption === q.correct;
   userAnswers[q.id] = { selectedOption, isSubmitted: true, isCorrect };
   drafts.delete(q.id);
+  gradedId = q.id;
   saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
   updateBadges();
   updateStats();
-  if (isCorrect && currentIndex < currentQuestionList.length - 1) {
-    renderGrid();
-    nextQuestion();
-    return;
-  }
-  gradedId = q.id;
   renderQuestion();
   renderGrid();
+  if (isCorrect && currentIndex < currentQuestionList.length - 1) {
+    advanceTimer = setTimeout(() => {
+      advanceTimer = null;
+      if (currentQuestionList[currentIndex]?.id === q.id) nextQuestion();
+    }, 700);
+    return;
+  }
 }
 
 function goToQuestion(index) {
   if (index < 0 || index >= currentQuestionList.length) return;
+  clearTimeout(advanceTimer);
+  advanceTimer = null;
   currentIndex = index;
   gradedId = revealedId = null;
   isHintVisible = false;
