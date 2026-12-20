@@ -51,10 +51,13 @@
         <div id="phase-bar">
           <select class="select-compact" id="phase-pills" aria-label="Chọn nhóm câu hỏi"></select>
         </div>
-        <button class="btn btn-ghost" id="filters-btn" aria-expanded="false" aria-controls="quiz-filters">
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
-          Bộ lọc
-        </button>
+        <div class="study-tools-actions">
+          <button class="btn btn-ghost" id="calc-sheet-btn" type="button" aria-expanded="false" aria-controls="calc-sheet" style="display:none">Bảng tra 91</button>
+          <button class="btn btn-ghost" id="filters-btn" aria-expanded="false" aria-controls="quiz-filters">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+            Bộ lọc
+          </button>
+        </div>
       </div>
       <div class="card" id="quiz-filters" hidden>
         <div class="filter-pills" id="quiz-mode-pills">
@@ -81,7 +84,9 @@
         </div>
       </div>
 
-      <div class="card quiz-stage">
+      <div class="quiz-layout">
+        <div class="quiz-main">
+        <div class="card quiz-stage">
           <div class="thin-progress">
             <div class="thin-progress-fill" id="quiz-thin-progress-fill"></div>
           </div>
@@ -143,6 +148,16 @@
 
         </div>
         <p class="kbd-hint">1–4 chọn phương án · Enter kiểm tra hoặc đi tiếp · ← → chuyển câu</p>
+        </div>
+
+        <aside class="card calc-sheet" id="calc-sheet" aria-label="Bảng tra 91 câu tính toán" hidden>
+          <div class="calc-sheet-head">
+            <strong>Bảng tra 91 câu</strong>
+            <button type="button" class="link-btn" id="calc-sheet-close">Ẩn</button>
+          </div>
+          <div class="calc-sheet-cols" id="calc-sheet-cols"></div>
+        </aside>
+      </div>
 
         <dialog class="card quiz-aside" id="progress-dialog" aria-label="Tiến độ ôn tập">
           <div class="aside-top">

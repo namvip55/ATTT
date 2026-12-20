@@ -2,6 +2,7 @@
 // Giao diện tối giản 100% Trắc nghiệm: Tách biệt Lý thuyết thuần & Tính toán (kèm mẹo nhanh)
 
 const STORAGE_PROGRESS_KEY = 'epu_attt_progress_v2';
+const STORAGE_SHEET_KEY = 'epu_attt_calc_sheet_v1';
 const PHASE_SIZE = 50;
 
 // Dùng cùng thứ tự với bản Word A6, giữ nguyên ID để bảo toàn tiến độ.
@@ -99,6 +100,27 @@ let currentIndex = 0;
 let userAnswers = {}; // { [qId]: { selectedOption, isSubmitted, isCorrect } }
 let isHintVisible = false;
 
+const calcSheetAnswers = {
+  q_302: 'CK(77,23) BM(77,17)',
+  q_303: 'CK(247,7) BM(247,103)',
+  q_154: '2^127; 5,4*10^18',
+  q_300: '(51,13)',
+  q_82: '(51,5)',
+  q_162: '(5,51)'
+};
+const calcSheetWideIds = new Set(['q_302', 'q_303', 'q_154', 'q_85', 'q_82', 'q_305', 'q_91', 'q_16']);
+
+function loadCalcSheetPref() {
+  try {
+    const saved = localStorage.getItem(STORAGE_SHEET_KEY);
+    if (saved === '1') return true;
+    if (saved === '0') return false;
+  } catch {}
+  return typeof window !== 'undefined' && window.innerWidth >= 1140;
+}
+
+let calcSheetOpen = loadCalcSheetPref();
+
 // Exam State
 let examItems = [];
 let examSelections = [];
@@ -159,6 +181,10 @@ const questionGrid = document.getElementById('question-grid');
 const progressDialog = document.getElementById('progress-dialog');
 const filtersBtn = document.getElementById('filters-btn');
 const quizFilters = document.getElementById('quiz-filters');
+const calcSheetBtn = document.getElementById('calc-sheet-btn');
+const calcSheetEl = document.getElementById('calc-sheet');
+const calcSheetColsEl = document.getElementById('calc-sheet-cols');
+const calcSheetCloseBtn = document.getElementById('calc-sheet-close');
 
 // Exam DOM
 const examSetup = document.getElementById('exam-setup');
@@ -289,9 +315,57 @@ function init() {
 
   setupTheme();
   setupEventListeners();
+  renderCalcSheet();
   updateBadges();
   switchTab('theory');
   renderFormulas();
+}
+
+function renderCalcSheet() {
+  if (!calcSheetColsEl) return;
+  const cols = [
+    calcQuestions.slice(0, 31),
+    calcQuestions.slice(31, 62),
+    [...calcQuestions.slice(62, 73), null, ...calcQuestions.slice(73, 77), null, ...calcQuestions.slice(77, 91)]
+  ];
+  calcSheetColsEl.replaceChildren();
+  for (const colItems of cols) {
+    const colEl = document.createElement('div');
+    colEl.className = 'calc-sheet-col';
+    for (const q of colItems) {
+      if (!q) {
+        const gap = document.createElement('div');
+        gap.className = 'calc-sheet-gap';
+        gap.setAttribute('aria-hidden', 'true');
+        colEl.append(gap);
+        continue;
+      }
+      const rowEl = document.createElement('div');
+      rowEl.className = calcSheetWideIds.has(q.id) ? 'calc-sheet-row is-wide' : 'calc-sheet-row';
+      const keyEl = document.createElement('span');
+      keyEl.className = 'calc-sheet-key';
+      keyEl.textContent = memoryCues.get(q.id)?.displayKey || '';
+      const ansEl = document.createElement('span');
+      ansEl.className = 'calc-sheet-ans';
+      ansEl.textContent = calcSheetAnswers[q.id] || q.options[q.correct];
+      rowEl.append(keyEl, ansEl);
+      colEl.append(rowEl);
+    }
+    calcSheetColsEl.append(colEl);
+  }
+}
+
+function syncCalcSheetVisibility() {
+  const isCalc = currentTab === 'calc';
+  const open = isCalc && calcSheetOpen;
+  if (calcSheetBtn) {
+    calcSheetBtn.style.display = isCalc ? 'inline-flex' : 'none';
+    calcSheetBtn.setAttribute('aria-expanded', String(open));
+    calcSheetBtn.textContent = open ? 'Ẩn bảng tra' : 'Bảng tra 91';
+  }
+  if (calcSheetEl) calcSheetEl.hidden = !open;
+  viewQuiz.classList.toggle('sheet-open', open);
+  document.body.classList.toggle('calc-sheet-open', open);
 }
 
 function updateBadges() {
@@ -419,6 +493,7 @@ function switchTab(tabId) {
   } else if (tabId === 'ref') {
     runSearch();
   }
+  syncCalcSheetVisibility();
 }
 
 // =========================================================
@@ -1107,6 +1182,13 @@ function setupEventListeners() {
     quizFilters.hidden = !quizFilters.hidden;
     filtersBtn.setAttribute('aria-expanded', String(!quizFilters.hidden));
   });
+  function setCalcSheetOpen(next) {
+    calcSheetOpen = next;
+    try { localStorage.setItem(STORAGE_SHEET_KEY, next ? '1' : '0'); } catch {}
+    syncCalcSheetVisibility();
+  }
+  if (calcSheetBtn) calcSheetBtn.addEventListener('click', () => setCalcSheetOpen(!calcSheetOpen));
+  if (calcSheetCloseBtn) calcSheetCloseBtn.addEventListener('click', () => setCalcSheetOpen(false));
   document.getElementById('progress-btn').addEventListener('click', () => {
     progressDialog.showModal();
     scrollToActiveRow();
