@@ -10,28 +10,19 @@
 </head>
 <body>
 
-  <!-- Minimal Topbar (1 row) -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-compact">
-        <span class="brand-mark">ATTT</span>
-        <div class="brand-info">
-          <h1>Ôn Thi An Toàn Thông Tin</h1>
-          <span id="header-subtitle" class="brand-sub">EPU • 349 câu chuẩn</span>
-        </div>
-      </div>
-
+      <h1 class="brand-compact" title="Ôn thi An toàn thông tin"><span class="brand-mark">ATTT</span> EPU</h1>
       <nav class="nav-pills" aria-label="Chế độ học">
-        <button class="pill-tab active" data-tab="theory">Lý thuyết thuần <span class="pill-count" id="badge-theory">213</span></button>
-        <button class="pill-tab" data-tab="calc">Tính toán &amp; Mẹo <span class="pill-count" id="badge-calc">136</span></button>
+        <button class="pill-tab active" data-tab="theory">Lý thuyết</button>
+        <button class="pill-tab" data-tab="calc">Tính toán</button>
         <button class="pill-tab" data-tab="exam">Thi thử</button>
-        <button class="pill-tab" data-tab="ref">Tra cứu &amp; Mẹo</button>
+        <button class="pill-tab" data-tab="ref">Tra cứu</button>
         <button class="pill-tab" data-tab="teacher">Trọng tâm</button>
       </nav>
-
       <div class="topbar-actions">
-        <button id="casio-toggle-btn" class="icon-btn casio-launch-btn" title="Mở máy tính Casio fx-580VN X (chuyên dụng môn ATTT)">🧮 Casio 580</button>
-        <button id="theme-toggle-btn" class="icon-btn" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+        <button id="casio-toggle-btn" class="icon-btn casio-launch-btn" title="Mở máy tính Casio">Casio</button>
+        <button id="theme-toggle-btn" class="icon-btn" aria-label="Đổi giao diện sáng hoặc tối"></button>
       </div>
     </div>
   </header>
@@ -47,7 +38,23 @@
 
     <!-- TAB 1 & 2: LÝ THUYẾT THUẦN / TÍNH TOÁN & MẸO -->
     <section id="view-quiz" class="view-section">
-      <div class="toolbar-row">
+      <div class="study-tools">
+        <div id="calc-memorize-bar" style="display:none">
+          <div class="filter-pills" id="calc-mem-pills">
+            <button class="chip active" data-cmem="all">Tất cả <span id="cnt-cmem-all"></span></button>
+            <button class="chip" data-cmem="memorable">Học thuộc <span id="cnt-cmem-mem"></span></button>
+            <button class="chip" data-cmem="tricky">Cần tính <span id="cnt-cmem-tricky"></span></button>
+          </div>
+        </div>
+        <div id="phase-bar">
+          <select class="select-compact" id="phase-pills" aria-label="Chọn nhóm câu hỏi"></select>
+        </div>
+        <button class="btn btn-ghost" id="filters-btn" aria-expanded="false" aria-controls="quiz-filters">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 6h4m4 0h8M2 14h9m4 0h3"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+          Bộ lọc
+        </button>
+      </div>
+      <div class="card" id="quiz-filters" hidden>
         <div class="filter-pills" id="quiz-mode-pills">
           <button class="chip active" data-qfilter="all">Tất cả <span id="cnt-q-all"></span></button>
           <button class="chip" data-qfilter="unanswered">Chưa làm <span id="cnt-q-unanswered"></span></button>
@@ -64,33 +71,15 @@
             <option value="Nhập môn ATTT (Chuẩn)">Nhập môn ATTT (Chuẩn)</option>
             <option value="Tài liệu 1 & 2 (Đã chuẩn hóa)">Tài liệu 1 &amp; 2 (Đã chuẩn hóa)</option>
           </select>
-          <button id="shuffle-quiz-btn" class="btn btn-ghost btn-sm" title="Xáo trộn thứ tự câu hỏi">🔀 Trộn</button>
+          <button id="shuffle-quiz-btn" class="btn btn-ghost btn-sm" title="Xáo trộn thứ tự câu hỏi">Trộn câu</button>
           <label class="switch-label" title="Bật: bấm đáp án là chấm điểm & xem giải thích ngay">
-            <input type="checkbox" id="instant-mode-toggle" checked>
-            <span>Học nhanh</span>
+            <input type="checkbox" id="instant-mode-toggle">
+            <span>Chấm ngay khi chọn</span>
           </label>
         </div>
       </div>
 
-      <!-- Calc Memorize Split Bar (chỉ hiện ở tab Tính toán) -->
-      <div class="phase-bar calc-mem-bar" id="calc-memorize-bar" style="display: none;">
-        <span class="phase-bar-label">Chế độ học Tính toán:</span>
-        <div class="phase-pills" id="calc-mem-pills">
-          <button class="chip active" data-cmem="all">Tất cả <span id="cnt-cmem-all"></span></button>
-          <button class="chip mem-clean" data-cmem="memorable" title="Đáp án khác biệt rõ và duy nhất trong 136 câu — học thuộc luôn khỏi bấm">🧠 Học thuộc nhanh (Không nhiễu &amp; Không trùng) <span id="cnt-cmem-mem"></span></button>
-          <button class="chip mem-tricky" data-cmem="tricky" title="Có đáp án na ná nhau hoặc trùng đáp án với câu khác — nên bấm máy">⚠️ Có nhiễu / Trùng ĐA (Cần tính) <span id="cnt-cmem-tricky"></span></button>
-        </div>
-      </div>
-
-      <!-- Phase Switcher (50 câu / phase) -->
-      <div class="phase-bar" id="phase-bar">
-        <span class="phase-bar-label">Lộ trình ôn (50 câu/phase):</span>
-        <div class="phase-pills" id="phase-pills"></div>
-      </div>
-
-      <div class="two-col-quiz">
-        <!-- Main Stage -->
-        <div class="card quiz-stage">
+      <div class="card quiz-stage">
           <div class="thin-progress">
             <div class="thin-progress-fill" id="quiz-thin-progress-fill"></div>
           </div>
@@ -98,24 +87,17 @@
           <div class="stage-meta">
             <div class="meta-left">
               <span class="meta-index" id="q-current-badge">Câu 1 / 0</span>
-              <span class="meta-tag" id="q-source-badge">Nguồn</span>
-              <span class="meta-tag calc" id="q-calc-badge" style="display: none;">Tính toán</span>
-              <span class="meta-tag" id="q-mem-badge" style="display: none;"></span>
+              <button type="button" class="link-btn" id="hint-toggle-btn" style="display:none">Gợi ý</button>
             </div>
-            <button id="hint-toggle-btn" class="link-btn" style="display: none;">⚡ Cách bấm máy bài này [H]</button>
+            <button class="link-btn progress-link" id="progress-btn" aria-haspopup="dialog">
+              <span id="progress-text"></span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>
+            </button>
           </div>
 
-          <!-- Compact Calc Formula Line -->
-          <div class="formula-strip" id="calc-type-box" style="display: none;">
-            <div class="formula-strip-head">
-              <strong id="calc-type-title">Dạng</strong>
-              <div class="formula-strip-actions">
-                <button type="button" id="toggle-alpha-table-btn" class="link-btn">🔤 A=0..Z=25</button>
-                <button type="button" id="open-casio-inline-btn" class="link-btn">🧮 Bấm Casio</button>
-              </div>
-            </div>
-            <code id="calc-type-formula"></code>
-            <div id="alpha-table-strip" class="alpha-table-strip" style="display: none;"></div>
+          <div class="memory-strip" id="memory-strip" hidden>
+            <div class="memory-pair" id="memory-pair"></div>
+            <button type="button" class="link-btn" id="memory-toggle" aria-controls="memory-pair">Xem đáp án</button>
           </div>
 
           <!-- Question -->
@@ -126,6 +108,19 @@
 
           <!-- Hint Box (collapsible) -->
           <div class="callout callout-hint" id="hint-box" style="display: none;">
+
+          <div class="formula-strip" id="calc-type-box" style="display: none;">
+            <div class="formula-strip-head">
+              <strong id="calc-type-title">Dạng</strong>
+              <div class="formula-strip-actions">
+                <button type="button" id="toggle-alpha-table-btn" class="link-btn">A=0..Z=25</button>
+                <button type="button" id="open-casio-inline-btn" class="link-btn">Bấm Casio</button>
+              </div>
+            </div>
+            <code id="calc-type-formula"></code>
+            <div id="alpha-table-strip" class="alpha-table-strip" style="display: none;"></div>
+          </div>
+
             <div id="hint-content"></div>
           </div>
 
@@ -143,34 +138,30 @@
             </div>
           </div>
 
-          <p class="kbd-hint">Phím tắt: 1–4 (hoặc NumLock) chọn đáp án • Enter kiểm tra / qua câu • H xem gợi ý • ← → chuyển câu</p>
         </div>
+        <p class="kbd-hint">1–4 chọn phương án · Enter kiểm tra hoặc đi tiếp · ← → chuyển câu</p>
 
-        <!-- Minimal Sidebar -->
-        <aside class="card quiz-aside">
+        <dialog class="card quiz-aside" id="progress-dialog" aria-label="Tiến độ ôn tập">
           <div class="aside-top">
-            <span class="aside-title">Tiến độ</span>
-            <button id="reset-btn" class="link-btn danger">Làm lại</button>
+            <strong>Tiến độ ôn tập</strong>
+            <button id="close-progress" class="btn btn-ghost">Đóng</button>
           </div>
-
           <div class="stats-inline">
             <div class="stat-pill ok"><strong id="stat-correct">0</strong><span>Đúng</span></div>
             <div class="stat-pill bad"><strong id="stat-wrong">0</strong><span>Sai</span></div>
             <div class="stat-pill neu"><strong id="stat-rate">0%</strong><span>Chính xác</span></div>
           </div>
 
-          <div class="progress-caption" id="progress-text">Đã làm 0 / 0 câu</div>
-
           <div class="q-grid" id="question-grid"></div>
-        </aside>
-      </div>
+          <button id="reset-btn" class="link-btn danger">Làm lại nhóm này</button>
+        </dialog>
     </section>
 
     <!-- TAB 3: THI THỬ -->
     <section id="view-exam" class="view-section" style="display: none;">
       <div class="card exam-setup" id="exam-setup">
         <h2>Thi thử trắc nghiệm</h2>
-        <p class="muted-text">Tự động bốc câu hỏi ngẫu nhiên và xáo trộn vị trí 4 đáp án A, B, C, D.</p>
+        <p class="muted-text">Mỗi lần một câu. Dùng phím 1–4 để chọn, Enter để đi tiếp. Bạn có thể đổi lựa chọn trước khi nộp bài.</p>
         <div class="exam-form-grid">
           <label class="field-block">
             <span>Số lượng câu</span>
@@ -200,22 +191,28 @@
       <div id="exam-paper" class="exam-paper" style="display: none;">
         <div id="exam-result" class="card exam-result" style="display: none;"></div>
 
-        <div class="card exam-sticky-bar">
-          <span id="exam-progress-label" class="aside-title">Đã chọn: 0 / 40</span>
-          <div class="toolbar-controls">
-            <div id="exam-review-filters" class="filter-pills" style="display: none;">
+        <div class="card quiz-stage" id="exam-stage">
+          <div class="thin-progress"><div id="exam-fill" class="thin-progress-fill"></div></div>
+          <div class="stage-meta">
+            <select id="exam-jump" class="select-compact" aria-label="Chuyển đến câu"></select>
+            <span id="exam-progress-label" class="aside-title"></span>
+            <div id="exam-review-filters" class="filter-pills" style="display:none">
               <button class="chip active" id="exam-filter-all">Tất cả</button>
-              <button class="chip" id="exam-filter-wrong">Chỉ xem câu sai</button>
+              <button class="chip" id="exam-filter-wrong">Câu sai</button>
             </div>
-            <button id="exam-back-btn" class="btn btn-ghost btn-sm">← Cấu hình</button>
-            <button id="submit-exam-btn" class="btn btn-primary btn-sm">Nộp bài</button>
+          </div>
+          <div id="exam-questions" aria-live="polite"></div>
+          <div class="stage-footer">
+            <button id="exam-prev" class="btn btn-ghost">← Trước</button>
+            <div class="footer-right">
+              <button id="submit-exam-btn" class="link-btn">Nộp bài</button>
+              <button id="exam-next" class="btn btn-primary">Tiếp →</button>
+            </div>
           </div>
         </div>
-
-        <div id="exam-questions" class="exam-questions-stack"></div>
-
-        <div id="exam-bottom-actions" style="display: flex; justify-content: center; padding: 8px 0;">
-          <button id="submit-exam-bottom-btn" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+        <div id="exam-bottom-actions">
+          <button id="exam-back-btn" class="link-btn">Thoát đề</button>
+          <span class="kbd-hint">1–4 chọn phương án · Enter đi tiếp · ← → chuyển câu</span>
         </div>
       </div>
     </section>
@@ -224,8 +221,8 @@
     <section id="view-ref" class="view-section" style="display: none;">
       <div class="toolbar-row">
         <div class="filter-pills">
-          <button class="chip active" id="ref-tab-search">🔍 Tra cứu câu hỏi</button>
-          <button class="chip" id="ref-tab-formulas">⚡ 8 dạng tính toán &amp; Mẹo nhanh</button>
+          <button class="chip active" id="ref-tab-search">Câu hỏi</button>
+          <button class="chip" id="ref-tab-formulas">Công thức và mẹo</button>
         </div>
       </div>
 

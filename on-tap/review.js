@@ -83,9 +83,9 @@ const openTeacherReview = (() => {
   function quiz(ch, onlyExercises=false, startSlide=null) {
     const ids = teacherQuiz.map((q,i)=>i).filter(i=>onlyExercises ? exercises(teacherQuiz[i]) : teacherQuiz[i][0]===ch);
     let list = ids;
-    function draw(i) {
-      root.innerHTML = '<div class="study-row filters"></div><div class="study-row numbers"></div><div class="study-row controls"></div><h3></h3><div class="choices"></div><p role="status"></p><details><summary>Xem slide gốc</summary></details>';
-      const filters = root.firstChild;
+    function draw(i, graded=false) {
+      root.innerHTML = '<details><summary>Bộ lọc và danh sách câu</summary><div class="study-row filters"></div><div class="study-row numbers"></div></details><div class="study-row controls"></div><h3></h3><div class="choices"></div><p role="status"></p><details><summary>Xem slide gốc</summary></details>';
+      const filters = root.querySelector('.filters');
       const wrong = ids.filter(k=>state.answers[k]!=null && state.answers[k]!==teacherQuiz[k][4]);
       button(filters,'Tất cả',()=>{list=ids;draw(0)},list===ids);
       button(filters,'Ôn câu sai ('+wrong.length+')',()=>{list=wrong;draw(0)},list!==ids).disabled=!wrong.length;
@@ -107,19 +107,32 @@ const openTeacherReview = (() => {
       controls.append((n?'Slide '+n:'Luyện thêm')+' · Câu '+(ids.indexOf(id)+1));
       button(controls,'Sau →',()=>draw(i+1)).disabled=i===list.length-1;
       root.querySelector('h3').textContent=question;
-      const selected=state.answers[id];
+      let selected=graded ? state.answers[id] : null;
+      const check=button(controls,'Kiểm tra',()=>{
+        if (selected==null) return;
+        state.answers[id]=selected; update(); draw(i,true);
+      });
+      check.hidden=true;
       opts.forEach((opt,k)=>{
         const el=button(root.querySelector('.choices'),'ABCD'[k]+'. '+opt,()=>{
-          state.answers[id]=k; update(); draw(i);
+          if (graded) return;
+          selected=k;
+          root.querySelectorAll('.choices button').forEach((choice,index)=>{
+            choice.classList.toggle('chosen',index===k);
+            choice.setAttribute('aria-pressed',String(index===k));
+          });
+          check.hidden=false;
+          root.querySelector('p').textContent='Nhấn Kiểm tra để xem đáp án.';
         });
-        if(selected!=null && (k===answer || k===selected)){
+        el.disabled=graded;
+        if(graded && (k===answer || k===selected)){
           el.classList.add(k===answer?'right':'miss');
           el.textContent=(k===answer?'✓ ':'✗ ')+el.textContent;
         }
       });
       root.querySelector('p').textContent=(selected==null?'Chọn một phương án. ':selected===answer?'Đúng. ':'Chưa đúng. Đáp án '+ 'ABCD'[answer]+'. ')+(source ? 'Tham khảo ngân hàng 349 câu, câu '+source+'.' : 'Biên soạn theo slide '+n+'.');
-      if (n) root.querySelector('details').append(picture(ch,n,question));
-      else root.querySelector('details').remove();
+      if (n) root.lastElementChild.append(picture(ch,n,question));
+      else root.lastElementChild.remove();
     }
     const first = ids.findIndex(k=>startSlide===null ? state.answers[k]==null : teacherQuiz[k][1]===startSlide);
     draw(Math.max(0,first));

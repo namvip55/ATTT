@@ -19,6 +19,67 @@ const calcQuestions = QUESTIONS_DATABASE.filter(q => q.is_calc)
   .map(entry => entry.q);
 const calcNumbers = new Map(calcQuestions.map((q, i) => [q.id, i + 1]));
 
+// Chỉ dùng gợi ý phụ khi cùng cặp số dẫn tới nhiều đáp án.
+const memoryHints = {
+  q_305: 'giá trị của d', q_91: 'Số mũ bí mật',
+  q_344: 'bản mã y', q_85: 'bản mã y',
+  q_160: 'A mã', q_236: 'A mã', q_162: 'B mã', q_300: 'khóa riêng', q_82: 'Khóa công khai',
+  q_307: '(n, D)', q_92: '(n, d)'
+};
+const memoryKeywords = {
+  q_20: 'Công thức Hill', q_29: 'Điều kiện giải mã Hill',
+  q_308: 'Kích thước khối RSA', q_283: 'Phép toán Hill', q_311: 'Vì sao RSA mạnh?',
+  q_51: 'Một vòng AES', q_321: 'Dùng khóa bí mật', q_322: 'Tính khóa công khai',
+  q_323: 'Dùng khóa công khai', q_327: 'Vì sao chọn e?', q_330: 'Tốc độ RSA',
+  q_177: 'FTP', q_48: 'DES · số vòng', q_167: 'DES · số vòng', q_52: 'DES và AES',
+  q_50: 'AES · số vòng', q_24: 'Hill · x', q_331: 'RSA · giải mã'
+};
+const memoryGroups = ['Nhớ theo số', 'Cặp dễ nhầm', 'Mã chữ', 'Lý thuyết'];
+const memoryCues = new Map();
+
+function prepareMemoryQuestions(memorable) {
+  const questions = calcQuestions.filter(q => Boolean(q.calc_memorable) === memorable);
+  const answers = new Map();
+  for (const q of questions) {
+    // A=0…Z=25 chỉ là chú thích bảng chữ cái. Ghép hai cách hỏi SANFOUNDRY.
+    const numbers = q.id === 'q_16' ? [] : (q.question.match(/\d+/g) || []).slice(0, 2);
+    const key = numbers.join(' ');
+    if (!answers.has(key)) answers.set(key, new Set());
+    answers.get(key).add(q.options[q.correct].replace(/\s/g, ''));
+    memoryCues.set(q.id, { numbers, key });
+  }
+  for (const q of questions) {
+    const cue = memoryCues.get(q.id);
+    const ambiguous = cue.numbers.length === 2 && answers.get(cue.key).size > 1;
+    // Câu 94 đặt khóa HELLO trước từ cần nhận diện là PROTO.
+    const word = q.id === 'q_15' ? 'PROTO' : q.question.match(/[“"]([^”"]+)[”"]/)?.[1];
+    cue.word = !cue.numbers.length ? word : '';
+    cue.hint = ambiguous ? memoryHints[q.id] || word : '';
+    cue.group = cue.numbers.length ? (ambiguous ? 1 : 0) : (cue.word ? 2 : 3);
+  }
+  return questions.sort((a, b) => {
+    const x = memoryCues.get(a.id);
+    const y = memoryCues.get(b.id);
+    // Bộ 41 giữ thứ tự theo số. Bộ 95 gom các cặp dễ nhầm để ôn riêng.
+    return (!memorable && x.group - y.group)
+      || y.numbers.length - x.numbers.length
+      || Number(x.numbers[0] || 0) - Number(y.numbers[0] || 0)
+      || Number(x.numbers[1] || 0) - Number(y.numbers[1] || 0)
+      || (!memorable && (x.word || x.hint || memoryKeywords[a.id] || '')
+        .localeCompare(y.word || y.hint || memoryKeywords[b.id] || '', 'vi'))
+      || calcNumbers.get(a.id) - calcNumbers.get(b.id);
+  });
+}
+
+const memoryPools = {
+  memorable: prepareMemoryQuestions(true),
+  tricky: prepareMemoryQuestions(false)
+};
+
+function isMemoryMode() {
+  return currentTab === 'calc' && quizCalcMemFilter !== 'all';
+}
+
 // State
 let currentTab = 'theory'; // 'theory' | 'calc' | 'exam' | 'ref'
 let currentPhase = 0; // 0-based phase index or 'all'
@@ -27,7 +88,10 @@ let quizSourceFilter = 'all';
 let quizCalcTypeFilter = 'all';
 let quizCalcMemFilter = 'all'; // 'all' | 'memorable' | 'tricky'
 let quizShuffleOrder = null;
-let instantMode = true;
+let instantMode = false;
+let gradedId = null;
+let revealedId = null;
+const drafts = new Map();
 let currentQuestionList = [];
 let currentIndex = 0;
 let userAnswers = {}; // { [qId]: { selectedOption, isSubmitted, isCorrect } }
@@ -37,7 +101,8 @@ let isHintVisible = false;
 let examItems = [];
 let examSelections = [];
 let examSubmitted = false;
-let examReviewFilter = 'all'; // 'all' | 'wrong'
+let examIndex = 0;
+let examOrder = []; // 'all' | 'wrong'
 
 // Search State
 let searchMatches = [];
@@ -48,7 +113,6 @@ const tabBtns = document.querySelectorAll('.pill-tab');
 const viewQuiz = document.getElementById('view-quiz');
 const viewExam = document.getElementById('view-exam');
 const viewRef = document.getElementById('view-ref');
-const headerSubtitle = document.getElementById('header-subtitle');
 const themeToggleBtn = document.getElementById('theme-toggle-btn');
 
 // Quiz DOM
@@ -58,14 +122,11 @@ const phasePillsEl = document.getElementById('phase-pills');
 const calcTypeFilterEl = document.getElementById('calc-type-filter');
 const calcMemorizeBarEl = document.getElementById('calc-memorize-bar');
 const calcMemPills = document.querySelectorAll('#calc-mem-pills .chip');
-const qMemBadge = document.getElementById('q-mem-badge');
 const sourceFilterEl = document.getElementById('source-filter');
 const shuffleQuizBtn = document.getElementById('shuffle-quiz-btn');
 const instantModeToggle = document.getElementById('instant-mode-toggle');
 const quizThinProgressFill = document.getElementById('quiz-thin-progress-fill');
 const qCurrentBadge = document.getElementById('q-current-badge');
-const qSourceBadge = document.getElementById('q-source-badge');
-const qCalcBadge = document.getElementById('q-calc-badge');
 const calcTypeBox = document.getElementById('calc-type-box');
 const calcTypeTitle = document.getElementById('calc-type-title');
 const calcTypeFormula = document.getElementById('calc-type-formula');
@@ -73,6 +134,9 @@ const toggleAlphaTableBtn = document.getElementById('toggle-alpha-table-btn');
 const alphaTableStrip = document.getElementById('alpha-table-strip');
 const openCasioInlineBtn = document.getElementById('open-casio-inline-btn');
 const qTitle = document.getElementById('q-title');
+const memoryStrip = document.getElementById('memory-strip');
+const memoryPair = document.getElementById('memory-pair');
+const memoryToggle = document.getElementById('memory-toggle');
 const optionsList = document.getElementById('options-list');
 const hintToggleBtn = document.getElementById('hint-toggle-btn');
 const hintBox = document.getElementById('hint-box');
@@ -89,6 +153,10 @@ const statRate = document.getElementById('stat-rate');
 const progressText = document.getElementById('progress-text');
 const questionGrid = document.getElementById('question-grid');
 
+const progressDialog = document.getElementById('progress-dialog');
+const filtersBtn = document.getElementById('filters-btn');
+const quizFilters = document.getElementById('quiz-filters');
+
 // Exam DOM
 const examSetup = document.getElementById('exam-setup');
 const examPaper = document.getElementById('exam-paper');
@@ -97,7 +165,6 @@ const examScopeSelect = document.getElementById('exam-scope-select');
 const startExamBtn = document.getElementById('start-exam-btn');
 const examBackBtn = document.getElementById('exam-back-btn');
 const submitExamBtn = document.getElementById('submit-exam-btn');
-const submitExamBottomBtn = document.getElementById('submit-exam-bottom-btn');
 const examResultEl = document.getElementById('exam-result');
 const examProgressLabel = document.getElementById('exam-progress-label');
 const examReviewFilters = document.getElementById('exam-review-filters');
@@ -105,6 +172,11 @@ const examFilterAllBtn = document.getElementById('exam-filter-all');
 const examFilterWrongBtn = document.getElementById('exam-filter-wrong');
 const examQuestionsEl = document.getElementById('exam-questions');
 const examBottomActions = document.getElementById('exam-bottom-actions');
+
+const examPrev = document.getElementById('exam-prev');
+const examNext = document.getElementById('exam-next');
+const examJump = document.getElementById('exam-jump');
+const examFill = document.getElementById('exam-fill');
 
 // Ref DOM
 const refTabSearch = document.getElementById('ref-tab-search');
@@ -213,19 +285,13 @@ function init() {
 }
 
 function updateBadges() {
-  const totalCount = QUESTIONS_DATABASE.length;
-  const theoryList = QUESTIONS_DATABASE.filter(q => !q.is_calc);
-  const calcList = QUESTIONS_DATABASE.filter(q => q.is_calc);
-
+  const calcList = calcQuestions;
   const setTxt = (id, val) => {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
   };
 
-  setTxt('badge-theory', String(theoryList.length));
-  setTxt('badge-calc', String(calcList.length));
-
-  const memCount = calcList.filter(q => q.calc_memorable).length;
+  const memCount = memoryPools.memorable.length;
   setTxt('cnt-cmem-all', `(${calcList.length})`);
   setTxt('cnt-cmem-mem', `(${memCount})`);
   setTxt('cnt-cmem-tricky', `(${calcList.length - memCount})`);
@@ -238,25 +304,19 @@ function updateBadges() {
   setTxt('cnt-q-wrong', `(${wrongCount})`);
   setTxt('cnt-q-unanswered', `(${Math.max(0, scopePool.length - answeredCount)})`);
 
-  if (headerSubtitle) {
-    headerSubtitle.textContent = `EPU • ${totalCount} trắc nghiệm (${theoryList.length} lý thuyết • ${calcList.length} tính toán)`;
-  }
-
+  shuffleQuizBtn.textContent = quizShuffleOrder ? 'Bỏ trộn' : 'Trộn câu';
+  filtersBtn.classList.toggle('filtered', quizFilter !== 'all' || quizSourceFilter !== 'all'
+    || (currentTab === 'calc' && quizCalcTypeFilter !== 'all') || Boolean(quizShuffleOrder));
   renderPhaseBar();
 }
 
 function getTabBasePool() {
   let pool = currentTab === 'calc'
-    ? calcQuestions
+    ? (memoryPools[quizCalcMemFilter] || calcQuestions)
     : QUESTIONS_DATABASE.filter(q => !q.is_calc);
 
   if (currentTab === 'calc' && quizCalcTypeFilter !== 'all') {
     pool = pool.filter(q => q.calc_type === quizCalcTypeFilter);
-  }
-  if (currentTab === 'calc' && quizCalcMemFilter === 'memorable') {
-    pool = pool.filter(q => q.calc_memorable === true);
-  } else if (currentTab === 'calc' && quizCalcMemFilter === 'tricky') {
-    pool = pool.filter(q => !q.calc_memorable);
   }
   if (quizSourceFilter !== 'all') {
     pool = pool.filter(q => q.source === quizSourceFilter);
@@ -264,7 +324,14 @@ function getTabBasePool() {
   return pool;
 }
 
+function usesMemoryGroups() {
+  return currentTab === 'calc' && quizCalcMemFilter === 'tricky';
+}
+
 function getPhaseSlice(pool) {
+  if (usesMemoryGroups()) {
+    return currentPhase === 'all' ? pool : pool.filter(q => memoryCues.get(q.id).group === currentPhase);
+  }
   if (!pool.length || pool.length <= PHASE_SIZE || currentPhase === 'all') {
     return pool;
   }
@@ -276,76 +343,42 @@ function getPhaseSlice(pool) {
 }
 
 function renderPhaseBar() {
-  if (!phaseBarEl || !phasePillsEl) return;
   const pool = getTabBasePool();
-  if (pool.length <= PHASE_SIZE) {
-    phaseBarEl.style.display = 'none';
-    return;
+  const grouped = usesMemoryGroups();
+  phaseBarEl.hidden = !pool.length || (!grouped && pool.length <= PHASE_SIZE);
+  phasePillsEl.replaceChildren();
+  if (phaseBarEl.hidden) return;
+  const count = grouped ? memoryGroups.length : Math.ceil(pool.length / PHASE_SIZE);
+  for (let i = 0; i < count; i++) {
+    const start = i * PHASE_SIZE;
+    const slice = grouped ? pool.filter(q => memoryCues.get(q.id).group === i)
+      : pool.slice(start, start + PHASE_SIZE);
+    if (!slice.length) continue;
+    const done = slice.filter(q => userAnswers[q.id]?.isSubmitted).length;
+    const label = grouped ? memoryGroups[i] : `Câu ${start + 1}–${start + slice.length}`;
+    phasePillsEl.add(new Option(`${label} · ${done}/${slice.length}`, i));
   }
+  phasePillsEl.add(new Option(`Tất cả ${pool.length} câu`, 'all'));
+  phasePillsEl.value = String(currentPhase);
+}
 
-  phaseBarEl.style.display = 'flex';
-  phasePillsEl.innerHTML = '';
-  const numPhases = Math.ceil(pool.length / PHASE_SIZE);
-  if (currentPhase !== 'all' && (typeof currentPhase !== 'number' || currentPhase < 0 || currentPhase >= numPhases)) {
-    currentPhase = 0;
-  }
-
-  for (let i = 0; i < numPhases; i++) {
-    const start = i * PHASE_SIZE + 1;
-    const end = Math.min((i + 1) * PHASE_SIZE, pool.length);
-    const slice = pool.slice(i * PHASE_SIZE, end);
-    const doneCount = slice.filter(q => userAnswers[q.id] && userAnswers[q.id].isSubmitted).length;
-    const isDone = slice.length > 0 && doneCount === slice.length;
-
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'chip phase-chip';
-    if (currentPhase === i) btn.classList.add('active');
-    if (isDone) btn.classList.add('is-done');
-
-    const labelSpan = document.createElement('span');
-    labelSpan.textContent = `Phase ${i + 1} (${start}–${end})`;
-    const progSpan = document.createElement('span');
-    progSpan.className = 'phase-progress';
-    progSpan.textContent = `${isDone ? '✓ ' : ''}${doneCount}/${slice.length}`;
-
-    btn.appendChild(labelSpan);
-    btn.appendChild(progSpan);
-    btn.addEventListener('click', () => {
-      currentPhase = i;
-      quizShuffleOrder = null;
-      currentIndex = 0;
-      isHintVisible = false;
-      updateBadges();
-      buildQuizList();
-      renderQuestion();
-      renderGrid();
-      updateStats();
-    });
-    phasePillsEl.appendChild(btn);
-  }
-
-  const allBtn = document.createElement('button');
-  allBtn.type = 'button';
-  allBtn.className = 'chip phase-chip' + (currentPhase === 'all' ? ' active' : '');
-  allBtn.textContent = `Tất cả (${pool.length})`;
-  allBtn.addEventListener('click', () => {
-    currentPhase = 'all';
-    quizShuffleOrder = null;
-    currentIndex = 0;
-    isHintVisible = false;
-    updateBadges();
-    buildQuizList();
-    renderQuestion();
-    renderGrid();
-    updateStats();
-  });
-  phasePillsEl.appendChild(allBtn);
+function resetStudyView() {
+  gradedId = revealedId = null;
+  isHintVisible = false;
+  currentIndex = 0;
+  updateBadges();
+  buildQuizList();
+  renderQuestion();
+  renderGrid();
+  updateStats();
 }
 
 function switchTab(tabId) {
   currentTab = tabId;
-  tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+  tabBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabId);
+    btn.setAttribute('aria-pressed', String(btn.dataset.tab === tabId));
+  });
 
   const isQuizTab = tabId === 'theory' || tabId === 'calc';
   viewQuiz.style.display = isQuizTab ? 'flex' : 'none';
@@ -354,6 +387,7 @@ function switchTab(tabId) {
   document.getElementById('view-teacher').style.display = tabId === 'teacher' ? 'flex' : 'none';
   if (tabId === 'teacher') openTeacherReview();
 
+  if (tabId === 'exam' && examPaper.style.display !== 'none') document.activeElement.blur();
   if (isQuizTab) {
     if (calcTypeFilterEl) {
       calcTypeFilterEl.style.display = tabId === 'calc' ? 'inline-block' : 'none';
@@ -361,15 +395,11 @@ function switchTab(tabId) {
     if (calcMemorizeBarEl) {
       calcMemorizeBarEl.style.display = tabId === 'calc' ? 'flex' : 'none';
     }
-    currentPhase = 0;
-    currentIndex = 0;
-    isHintVisible = false;
+    currentPhase = usesMemoryGroups() ? 'all' : 0;
     quizShuffleOrder = null;
-    updateBadges();
-    buildQuizList();
-    renderQuestion();
-    renderGrid();
-    updateStats();
+    quizFilters.hidden = true;
+    filtersBtn.setAttribute('aria-expanded', 'false');
+    resetStudyView();
   } else if (tabId === 'ref') {
     runSearch();
   }
@@ -398,12 +428,59 @@ function buildQuizList() {
   }
 }
 
+function memoryMark(value, className = 'memory-number') {
+  const mark = document.createElement('mark');
+  mark.className = className;
+  mark.textContent = value;
+  return mark;
+}
+
+function renderMemoryPair(container, q) {
+  container.replaceChildren();
+  const { numbers, word, hint } = memoryCues.get(q.id);
+  const cue = document.createElement('span');
+  cue.className = 'memory-cue';
+  numbers.forEach(n => cue.append(memoryMark(n)));
+  if (word) cue.append(memoryMark(word, 'memory-word'));
+  if (!numbers.length && !word) cue.append(memoryKeywords[q.id] || q.question);
+  if (hint) cue.append(memoryHints[q.id] ? hint : `“${hint}”`);
+  container.append(cue);
+  if (container !== memoryPair || revealedId !== q.id) return;
+  const answer = document.createElement('strong');
+  answer.className = 'memory-answer';
+  answer.textContent = q.options[q.correct];
+  container.append(answer);
+}
+
+function renderMemoryTitle(q) {
+  const { numbers, word, hint } = memoryCues.get(q.id);
+  const marks = [];
+  let start = 0;
+  for (const number of numbers) {
+    const index = q.question.indexOf(number, start);
+    marks.push({ index, value: number });
+    start = index + number.length;
+  }
+  const text = word || hint;
+  if (text) {
+    const index = q.question.indexOf(text);
+    if (index >= 0) marks.push({ index, value: text, className: word ? 'memory-word' : 'memory-detail' });
+  }
+  marks.sort((a, b) => a.index - b.index);
+  qTitle.replaceChildren();
+  start = 0;
+  for (const { index, value, className } of marks) {
+    qTitle.append(q.question.slice(start, index), memoryMark(value, className));
+    start = index + value.length;
+  }
+  qTitle.append(q.question.slice(start));
+}
+
 function renderQuestion() {
+  memoryStrip.hidden = !isMemoryMode() || !currentQuestionList.length;
   if (!currentQuestionList.length) {
     qCurrentBadge.textContent = '0 / 0';
-    qSourceBadge.textContent = 'Trống';
-    qCalcBadge.style.display = 'none';
-    if (qMemBadge) qMemBadge.style.display = 'none';
+    qCurrentBadge.removeAttribute('title');
     calcTypeBox.style.display = 'none';
     hintToggleBtn.style.display = 'none';
     hintBox.style.display = 'none';
@@ -413,6 +490,7 @@ function renderQuestion() {
       : 'Không có câu hỏi nào phù hợp với bộ lọc hiện tại.';
     optionsList.innerHTML = '';
     prevBtn.disabled = true;
+    nextBtn.hidden = false;
     nextBtn.disabled = true;
     submitBtn.style.display = 'none';
     quizThinProgressFill.style.width = '0%';
@@ -420,40 +498,36 @@ function renderQuestion() {
   }
 
   const q = currentQuestionList[currentIndex];
-  const qState = userAnswers[q.id] || { selectedOption: null, isSubmitted: false };
-
+  const qState = gradedId === q.id ? userAnswers[q.id]
+    : { selectedOption: drafts.get(q.id) ?? null, isSubmitted: false };
+  memoryToggle.textContent = revealedId === q.id ? 'Ẩn đáp án' : 'Xem đáp án';
+  memoryToggle.setAttribute('aria-expanded', String(revealedId === q.id));
   qCurrentBadge.textContent = currentTab === 'calc'
     ? `Câu ${calcNumbers.get(q.id)} / ${calcQuestions.length}`
     : `Câu ${currentIndex + 1} / ${currentQuestionList.length}`;
-  qSourceBadge.textContent = q.source;
-
-  if (q.is_calc && q.calc_type && CALC_CATEGORIES[q.calc_type]) {
-    const cat = CALC_CATEGORIES[q.calc_type];
-    qCalcBadge.style.display = 'inline-block';
-    calcTypeBox.style.display = 'flex';
-    calcTypeTitle.textContent = cat.title;
-    calcTypeFormula.textContent = cat.formula;
-    if (qMemBadge) {
-      qMemBadge.style.display = 'inline-block';
-      qMemBadge.className = 'meta-tag ' + (q.calc_memorable ? 'mem-clean' : 'mem-tricky');
-      qMemBadge.textContent = q.calc_memorable
-        ? '🧠 Học thuộc nhanh'
-        : `⚠️ ${q.calc_memorable_note || 'Có nhiễu / Trùng ĐA'}`;
-    }
-  } else {
-    qCalcBadge.style.display = 'none';
-    if (qMemBadge) qMemBadge.style.display = 'none';
-    calcTypeBox.style.display = 'none';
+  qCurrentBadge.title = q.source;
+  const category = q.is_calc && CALC_CATEGORIES[q.calc_type];
+  calcTypeBox.style.display = category ? 'flex' : 'none';
+  if (category) {
+    calcTypeTitle.textContent = category.title;
+    calcTypeFormula.textContent = category.formula;
   }
 
-  qTitle.textContent = q.question;
+  if (isMemoryMode()) {
+    renderMemoryPair(memoryPair, q);
+    renderMemoryTitle(q);
+  } else {
+    qTitle.textContent = q.question;
+  }
 
   // Options
   optionsList.innerHTML = '';
   const optLabels = ['A', 'B', 'C', 'D'];
 
   q.options.forEach((optText, idx) => {
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.disabled = qState.isSubmitted;
+    item.setAttribute('aria-pressed', String(qState.selectedOption === idx));
     item.className = 'option-item';
 
     if (qState.isSubmitted) {
@@ -512,7 +586,7 @@ function renderQuestion() {
       hintContent.appendChild(tipLine);
     }
     hintBox.style.display = isHintVisible ? 'block' : 'none';
-    hintToggleBtn.textContent = isHintVisible ? 'Ẩn lời giải [H]' : '⚡ Cách bấm máy bài này [H]';
+    hintToggleBtn.textContent = isHintVisible ? 'Ẩn gợi ý' : 'Gợi ý';
   } else {
     hintToggleBtn.style.display = 'none';
     hintBox.style.display = 'none';
@@ -550,78 +624,69 @@ function renderQuestion() {
     submitBtn.style.display = 'none';
   } else {
     explanationCard.style.display = 'none';
-    if (!instantMode) {
+    if (!instantMode && qState.selectedOption !== null) {
       submitBtn.style.display = 'inline-flex';
-      submitBtn.disabled = qState.selectedOption === null;
+      submitBtn.disabled = false;
     } else {
       submitBtn.style.display = 'none';
     }
   }
 
   prevBtn.disabled = currentIndex === 0;
+  nextBtn.hidden = !qState.isSubmitted && qState.selectedOption !== null;
   nextBtn.disabled = currentIndex === currentQuestionList.length - 1;
   updateGridActive();
 }
 
 function selectOption(optIndex) {
-  if (!currentQuestionList.length) return;
   const q = currentQuestionList[currentIndex];
-  const isCorrect = optIndex === q.correct;
-
-  if (instantMode) {
-    userAnswers[q.id] = { selectedOption: optIndex, isSubmitted: true, isCorrect };
-    saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
-    updateBadges();
-    renderQuestion();
-    renderGrid();
-    updateStats();
-  } else {
-    userAnswers[q.id] = { selectedOption: optIndex, isSubmitted: false, isCorrect: false };
-    saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
-    renderQuestion();
-  }
+  if (!q || gradedId === q.id || optIndex >= q.options.length) return;
+  drafts.set(q.id, optIndex);
+  if (instantMode) submitCurrentQuestion();
+  else renderQuestion();
 }
 
 function submitCurrentQuestion() {
-  if (!currentQuestionList.length) return;
   const q = currentQuestionList[currentIndex];
-  const s = userAnswers[q.id];
-  if (!s || s.selectedOption === null) return;
-  if (!s.isSubmitted) {
-    s.isSubmitted = true;
-    s.isCorrect = s.selectedOption === q.correct;
-    saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
-    updateBadges();
-    renderQuestion();
-    renderGrid();
-    updateStats();
-  } else {
-    nextQuestion();
-  }
+  if (!q) return;
+  if (gradedId === q.id) return nextQuestion();
+  if (!drafts.has(q.id)) return;
+  const selectedOption = drafts.get(q.id);
+  userAnswers[q.id] = { selectedOption, isSubmitted: true, isCorrect: selectedOption === q.correct };
+  drafts.delete(q.id);
+  gradedId = q.id;
+  saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
+  updateBadges();
+  renderQuestion();
+  renderGrid();
+  updateStats();
 }
 
-function nextQuestion() {
-  if (currentIndex < currentQuestionList.length - 1) {
-    currentIndex++;
-    isHintVisible = false;
-    renderQuestion();
-  }
+function goToQuestion(index) {
+  if (index < 0 || index >= currentQuestionList.length) return;
+  currentIndex = index;
+  gradedId = revealedId = null;
+  isHintVisible = false;
+  renderQuestion();
+  window.scrollTo(0, 0);
 }
 
-function prevQuestion() {
-  if (currentIndex > 0) {
-    currentIndex--;
-    isHintVisible = false;
-    renderQuestion();
-  }
-}
+function nextQuestion() { goToQuestion(currentIndex + 1); }
+function prevQuestion() { goToQuestion(currentIndex - 1); }
 
 function renderGrid() {
   questionGrid.innerHTML = '';
+  questionGrid.classList.toggle('memory-list', isMemoryMode());
   currentQuestionList.forEach((q, idx) => {
     const btn = document.createElement('button');
     btn.className = 'grid-btn';
     btn.textContent = currentTab === 'calc' ? calcNumbers.get(q.id) : idx + 1;
+    if (isMemoryMode()) {
+      const pair = document.createElement('span');
+      pair.className = 'memory-pair';
+      renderMemoryPair(pair, q);
+      btn.append(pair);
+    }
 
     const s = userAnswers[q.id];
     if (s && s.isSubmitted) {
@@ -631,9 +696,8 @@ function renderGrid() {
       btn.classList.add('active');
     }
     btn.addEventListener('click', () => {
-      currentIndex = idx;
-      isHintVisible = false;
-      renderQuestion();
+      progressDialog.close();
+      goToQuestion(idx);
     });
     questionGrid.appendChild(btn);
   });
@@ -642,6 +706,17 @@ function renderGrid() {
 function updateGridActive() {
   const btns = questionGrid.querySelectorAll('.grid-btn');
   btns.forEach((btn, idx) => btn.classList.toggle('active', idx === currentIndex));
+}
+
+function scrollToActiveRow() {
+  const row = questionGrid.children[currentIndex];
+  if (!row) return;
+  const bottom = row.offsetTop + row.offsetHeight;
+  if (row.offsetTop < questionGrid.scrollTop) {
+    questionGrid.scrollTop = row.offsetTop;
+  } else if (bottom > questionGrid.scrollTop + questionGrid.clientHeight) {
+    questionGrid.scrollTop = bottom - questionGrid.clientHeight;
+  }
 }
 
 function updateStats() {
@@ -663,7 +738,7 @@ function updateStats() {
   statCorrect.textContent = ok;
   statWrong.textContent = bad;
   statRate.textContent = `${acc}%`;
-  progressText.textContent = `Đã làm ${done} / ${total} câu (${pct}%)`;
+  progressText.textContent = `Đã làm ${done}/${total}`;
   quizThinProgressFill.style.width = `${pct}%`;
 }
 
@@ -696,133 +771,106 @@ function startExam() {
   });
   examSelections = new Array(examItems.length).fill(-1);
   examSubmitted = false;
-  examReviewFilter = 'all';
-
   examSetup.style.display = 'none';
   examPaper.style.display = 'flex';
   examResultEl.style.display = 'none';
   examReviewFilters.style.display = 'none';
-  submitExamBtn.style.display = 'inline-flex';
   examBottomActions.style.display = 'flex';
+  setExamOrder(false);
+}
 
-  renderExamQuestions();
-  updateExamProgressLabel();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function setExamOrder(wrongOnly) {
+  examOrder = examItems.map((_, i) => i).filter(i => !wrongOnly || examSelections[i] !== examItems[i].correct);
+  examFilterAllBtn.classList.toggle('active', !wrongOnly);
+  examFilterWrongBtn.classList.toggle('active', wrongOnly);
+  showExamQuestion(0);
 }
 
 function updateExamProgressLabel() {
   const answered = examSelections.filter(s => s >= 0).length;
-  examProgressLabel.textContent = `Đã chọn: ${answered} / ${examItems.length}`;
+  examProgressLabel.textContent = examSubmitted ? '' : `Đã chọn ${answered}/${examItems.length}`;
+  examFill.style.width = (examSubmitted ? 100 : answered * 100 / examItems.length) + '%';
+  examJump.replaceChildren();
+  examOrder.forEach((index, pos) => {
+    const state = examSelections[index] < 0 ? ' · Chưa chọn' : ' · Đã chọn';
+    const label = `Câu ${index + 1} / ${examItems.length}`;
+    examJump.add(new Option(pos === examIndex || examSubmitted ? label : label + state, pos));
+  });
+  examJump.value = String(examIndex);
 }
 
-function renderExamQuestions() {
-  examQuestionsEl.innerHTML = '';
-  const optLabels = ['A', 'B', 'C', 'D'];
-
-  examItems.forEach((item, qIdx) => {
-    const isOk = examSelections[qIdx] === item.correct;
-    if (examSubmitted && examReviewFilter === 'wrong' && isOk) {
-      return;
-    }
-
-    const card = document.createElement('div');
-    card.className = 'card exam-q-card';
-
-    const header = document.createElement('div');
-    header.className = 'meta-left';
-    const numSpan = document.createElement('span');
-    numSpan.className = 'meta-index';
-    numSpan.textContent = `Câu ${qIdx + 1}`;
-    const srcSpan = document.createElement('span');
-    srcSpan.className = 'meta-tag';
-    srcSpan.textContent = item.base.source;
-    header.appendChild(numSpan);
-    header.appendChild(srcSpan);
-    if (item.base.is_calc) {
-      const cBadge = document.createElement('span');
-      cBadge.className = 'meta-tag calc';
-      cBadge.textContent = 'Tính toán';
-      header.appendChild(cBadge);
-    }
-    card.appendChild(header);
-
-    const qDiv = document.createElement('div');
-    qDiv.className = 'question-text';
-    qDiv.style.fontSize = '1.02rem';
-    qDiv.textContent = item.base.question;
-    card.appendChild(qDiv);
-
-    const optsBox = document.createElement('div');
-    optsBox.className = 'options-stack';
-    const optionButtons = [];
-
-    item.options.forEach((optText, oIdx) => {
-      const optEl = document.createElement('div');
-      optEl.className = 'option-item';
-
-      if (examSubmitted) {
-        optEl.classList.add('locked');
-        if (oIdx === item.correct) optEl.classList.add('correct');
-        else if (examSelections[qIdx] === oIdx) optEl.classList.add('wrong');
-      } else if (examSelections[qIdx] === oIdx) {
-        optEl.classList.add('selected');
-      }
-
-      const kDiv = document.createElement('div');
-      kDiv.className = 'option-key';
-      kDiv.textContent = optLabels[oIdx] || String(oIdx + 1);
-      const tDiv = document.createElement('div');
-      tDiv.className = 'option-text';
-      tDiv.textContent = optText;
-      optEl.appendChild(kDiv);
-      optEl.appendChild(tDiv);
-
-      if (!examSubmitted) {
-        optEl.addEventListener('click', () => {
-          examSelections[qIdx] = oIdx;
-          optionButtons.forEach((btn, idx) => btn.classList.toggle('selected', idx === oIdx));
-          updateExamProgressLabel();
-        });
-      }
-      optionButtons.push(optEl);
-      optsBox.appendChild(optEl);
-    });
-    card.appendChild(optsBox);
-
-    if (examSubmitted) {
-      const exp = document.createElement('div');
-      exp.className = 'callout callout-explain';
-      const status = document.createElement('div');
-      status.style.fontWeight = '700';
-      status.style.color = isOk ? 'var(--ok)' : 'var(--bad)';
-      status.textContent = isOk
-        ? '✔ Đúng'
-        : `✘ Sai — Đáp án đúng: ${optLabels[item.correct]}. ${item.options[item.correct]}`;
-      const body = document.createElement('div');
-      body.textContent = item.base.explanation || '';
-      exp.appendChild(status);
-      exp.appendChild(body);
-      card.appendChild(exp);
-    }
-
-    examQuestionsEl.appendChild(card);
+function selectExamOption(i) {
+  const index = examOrder[examIndex];
+  if (examSubmitted || !examItems[index] || i >= examItems[index].options.length) return;
+  examSelections[index] = i;
+  examQuestionsEl.querySelectorAll('.option-item').forEach((button, j) => {
+    button.classList.toggle('selected', i === j);
+    button.setAttribute('aria-pressed', String(i === j));
   });
+  updateExamProgressLabel();
+}
 
-  if (examSubmitted && examReviewFilter === 'wrong' && !examQuestionsEl.children.length) {
-    const empty = document.createElement('div');
-    empty.className = 'card exam-q-card';
-    empty.textContent = 'Xuất sắc! Bạn trả lời đúng tất cả các câu trong đề thi này.';
-    examQuestionsEl.appendChild(empty);
+function showExamQuestion(pos) {
+  if (pos < 0 || pos >= examOrder.length) return;
+  if (document.activeElement.matches('button')) document.activeElement.blur();
+  examIndex = pos;
+  const index = examOrder[pos];
+  const item = examItems[index];
+  const last = pos === examOrder.length - 1;
+  examPrev.disabled = pos === 0;
+  examNext.disabled = examSubmitted && last;
+  examNext.textContent = !examSubmitted && last ? 'Nộp bài' : 'Tiếp →';
+  submitExamBtn.hidden = examSubmitted || last;
+  updateExamProgressLabel();
+  examQuestionsEl.replaceChildren();
+  const title = document.createElement('div');
+  title.className = 'question-text';
+  title.textContent = item.base.question;
+  const options = document.createElement('div');
+  options.className = 'options-stack';
+  item.options.forEach((text, i) => {
+    const selected = examSelections[index] === i;
+    const button = document.createElement('button');
+    button.className = 'option-item';
+    button.disabled = examSubmitted;
+    button.setAttribute('aria-pressed', String(selected));
+    if (examSubmitted) {
+      button.classList.add('locked');
+      if (i === item.correct) button.classList.add('correct');
+      else if (selected) button.classList.add('wrong');
+    } else {
+      button.classList.toggle('selected', selected);
+      button.addEventListener('click', () => selectExamOption(i));
+    }
+    const key = document.createElement('span');
+    key.className = 'option-key';
+    key.textContent = 'ABCD'[i];
+    const label = document.createElement('span');
+    label.className = 'option-text';
+    label.textContent = text;
+    button.append(key, label);
+    options.append(button);
+  });
+  examQuestionsEl.append(title, options);
+  if (examSubmitted) {
+    const result = document.createElement('div');
+    result.className = 'callout callout-explain';
+    const status = examSelections[index] < 0 ? 'Chưa trả lời' : examSelections[index] === item.correct ? 'Đúng' : 'Sai';
+    result.textContent = status + '. ' + (item.base.explanation || '');
+    examQuestionsEl.append(result);
   }
+  window.scrollTo(0, 0);
+}
+
+function advanceExam() {
+  if (examIndex + 1 < examOrder.length) showExamQuestion(examIndex + 1);
+  else if (!examSubmitted) submitExam();
 }
 
 function submitExam() {
   if (examSubmitted || !examItems.length) return;
   const unanswered = examSelections.filter(s => s < 0).length;
-  if (unanswered > 0 && !confirm(`Còn ${unanswered} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài?`)) {
-    return;
-  }
-
+  if (!confirm(unanswered ? `Còn ${unanswered} câu chưa chọn. Bạn vẫn muốn nộp bài?` : 'Nộp bài và xem điểm?')) return;
   examSubmitted = true;
   let right = 0;
   examItems.forEach((item, idx) => {
@@ -864,14 +912,9 @@ function submitExam() {
   examResultEl.style.display = 'flex';
 
   examReviewFilters.style.display = 'flex';
-  examFilterAllBtn.classList.add('active');
-  examFilterWrongBtn.classList.remove('active');
-  submitExamBtn.style.display = 'none';
+  examFilterWrongBtn.disabled = right === examItems.length;
   examBottomActions.style.display = 'none';
-  examProgressLabel.textContent = `Kết quả: ${right} / ${examItems.length} câu đúng`;
-
-  renderExamQuestions();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setExamOrder(false);
 }
 
 // =========================================================
@@ -926,12 +969,17 @@ function renderSearchResults() {
     qEl.textContent = q.question;
     card.appendChild(qEl);
 
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Xem các lựa chọn và đáp án';
+    details.append(summary);
+    card.append(details);
     q.options.forEach((o, oIdx) => {
       const row = document.createElement('div');
       const isOk = oIdx === q.correct;
       row.className = isOk ? 'search-opt-ok' : 'search-opt';
       row.textContent = (isOk ? '✔ ' : '• ') + o;
-      card.appendChild(row);
+      details.appendChild(row);
     });
 
     searchResultsEl.appendChild(card);
@@ -985,51 +1033,59 @@ function setupEventListeners() {
   });
 
   // Quiz filters
+  filtersBtn.addEventListener('click', () => {
+    quizFilters.hidden = !quizFilters.hidden;
+    filtersBtn.setAttribute('aria-expanded', String(!quizFilters.hidden));
+  });
+  document.getElementById('progress-btn').addEventListener('click', () => {
+    progressDialog.showModal();
+    scrollToActiveRow();
+  });
+  document.getElementById('close-progress').addEventListener('click', () => progressDialog.close());
+  progressDialog.addEventListener('click', e => {
+    if (e.target !== progressDialog) return;
+    const rect = progressDialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) progressDialog.close();
+  });
+  phasePillsEl.addEventListener('change', () => {
+    phasePillsEl.blur();
+    currentPhase = phasePillsEl.value === 'all' ? 'all' : Number(phasePillsEl.value);
+    quizShuffleOrder = null;
+    resetStudyView();
+  });
+
   quizModePills.forEach(pill => {
     pill.addEventListener('click', () => {
-      quizModePills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
+      quizModePills.forEach(p => p.classList.toggle('active', p === pill));
       quizFilter = pill.dataset.qfilter;
       quizShuffleOrder = null;
-      currentIndex = 0;
-      isHintVisible = false;
-      buildQuizList();
-      renderQuestion();
-      renderGrid();
-      updateStats();
+      resetStudyView();
     });
   });
 
+  memoryToggle.addEventListener('click', () => {
+    const id = currentQuestionList[currentIndex].id;
+    revealedId = revealedId === id ? null : id;
+    renderQuestion();
+  });
+
+  function changeScope() {
+    if (document.activeElement.matches('select')) document.activeElement.blur();
+    currentPhase = usesMemoryGroups() ? 'all' : 0;
+    quizShuffleOrder = null;
+    resetStudyView();
+  }
   calcMemPills.forEach(btn => {
     btn.addEventListener('click', () => {
-      quizCalcMemFilter = btn.dataset.cmem || 'all';
+      quizCalcMemFilter = btn.dataset.cmem;
       calcMemPills.forEach(b => b.classList.toggle('active', b === btn));
-      currentPhase = 0;
-      quizShuffleOrder = null;
-      currentIndex = 0;
-      isHintVisible = false;
-      updateBadges();
-      buildQuizList();
-      renderQuestion();
-      renderGrid();
-      updateStats();
+      changeScope();
     });
   });
-
-  if (calcTypeFilterEl) {
-    calcTypeFilterEl.addEventListener('change', () => {
-      quizCalcTypeFilter = calcTypeFilterEl.value;
-      currentPhase = 0;
-      quizShuffleOrder = null;
-      currentIndex = 0;
-      isHintVisible = false;
-      updateBadges();
-      buildQuizList();
-      renderQuestion();
-      renderGrid();
-      updateStats();
-    });
-  }
+  calcTypeFilterEl.addEventListener('change', () => {
+    quizCalcTypeFilter = calcTypeFilterEl.value;
+    changeScope();
+  });
 
   if (toggleAlphaTableBtn && alphaTableStrip) {
     toggleAlphaTableBtn.addEventListener('click', () => {
@@ -1048,30 +1104,19 @@ function setupEventListeners() {
 
   sourceFilterEl.addEventListener('change', () => {
     quizSourceFilter = sourceFilterEl.value;
-    currentPhase = 0;
-    quizShuffleOrder = null;
-    currentIndex = 0;
-    isHintVisible = false;
-    updateBadges();
-    buildQuizList();
-    renderQuestion();
-    renderGrid();
-    updateStats();
+    changeScope();
   });
 
   shuffleQuizBtn.addEventListener('click', () => {
-    if (!currentQuestionList.length) return;
-    quizShuffleOrder = fisherYatesShuffle(currentQuestionList).map(q => q.id);
-    currentIndex = 0;
-    isHintVisible = false;
-    buildQuizList();
-    renderQuestion();
-    renderGrid();
+    quizShuffleOrder = quizShuffleOrder ? null : fisherYatesShuffle(currentQuestionList).map(q => q.id);
+    resetStudyView();
   });
 
   instantModeToggle.addEventListener('change', () => {
     instantMode = instantModeToggle.checked;
-    renderQuestion();
+    instantModeToggle.blur();
+    if (instantMode && drafts.has(currentQuestionList[currentIndex]?.id)) submitCurrentQuestion();
+    else renderQuestion();
   });
 
   prevBtn.addEventListener('click', prevQuestion);
@@ -1087,37 +1132,29 @@ function setupEventListeners() {
     if (!confirm('Xóa tiến độ làm bài của các câu trong bộ lọc hiện tại?')) return;
     currentQuestionList.forEach(q => {
       delete userAnswers[q.id];
+      drafts.delete(q.id);
     });
     saveStorage(STORAGE_PROGRESS_KEY, userAnswers);
-    updateBadges();
-    currentIndex = 0;
-    isHintVisible = false;
-    buildQuizList();
-    renderQuestion();
-    renderGrid();
-    updateStats();
+    progressDialog.close();
+    resetStudyView();
   });
 
   // Exam events
   startExamBtn.addEventListener('click', startExam);
   examBackBtn.addEventListener('click', () => {
+    if (examSelections.some(i => i >= 0) && !confirm('Thoát và bỏ lượt thi này?')) return;
     examPaper.style.display = 'none';
     examSetup.style.display = 'flex';
   });
   submitExamBtn.addEventListener('click', submitExam);
-  submitExamBottomBtn.addEventListener('click', submitExam);
-  examFilterAllBtn.addEventListener('click', () => {
-    examReviewFilter = 'all';
-    examFilterAllBtn.classList.add('active');
-    examFilterWrongBtn.classList.remove('active');
-    renderExamQuestions();
+  examPrev.addEventListener('click', () => showExamQuestion(examIndex - 1));
+  examNext.addEventListener('click', advanceExam);
+  examJump.addEventListener('change', () => {
+    showExamQuestion(Number(examJump.value));
+    examJump.blur();
   });
-  examFilterWrongBtn.addEventListener('click', () => {
-    examReviewFilter = 'wrong';
-    examFilterWrongBtn.classList.add('active');
-    examFilterAllBtn.classList.remove('active');
-    renderExamQuestions();
-  });
+  examFilterAllBtn.addEventListener('click', () => setExamOrder(false));
+  examFilterWrongBtn.addEventListener('click', () => setExamOrder(true));
 
   // Ref events
   refTabSearch.addEventListener('click', () => {
@@ -1143,44 +1180,33 @@ function setupEventListeners() {
     renderSearchResults();
   });
 
-  // Keyboard shortcuts (only in Theory / Calc Quiz tabs)
-  window.addEventListener('keydown', (e) => {
-    if (window.isCasioFocused && window.isCasioFocused()) return;
-    if (currentTab !== 'theory' && currentTab !== 'calc') return;
-    const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-    if (['input', 'textarea', 'select'].includes(tag)) return;
-    if (!currentQuestionList.length) return;
-
-    const q = currentQuestionList[currentIndex];
-    const notSubmitted = !userAnswers[q.id] || !userAnswers[q.id].isSubmitted;
-
-    if (['1', 'Numpad1', 'Digit1'].includes(e.code) || e.key === '1') {
+  window.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing ||
+        progressDialog.open || window.isCasioFocused?.()) return;
+    const exam = currentTab === 'exam' && examPaper.style.display !== 'none';
+    if (!exam && !['theory', 'calc'].includes(currentTab)) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const key = e.key.toLowerCase();
+    if (key === 'enter' && e.repeat) { e.preventDefault(); return; }
+    if (key === 'enter' && e.target.matches('button:focus-visible:not(.option-item)')) return;
+    const digit = /^[1-4]$/.test(key) ? Number(key) - 1 : 'abcd'.indexOf(key);
+    if (digit >= 0 && key.length === 1) {
       e.preventDefault();
-      if (notSubmitted) selectOption(0);
-    } else if (['2', 'Numpad2', 'Digit2'].includes(e.code) || e.key === '2') {
+      if (e.target.matches('button')) e.target.blur();
+      if (exam) selectExamOption(digit);
+      else selectOption(digit);
+    } else if (key === 'enter') {
       e.preventDefault();
-      if (notSubmitted) selectOption(1);
-    } else if (['3', 'Numpad3', 'Digit3'].includes(e.code) || e.key === '3') {
+      if (exam) advanceExam();
+      else submitCurrentQuestion();
+    } else if (key === 'arrowleft' || key === 'arrowright') {
       e.preventDefault();
-      if (notSubmitted) selectOption(2);
-    } else if (['4', 'Numpad4', 'Digit4'].includes(e.code) || e.key === '4') {
+      const offset = key === 'arrowleft' ? -1 : 1;
+      if (exam) showExamQuestion(examIndex + offset);
+      else goToQuestion(currentIndex + offset);
+    } else if (!exam && ['h','g'].includes(key) && hintToggleBtn.style.display !== 'none') {
       e.preventDefault();
-      if (notSubmitted) selectOption(3);
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      submitCurrentQuestion();
-    } else if (e.key === 'h' || e.key === 'H' || e.key === 'g' || e.key === 'G') {
-      e.preventDefault();
-      if (hintToggleBtn.style.display !== 'none') {
-        isHintVisible = !isHintVisible;
-        renderQuestion();
-      }
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      prevQuestion();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      nextQuestion();
+      hintToggleBtn.click();
     }
   });
 }
@@ -1200,7 +1226,7 @@ function setupTheme() {
 }
 
 function updateThemeButton(theme) {
-  themeToggleBtn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+  themeToggleBtn.textContent = theme === 'dark' ? 'Sáng' : 'Tối';
 }
 
 document.addEventListener('DOMContentLoaded', init);
