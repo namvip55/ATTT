@@ -13,17 +13,18 @@ function calcSortKey(question) {
     .replace(/[ăâđêôơư]/g, ch => letters[ch]);
 }
 
-const calcQuestions = QUESTIONS_DATABASE.filter(q => q.is_calc)
-  .map(q => ({ q, key: calcSortKey(q.question) }))
-  .sort((a, b) => a.key === b.key ? a.q.num - b.q.num : a.key < b.key ? -1 : 1)
-  .map(entry => entry.q);
-const calcNumbers = new Map(calcQuestions.map((q, i) => [q.id, i + 1]));
-
-// Chỉ dùng gợi ý phụ khi cùng cặp số dẫn tới nhiều đáp án.
+// Đồng bộ thứ tự và key nhận diện với bản Word A6 (ATTT 91 cau dau hieu dap an A6.docx).
 const memoryHints = {
-  q_305: 'giá trị của d', q_91: 'Số mũ bí mật',
+  q_305: 'giá trị d', q_91: 'số mũ',
   q_344: 'bản mã y', q_85: 'bản mã y',
-  q_160: 'A mã', q_236: 'A mã', q_162: 'B mã', q_300: 'khóa riêng', q_82: 'Khóa công khai'
+  q_160: 'A mã', q_236: 'A mã', q_161: 'B kí', q_162: 'B mã',
+  q_300: 'riêng', q_82: 'công khai',
+  q_157: 'center', q_241: 'HJSYJW',
+  q_336: 'd=17', q_337: 'e=17'
+};
+const memoryTitleMatches = {
+  q_305: 'giá trị của d',
+  q_91: 'Số mũ bí mật'
 };
 const memoryKeywords = {
   q_20: 'Công thức Hill', q_29: 'Điều kiện giải mã Hill',
@@ -36,47 +37,49 @@ const memoryKeywords = {
 const memoryGroups = ['Nhớ theo số', 'Cặp dễ nhầm', 'Mã chữ', 'Lý thuyết'];
 const memoryCues = new Map();
 
-function prepareMemoryQuestions(memorable) {
-  const questions = calcQuestions.filter(q => Boolean(q.calc_memorable) === memorable);
-  const answers = new Map();
-  for (const q of questions) {
-    // A=0…Z=25 chỉ là chú thích bảng chữ cái. Ghép hai cách hỏi SANFOUNDRY.
-    const numbers = q.id === 'q_16' ? [] : (q.question.match(/\d+/g) || []).slice(0, 2);
-    const key = numbers.join(' ');
-    if (!answers.has(key)) answers.set(key, new Set());
-    answers.get(key).add(q.options[q.correct].replace(/\s/g, ''));
-    memoryCues.set(q.id, { numbers, key });
-  }
-  for (const q of questions) {
-    const cue = memoryCues.get(q.id);
-    const ambiguous = cue.numbers.length === 2 && answers.get(cue.key).size > 1;
-    // Câu 94 đặt khóa HELLO trước từ cần nhận diện là PROTO.
-    const word = q.id === 'q_15' ? 'PROTO' : q.question.match(/[“"]([^”"]+)[”"]/)?.[1];
-    cue.word = !cue.numbers.length ? word : '';
-    cue.hint = ambiguous ? memoryHints[q.id] || word : '';
-    cue.group = cue.numbers.length ? (ambiguous ? 1 : 0) : (cue.word ? 2 : 3);
-  }
-  return questions.sort((a, b) => {
-    const x = memoryCues.get(a.id);
-    const y = memoryCues.get(b.id);
-    // Bộ 41 giữ thứ tự theo số. Bộ 95 gom các cặp dễ nhầm để ôn riêng.
-    return (!memorable && x.group - y.group)
-      || y.numbers.length - x.numbers.length
-      || Number(x.numbers[0] || 0) - Number(y.numbers[0] || 0)
-      || Number(x.numbers[1] || 0) - Number(y.numbers[1] || 0)
-      || (!memorable && (x.word || x.hint || memoryKeywords[a.id] || '')
-        .localeCompare(y.word || y.hint || memoryKeywords[b.id] || '', 'vi'))
-      || calcNumbers.get(a.id) - calcNumbers.get(b.id);
-  });
+const rawCalcQuestions = QUESTIONS_DATABASE.filter(q => q.is_calc);
+const cueCounts = new Map();
+for (const q of rawCalcQuestions) {
+  // A=0…Z=25 chỉ là chú thích bảng chữ cái. Ghép hai cách hỏi SANFOUNDRY.
+  const numbers = q.id === 'q_16' ? [] : (q.question.match(/\d+/g) || []).slice(0, 2);
+  const key = numbers.join(' ');
+  if (numbers.length) cueCounts.set(key, (cueCounts.get(key) || 0) + 1);
+  memoryCues.set(q.id, { numbers, key });
+}
+for (const q of rawCalcQuestions) {
+  const cue = memoryCues.get(q.id);
+  const collides = cue.numbers.length > 0 && cueCounts.get(cue.key) > 1;
+  // Câu 94 đặt khóa HELLO trước từ cần nhận diện là PROTO.
+  const quoted = q.id === 'q_15' ? 'PROTO' : (q.question.match(/[“"]([^”"]+)[”"]/)?.[1] || '');
+  cue.word = !cue.numbers.length ? quoted : '';
+  cue.hint = collides ? (memoryHints[q.id] || quoted) : '';
+  cue.titleMatch = cue.word || (cue.hint ? (memoryTitleMatches[q.id] || cue.hint) : '');
+  cue.displayKey = cue.numbers.length
+    ? (cue.hint ? `${cue.key} ${cue.hint}` : cue.key)
+    : (cue.word || memoryKeywords[q.id] || '');
+  cue.group = cue.numbers.length ? (collides ? 1 : 0) : (cue.word ? 2 : 3);
 }
 
+const cmpVi = (a, b) => a.localeCompare(b, 'vi', { sensitivity: 'base' });
+const calcQuestions = rawCalcQuestions.sort((a, b) => {
+  const x = memoryCues.get(a.id);
+  const y = memoryCues.get(b.id);
+  return y.numbers.length - x.numbers.length
+    || Number(x.numbers[0] || 0) - Number(y.numbers[0] || 0)
+    || Number(x.numbers[1] || 0) - Number(y.numbers[1] || 0)
+    || cmpVi(x.word || x.hint || memoryKeywords[a.id] || '', y.word || y.hint || memoryKeywords[b.id] || '')
+    || a.num - b.num;
+});
+const calcNumbers = new Map(calcQuestions.map((q, i) => [q.id, i + 1]));
+
 const memoryPools = {
-  memorable: prepareMemoryQuestions(true),
-  tricky: prepareMemoryQuestions(false)
+  all: calcQuestions,
+  memorable: calcQuestions.filter(q => Boolean(q.calc_memorable)),
+  tricky: calcQuestions.filter(q => !q.calc_memorable)
 };
 
 function isMemoryMode() {
-  return currentTab === 'calc' && quizCalcMemFilter !== 'all';
+  return currentTab === 'calc';
 }
 
 // State
@@ -408,7 +411,7 @@ function switchTab(tabId) {
     if (calcMemorizeBarEl) {
       calcMemorizeBarEl.style.display = tabId === 'calc' ? 'flex' : 'none';
     }
-    currentPhase = usesMemoryGroups() ? 'all' : 0;
+    currentPhase = tabId === 'calc' ? 'all' : 0;
     quizShuffleOrder = null;
     quizFilters.hidden = true;
     filtersBtn.setAttribute('aria-expanded', 'false');
@@ -456,7 +459,7 @@ function renderMemoryPair(container, q) {
   numbers.forEach(n => cue.append(memoryMark(n)));
   if (word) cue.append(memoryMark(word, 'memory-word'));
   if (!numbers.length && !word) cue.append(memoryKeywords[q.id] || q.question);
-  if (hint) cue.append(memoryHints[q.id] ? hint : `“${hint}”`);
+  if (hint) cue.append(memoryMark(hint, 'memory-detail'));
   container.append(cue);
   if (container !== memoryPair || revealedId !== q.id) return;
   const answer = document.createElement('strong');
@@ -465,28 +468,41 @@ function renderMemoryPair(container, q) {
   container.append(answer);
 }
 
-function renderMemoryTitle(q) {
-  const { numbers, word, hint } = memoryCues.get(q.id);
+function renderMemoryTitleInto(targetEl, q) {
+  const { numbers, word, titleMatch } = memoryCues.get(q.id);
   const marks = [];
   let start = 0;
   for (const number of numbers) {
     const index = q.question.indexOf(number, start);
-    marks.push({ index, value: number });
-    start = index + number.length;
+    if (index >= 0) {
+      marks.push({ index, value: number, className: 'memory-number' });
+      start = index + number.length;
+    }
   }
-  const text = word || hint;
-  if (text) {
-    const index = q.question.indexOf(text);
-    if (index >= 0) marks.push({ index, value: text, className: word ? 'memory-word' : 'memory-detail' });
+  if (titleMatch) {
+    let index = q.question.indexOf(titleMatch);
+    if (index < 0) index = q.question.toLowerCase().indexOf(titleMatch.toLowerCase());
+    if (index >= 0) {
+      marks.push({
+        index,
+        value: q.question.slice(index, index + titleMatch.length),
+        className: word ? 'memory-word' : 'memory-detail'
+      });
+    }
   }
   marks.sort((a, b) => a.index - b.index);
-  qTitle.replaceChildren();
+  targetEl.replaceChildren();
   start = 0;
   for (const { index, value, className } of marks) {
-    qTitle.append(q.question.slice(start, index), memoryMark(value, className));
+    if (index < start) continue;
+    targetEl.append(q.question.slice(start, index), memoryMark(value, className));
     start = index + value.length;
   }
-  qTitle.append(q.question.slice(start));
+  targetEl.append(q.question.slice(start));
+}
+
+function renderMemoryTitle(q) {
+  renderMemoryTitleInto(qTitle, q);
 }
 
 function renderQuestion() {
@@ -981,7 +997,7 @@ function runSearch() {
   searchMatches = (calcOnly ? calcQuestions : QUESTIONS_DATABASE).filter(q => {
     if (src !== 'all' && q.source !== src) return false;
     if (!query) return true;
-    const hay = stripAccents(`${q.question} ${q.options.join(' ')} ${q.explanation || ''}`);
+    const hay = stripAccents(`${q.question} ${q.options.join(' ')} ${q.explanation || ''} ${memoryCues.get(q.id)?.displayKey || ''}`);
     return hay.includes(query);
   });
 
@@ -1019,7 +1035,8 @@ function renderSearchResults() {
 
     const qEl = document.createElement('div');
     qEl.className = 'search-q';
-    qEl.textContent = q.question;
+    if (q.is_calc) renderMemoryTitleInto(qEl, q);
+    else qEl.textContent = q.question;
     card.appendChild(qEl);
 
     const details = document.createElement('details');
@@ -1124,7 +1141,7 @@ function setupEventListeners() {
 
   function changeScope() {
     if (document.activeElement.matches('select')) document.activeElement.blur();
-    currentPhase = usesMemoryGroups() ? 'all' : 0;
+    currentPhase = currentTab === 'calc' ? 'all' : 0;
     quizShuffleOrder = null;
     resetStudyView();
   }

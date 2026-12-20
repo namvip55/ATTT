@@ -445,23 +445,32 @@ button, select, summary { touch-action: manipulation; }
 .memory-pair { min-width: 0; color: var(--text-muted); }
 .memory-cue { font-size: .9rem; font-weight: 600; color: var(--text); }
 .memory-number, .memory-word {
-  color: #c51623;
-  background: var(--bad-bg);
-  border-radius: 5px;
-  padding: 1px 4px;
-  font-weight: 800;
+  color: #be3a45;
+  background: rgba(190, 58, 69, 0.08);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .memory-detail {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: #c24b55;
+  background: rgba(190, 58, 69, 0.06);
   border-radius: 4px;
-  font-weight: 800;
+  padding: 0 3px;
+  font-weight: 600;
 }
 
-[data-theme="dark"] :is(.memory-number, .memory-word) { color: #ff8787; }
-.memory-strip :is(.memory-number, .memory-word, .memory-answer) { font-size: 1.2rem; }
+[data-theme="dark"] :is(.memory-number, .memory-word) {
+  color: #ef8b92;
+  background: rgba(239, 139, 146, 0.12);
+}
+[data-theme="dark"] .memory-detail {
+  color: #f2a2a8;
+  background: rgba(239, 139, 146, 0.09);
+}
+.memory-strip :is(.memory-number, .memory-word, .memory-answer) { font-size: 1.08rem; }
+.memory-strip .memory-detail { font-size: 1rem; }
 .memory-answer { color: var(--ok); }
 .memory-answer::before {
   content: '→\00a0';
