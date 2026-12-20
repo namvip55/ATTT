@@ -259,7 +259,9 @@ function saveStorage(key, val) {
 // Init
 function populateCalcTypeFilter() {
   if (!calcTypeFilterEl || typeof CALC_CATEGORIES === 'undefined') return;
-  Object.keys(CALC_CATEGORIES).forEach(key => {
+  const availableTypes = [...new Set(calcQuestions.map(q => q.calc_type).filter(Boolean))];
+  calcTypeFilterEl.options[0].textContent = `Tất cả ${availableTypes.length} dạng`;
+  availableTypes.forEach(key => {
     const opt = document.createElement('option');
     opt.value = key;
     opt.textContent = CALC_CATEGORIES[key].title;
