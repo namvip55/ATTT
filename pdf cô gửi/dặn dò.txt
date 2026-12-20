@@ -1,0 +1,8 @@
+ÔN TẬP:
+1. Học thuộc tất cả các câu hỏi ở  slide cuối chương 4,5
+2. Chương 3 đọc các slide 67,70,79,80,92,94,100,101,107,109,110,111,112,113,114,115,116,117.
+3. Chương 2 đọc các slide 78,83,92,93,107,110,111,113,117,118,124.
+4. Các em làm các bài tập slide 116,117, xem lại hết tất cả các bài tập cô đưa: các dạng mã hoá rsa, hill, playfair, vigeneer, caerse.
+5. Khi đi thi in bảng 26 chữ cái gắn với gía trị từ 0 đến 25 chỗ bảng mã hill, in bảng mã vigeneer, mang máy tính (vì tính toán ma trận và ma trận nghịch đảo). Xem kĩ cách giải bài tập mã hill dạng ma trận 3x3, và cách giải bài tập RSA, Playfair, Vigeneer.
+6. C3 có bài tập tầm 20-25% số bài, xem cách giải các bài
+7. Học thuộc các câu trắc nghiệm c4,5

@@ -6,6 +6,7 @@
   <title>Ôn Thi An Toàn & Bảo Mật Thông Tin - EPU</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="casio580.css">
+  <link rel="stylesheet" href="on-tap/review.css">
 </head>
 <body>
 
@@ -25,6 +26,7 @@
         <button class="pill-tab" data-tab="calc">Tính toán &amp; Mẹo <span class="pill-count" id="badge-calc">136</span></button>
         <button class="pill-tab" data-tab="exam">Thi thử</button>
         <button class="pill-tab" data-tab="ref">Tra cứu &amp; Mẹo</button>
+        <button class="pill-tab" data-tab="teacher">Trọng tâm</button>
       </nav>
 
       <div class="topbar-actions">
@@ -35,6 +37,13 @@
   </header>
 
   <main class="app-shell">
+    <section id="view-teacher" class="view-section" style="display:none">
+      <div class="card study-head">
+        <div class="study-row"><h2>Trắc nghiệm trọng tâm</h2><span id="study-score"></span></div>
+        <div id="study-nav" class="study-row"></div>
+      </div>
+      <div class="card" id="study-body"></div>
+    </section>
 
     <!-- TAB 1 & 2: LÝ THUYẾT THUẦN / TÍNH TOÁN & MẸO -->
     <section id="view-quiz" class="view-section">
@@ -251,5 +260,7 @@
   <script src="questions_data.js"></script>
   <script src="casio580.js"></script>
   <script src="script.js"></script>
+  <script src="on-tap/data.js"></script>
+  <script src="on-tap/review.js"></script>
 </body>
 </html>

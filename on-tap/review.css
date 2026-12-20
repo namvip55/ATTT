@@ -1,0 +1,62 @@
+.topbar-inner {max-width:1260px}
+.nav-pills {max-width:100%;flex-wrap:wrap}
+#view-teacher .card {padding:clamp(14px,2vw,24px)}
+#view-teacher h2 {font-size:1.24rem}
+#view-teacher h3 {font-size:1.1rem;line-height:1.5}
+#view-teacher ol {padding-left:1.6rem}
+#view-teacher li {margin:.6rem 0;padding-left:.3rem}
+#view-teacher li::marker {color:var(--accent);font-weight:700}
+#view-teacher .card > * + *, #study-print h3 {margin-top:14px}
+.study-row {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.study-head .study-row:first-child,.study-row.controls {justify-content:space-between}
+#study-score,#study-body p {color:var(--text-muted);font-size:.92rem}
+#view-teacher button,#view-teacher .study-row a {
+  background:var(--surface-subtle);color:var(--text);border:1px solid var(--border);
+  padding:8px 13px;border-radius:8px;font:inherit;font-weight:550;font-size:.92rem;
+  cursor:pointer;text-decoration:none;line-height:1.45
+}
+#view-teacher button:hover,#view-teacher a:hover {border-color:var(--accent)}
+#view-teacher button:disabled {opacity:.45;cursor:default}
+#view-teacher button.chosen {background:var(--accent);color:var(--surface);border-color:var(--accent)}
+#view-teacher .numbers button {min-width:38px;padding:7px}
+#view-teacher .numbers .chosen {outline:2px solid var(--accent);outline-offset:1px}
+#view-teacher .choices {display:grid;gap:10px}
+#view-teacher .choices button {text-align:left;padding:13px 16px;font-size:1rem}
+#view-teacher button.right {color:var(--ok);background:var(--ok-bg);border-color:var(--ok-border)}
+#view-teacher button.miss {color:var(--bad);background:var(--bad-bg);border-color:var(--bad-border)}
+#study-body img {display:block;width:100%;max-height:67vh;object-fit:contain;margin:12px auto 0;cursor:zoom-in}
+#study-body details {border-top:1px solid var(--border);padding:12px 0}
+#study-body summary {cursor:pointer;color:var(--accent);font-weight:600;white-space:pre-line}
+#study-body details details {margin:10px 0 0 12px}
+#study-body details p {margin-top:10px}
+#study-print {overflow:auto}
+#study-print table {border-collapse:collapse;width:100%;font:14px monospace;margin:14px 0;text-align:center}
+#study-print :is(th,td) {border:1px solid var(--border);padding:5px}
+#study-print th {background:var(--surface-subtle)}
+@media(max-width:760px){
+  .topbar {position:static}
+  .topbar-inner {gap:8px;padding:10px}
+  .nav-pills {order:3;width:100%}
+  .pill-tab {padding:6px 8px;font-size:.8rem}
+  .app-shell {padding:0 10px;margin-top:10px}
+  #view-teacher button {font-size:.84rem;padding:8px}
+  #view-teacher .controls {font-size:.8rem}
+}
+@media print {
+  @page {size:A4 portrait;margin:12mm}
+  body:has(#study-print):has(#view-teacher:not([style*="none"])) {background:white;color:black}
+  body:has(#study-print):has(#view-teacher:not([style*="none"])) > :not(main),
+  #view-teacher:has(#study-print) .study-head,#view-teacher:has(#study-print) .study-row {display:none!important}
+  .app-shell:has(#study-print),#view-teacher #study-body:has(#study-print) {margin:0;padding:0;border:none;box-shadow:none;background:white}
+  #study-print {overflow:visible;color:black}
+  #study-print :is(th,td) {border-color:#666;padding:1.65mm 0;color:black;background:white}
+  #study-print th {background:#eee}
+  #study-print table {font-size:10pt}
+}
+@media(max-width:760px) {
+  #study-body:has(.choices) {display:flex;flex-direction:column}
+  #study-body:has(.choices) .numbers {order:2}
+  #study-body:has(.choices) .filters {order:3;margin-top:16px}
+  #study-body:has(.choices) .controls {margin-top:0}
+}
+#study-body:has(.choices) h3 {white-space:pre-line}

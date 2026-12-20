@@ -4,6 +4,21 @@
 const STORAGE_PROGRESS_KEY = 'epu_attt_progress_v2';
 const PHASE_SIZE = 50;
 
+// Dùng cùng thứ tự với bản Word A6, giữ nguyên ID để bảo toàn tiến độ.
+function calcSortKey(question) {
+  const letters = { 'ă': 'a1', 'â': 'a2', 'đ': 'd1', 'ê': 'e1', 'ô': 'o1', 'ơ': 'o2', 'ư': 'u1' };
+  return question.toLowerCase().normalize('NFD')
+    .replace(/[\u0300\u0301\u0303\u0309\u0323]/g, '').normalize('NFC')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .replace(/[ăâđêôơư]/g, ch => letters[ch]);
+}
+
+const calcQuestions = QUESTIONS_DATABASE.filter(q => q.is_calc)
+  .map(q => ({ q, key: calcSortKey(q.question) }))
+  .sort((a, b) => a.key === b.key ? a.q.num - b.q.num : a.key < b.key ? -1 : 1)
+  .map(entry => entry.q);
+const calcNumbers = new Map(calcQuestions.map((q, i) => [q.id, i + 1]));
+
 // State
 let currentTab = 'theory'; // 'theory' | 'calc' | 'exam' | 'ref'
 let currentPhase = 0; // 0-based phase index or 'all'
@@ -232,7 +247,7 @@ function updateBadges() {
 
 function getTabBasePool() {
   let pool = currentTab === 'calc'
-    ? QUESTIONS_DATABASE.filter(q => q.is_calc)
+    ? calcQuestions
     : QUESTIONS_DATABASE.filter(q => !q.is_calc);
 
   if (currentTab === 'calc' && quizCalcTypeFilter !== 'all') {
@@ -336,6 +351,8 @@ function switchTab(tabId) {
   viewQuiz.style.display = isQuizTab ? 'flex' : 'none';
   viewExam.style.display = tabId === 'exam' ? 'flex' : 'none';
   viewRef.style.display = tabId === 'ref' ? 'flex' : 'none';
+  document.getElementById('view-teacher').style.display = tabId === 'teacher' ? 'flex' : 'none';
+  if (tabId === 'teacher') openTeacherReview();
 
   if (isQuizTab) {
     if (calcTypeFilterEl) {
@@ -405,7 +422,9 @@ function renderQuestion() {
   const q = currentQuestionList[currentIndex];
   const qState = userAnswers[q.id] || { selectedOption: null, isSubmitted: false };
 
-  qCurrentBadge.textContent = `Câu ${currentIndex + 1} / ${currentQuestionList.length}`;
+  qCurrentBadge.textContent = currentTab === 'calc'
+    ? `Câu ${calcNumbers.get(q.id)} / ${calcQuestions.length}`
+    : `Câu ${currentIndex + 1} / ${currentQuestionList.length}`;
   qSourceBadge.textContent = q.source;
 
   if (q.is_calc && q.calc_type && CALC_CATEGORIES[q.calc_type]) {
@@ -602,7 +621,7 @@ function renderGrid() {
   currentQuestionList.forEach((q, idx) => {
     const btn = document.createElement('button');
     btn.className = 'grid-btn';
-    btn.textContent = idx + 1;
+    btn.textContent = currentTab === 'calc' ? calcNumbers.get(q.id) : idx + 1;
 
     const s = userAnswers[q.id];
     if (s && s.isSubmitted) {
@@ -863,9 +882,8 @@ function runSearch() {
   const src = searchSourceFilter.value;
   const calcOnly = searchCalcOnly.checked;
 
-  searchMatches = QUESTIONS_DATABASE.filter(q => {
+  searchMatches = (calcOnly ? calcQuestions : QUESTIONS_DATABASE).filter(q => {
     if (src !== 'all' && q.source !== src) return false;
-    if (calcOnly && !q.is_calc) return false;
     if (!query) return true;
     const hay = stripAccents(`${q.question} ${q.options.join(' ')} ${q.explanation || ''}`);
     return hay.includes(query);
@@ -889,7 +907,7 @@ function renderSearchResults() {
     meta.className = 'meta-left';
     const b1 = document.createElement('span');
     b1.className = 'meta-index';
-    b1.textContent = `#${idx + 1}`;
+    b1.textContent = `#${searchCalcOnly.checked ? calcNumbers.get(q.id) : idx + 1}`;
     const b2 = document.createElement('span');
     b2.className = 'meta-tag';
     b2.textContent = q.source;
