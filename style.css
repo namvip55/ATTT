@@ -202,7 +202,8 @@ button, select, summary { touch-action: manipulation; }
   user-select: none;
 }
 
-#view-quiz, #view-exam { max-width: 810px; margin: 0 auto; }
+#view-quiz { max-width: 810px; margin: 0 auto; }
+#view-exam { max-width: 1120px; margin: 0 auto; }
 .study-tools, #quiz-filters:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -765,6 +766,41 @@ button, select, summary { touch-action: manipulation; }
 }
 
 #exam-questions { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  align-items: start;
+  gap: 16px;
+}
+.exam-map {
+  display: block;
+  position: sticky;
+  top: 78px;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  color: var(--text);
+}
+.exam-map-head { display: flex; justify-content: space-between; align-items: center; }
+#exam-map-close, #exam-map-toggle { display: none; }
+#exam-map-count { margin: 6px 0 12px; font-size: .82rem; }
+.exam-map-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.exam-map-cell {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.exam-map-cell.answered { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.exam-map-cell.current { box-shadow: inset 0 0 0 2px var(--accent); }
+.exam-map-cell.right { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.exam-map-cell.wrong { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+.exam-map-cell:hover { border-color: var(--accent); }
 #exam-jump { max-width: 152px; font-weight: 700; color: var(--accent); }
 #exam-bottom-actions { align-items: center; justify-content: space-between; }
 #exam-progress-label { font-size: .83rem; color: var(--text-muted); }
@@ -885,6 +921,21 @@ button, select, summary { touch-action: manipulation; }
 
 
 @media (max-width: 800px) {
+  #view-exam { max-width: 810px; }
+  .exam-layout { display: block; }
+  .exam-map { display: none; }
+  .exam-map[open] {
+    display: block;
+    position: fixed;
+    top: auto;
+    width: min(360px, 94vw);
+    max-height: 88dvh;
+    margin: auto;
+    overflow: auto;
+  }
+  .exam-map::backdrop { background: rgba(12, 27, 47, .42); }
+  #exam-map-close, #exam-map-toggle { display: inline-flex; }
+  .exam-map-cell { min-height: 44px; }
   .quiz-stage.showing-wrong-answer .stage-footer {
     position: sticky;
     bottom: 0;

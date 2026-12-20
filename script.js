@@ -179,6 +179,11 @@ const examPrev = document.getElementById('exam-prev');
 const examNext = document.getElementById('exam-next');
 const examJump = document.getElementById('exam-jump');
 const examFill = document.getElementById('exam-fill');
+const examMap = document.getElementById('exam-map');
+const examMapGrid = document.getElementById('exam-map-grid');
+const examMapCount = document.getElementById('exam-map-count');
+const examMapToggle = document.getElementById('exam-map-toggle');
+const examMapClose = document.getElementById('exam-map-close');
 
 // Ref DOM
 const refTabSearch = document.getElementById('ref-tab-search');
@@ -810,6 +815,9 @@ function setExamOrder(wrongOnly) {
 function updateExamProgressLabel() {
   const answered = examSelections.filter(s => s >= 0).length;
   examProgressLabel.textContent = examSubmitted ? '' : `Đã chọn ${answered}/${examItems.length}`;
+  examMapCount.textContent = examSubmitted
+    ? `Đã nộp ${examItems.length} câu`
+    : `Đã chọn ${answered}/${examItems.length}`;
   examFill.style.width = (examSubmitted ? 100 : answered * 100 / examItems.length) + '%';
   examJump.replaceChildren();
   examOrder.forEach((index, pos) => {
@@ -818,6 +826,37 @@ function updateExamProgressLabel() {
     examJump.add(new Option(pos === examIndex || examSubmitted ? label : label + state, pos));
   });
   examJump.value = String(examIndex);
+  renderExamMap();
+}
+
+function renderExamMap() {
+  examMapGrid.replaceChildren();
+  examItems.forEach((item, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'exam-map-cell';
+    button.textContent = String(index + 1);
+    const selected = examSelections[index] >= 0;
+    button.classList.toggle('answered', selected);
+    button.classList.toggle('current', examOrder[examIndex] === index);
+    if (examSubmitted) {
+      button.classList.toggle('right', selected && examSelections[index] === item.correct);
+      button.classList.toggle('wrong', !selected || examSelections[index] !== item.correct);
+    }
+    button.setAttribute('aria-label', `Câu ${index + 1}, ${examSubmitted
+      ? (selected && examSelections[index] === item.correct ? 'đúng' : 'sai hoặc chưa làm')
+      : (selected ? 'đã chọn' : 'chưa chọn')}`);
+    button.setAttribute('aria-current', examOrder[examIndex] === index ? 'step' : 'false');
+    button.addEventListener('click', () => {
+      const position = examOrder.indexOf(index);
+      if (position < 0) {
+        setExamOrder(false);
+        showExamQuestion(index);
+      } else showExamQuestion(position);
+      if (examMap.open) examMap.close();
+    });
+    examMapGrid.append(button);
+  });
 }
 
 function selectExamOption(i) {
@@ -1174,6 +1213,8 @@ function setupEventListeners() {
     showExamQuestion(Number(examJump.value));
     examJump.blur();
   });
+  examMapToggle.addEventListener('click', () => examMap.showModal());
+  examMapClose.addEventListener('click', () => examMap.close());
   examFilterAllBtn.addEventListener('click', () => setExamOrder(false));
   examFilterWrongBtn.addEventListener('click', () => setExamOrder(true));
 

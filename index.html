@@ -192,11 +192,13 @@
       <div id="exam-paper" class="exam-paper" style="display: none;">
         <div id="exam-result" class="card exam-result" style="display: none;"></div>
 
+        <div class="exam-layout">
         <div class="card quiz-stage" id="exam-stage">
           <div class="thin-progress"><div id="exam-fill" class="thin-progress-fill"></div></div>
           <div class="stage-meta">
             <select id="exam-jump" class="select-compact" aria-label="Chuyển đến câu"></select>
             <span id="exam-progress-label" class="aside-title"></span>
+            <button id="exam-map-toggle" class="btn btn-ghost" type="button">Câu hỏi</button>
             <div id="exam-review-filters" class="filter-pills" style="display:none">
               <button class="chip active" id="exam-filter-all">Tất cả</button>
               <button class="chip" id="exam-filter-wrong">Câu sai</button>
@@ -210,6 +212,15 @@
               <button id="exam-next" class="btn btn-primary">Tiếp →</button>
             </div>
           </div>
+        </div>
+        <dialog id="exam-map" class="card exam-map" aria-label="Danh sách câu hỏi">
+          <div class="exam-map-head">
+            <strong>Danh sách câu hỏi</strong>
+            <button id="exam-map-close" class="link-btn" type="button">Đóng</button>
+          </div>
+          <p id="exam-map-count" class="muted-text"></p>
+          <div id="exam-map-grid" class="exam-map-grid"></div>
+        </dialog>
         </div>
         <div id="exam-bottom-actions">
           <button id="exam-back-btn" class="link-btn">Thoát đề</button>
