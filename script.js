@@ -90,7 +90,6 @@ let quizShuffleOrder = null;
 let instantMode = false;
 let gradedId = null;
 let revealedId = null;
-let advanceTimer = null;
 const drafts = new Map();
 let currentQuestionList = [];
 let currentIndex = 0;
@@ -371,8 +370,6 @@ function renderPhaseBar() {
 }
 
 function resetStudyView() {
-  clearTimeout(advanceTimer);
-  advanceTimer = null;
   gradedId = revealedId = null;
   isHintVisible = false;
   currentIndex = 0;
@@ -384,8 +381,6 @@ function resetStudyView() {
 }
 
 function switchTab(tabId) {
-  clearTimeout(advanceTimer);
-  advanceTimer = null;
   if (currentTab === 'bullet' && tabId !== 'bullet') {
     window.BulletGame?.onLeaveTab?.();
   }
@@ -684,19 +679,10 @@ function submitCurrentQuestion() {
   updateStats();
   renderQuestion();
   renderGrid();
-  if (isCorrect && currentIndex < currentQuestionList.length - 1) {
-    advanceTimer = setTimeout(() => {
-      advanceTimer = null;
-      if (currentQuestionList[currentIndex]?.id === q.id) nextQuestion();
-    }, 700);
-    return;
-  }
 }
 
 function goToQuestion(index) {
   if (index < 0 || index >= currentQuestionList.length) return;
-  clearTimeout(advanceTimer);
-  advanceTimer = null;
   currentIndex = index;
   gradedId = revealedId = null;
   isHintVisible = false;
